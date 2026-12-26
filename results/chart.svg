@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="claude-opus-5-6, high effort. Baseline is being collected"><style>
+.surface{fill:#ffffff}.ink{fill:#191919}.soft{fill:#666666}.grid{stroke:#e4e4e4;stroke-width:1}
+.mean{fill:none;stroke:#257de0;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{fill:#257de0;stroke:#ffffff;stroke-width:2}.run{fill:#257de0;opacity:.3}
+.base{stroke:#666666;stroke-width:1.5;stroke-dasharray:6 4}
+text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif}.title{font-size:17px;font-weight:600}.head{font-weight:600}
+@media (prefers-color-scheme:dark){.surface{fill:#191919}.ink{fill:#efefef}.soft{fill:#9c9c9c}.grid{stroke:#383838}.mean{stroke:#338ced}.dot{fill:#338ced;stroke:#191919}.run{fill:#338ced}.base{stroke:#9c9c9c}}
+</style>
+<rect class="surface" width="960" height="300"/><text class="ink title" x="20" y="30">Baseline is being collected</text><text class="soft" x="20" y="52">claude-opus-5-6, high effort</text>
+<text class="ink head" x="64" y="82">Score, 100% is the best plan known</text><text class="ink head" x="524" y="82">Quality findings per 100 lines, lower is better</text>
+<text class="soft" x="64" y="106">Day plan</text><text class="soft" x="524" y="106">Day plan</text>
+<line class="grid" x1="64" x2="408" y1="236.0" y2="236.0"/><text class="soft" x="56" y="240.0" text-anchor="end">90%</text>
+<line class="grid" x1="64" x2="408" y1="176.0" y2="176.0"/><text class="soft" x="56" y="180.0" text-anchor="end">100%</text>
+<line class="grid" x1="64" x2="408" y1="116.0" y2="116.0"/><text class="soft" x="56" y="120.0" text-anchor="end">110%</text>
+<path class="mean" d="M236.0 184.6"/>
+<circle class="run" cx="236.0" cy="174.7" r="4"><title>2026-12-26: 100.2</title></circle>
+<circle class="run" cx="236.0" cy="184.9" r="4"><title>2026-12-26: 98.5</title></circle>
+<circle class="run" cx="236.0" cy="190.2" r="4"><title>2026-12-26: 97.6</title></circle>
+<circle class="run" cx="236.0" cy="188.5" r="4"><title>2026-12-26: 97.9</title></circle>
+<circle class="dot" cx="236.0" cy="184.6" r="5"><title>2026-12-26, mean: 98.6</title></circle>
+<text class="ink head" x="416" y="188.6">98.6%</text>
+<line class="grid" x1="524" x2="868" y1="236.0" y2="236.0"/><text class="soft" x="516" y="240.0" text-anchor="end">0</text>
+<line class="grid" x1="524" x2="868" y1="176.0" y2="176.0"/><text class="soft" x="516" y="180.0" text-anchor="end">1</text>
+<line class="grid" x1="524" x2="868" y1="116.0" y2="116.0"/><text class="soft" x="516" y="120.0" text-anchor="end">2</text>
+<path class="mean" d="M696.0 229.1"/>
+<circle class="run" cx="696.0" cy="236.0" r="4"><title>2026-12-26: 0.0</title></circle>
+<circle class="run" cx="696.0" cy="236.0" r="4"><title>2026-12-26: 0.0</title></circle>
+<circle class="run" cx="696.0" cy="236.0" r="4"><title>2026-12-26: 0.0</title></circle>
+<circle class="run" cx="696.0" cy="208.6" r="4"><title>2026-12-26: 0.5</title></circle>
+<circle class="dot" cx="696.0" cy="229.1" r="5"><title>2026-12-26, mean: 0.1</title></circle>
+<text class="ink head" x="876" y="233.1">0.1</text>
+<text class="soft" x="236.0" y="274" text-anchor="middle">2026-12-26</text>
+<text class="soft" x="696.0" y="274" text-anchor="middle">2026-12-26</text>
+</svg>

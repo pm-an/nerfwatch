@@ -1,0 +1,11 @@
+{
+  "series": "baseline-1",
+  "verdict": "Baseline is being collected",
+  "days": {
+    "2026-12-26": {
+      "correctness": 0.0,
+      "findings": 0.0
+    }
+  },
+  "void": []
+}

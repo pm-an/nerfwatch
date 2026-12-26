@@ -1,0 +1,176 @@
+name: Daily run
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+    inputs:
+      series:
+        description: Series name
+        default: github-1
+      effort:
+        description: Effort
+        default: high
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  SERIES: ${{ inputs.series || 'github-1' }}
+  EFFORT: ${{ inputs.effort || 'high' }}
+  CLI_VERSION: 2.1.356
+  BENCH_PG: Host=127.0.0.1;Port=55432;Username=postgres;Password=local-only
+
+jobs:
+  generate:
+    name: The model builds the application
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: read
+    services: &postgres
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: local-only
+        ports: ["55432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &dotnet
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: starter/global.json
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - &tofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.12.3
+          tofu_wrapper: false
+      - name: Install the sandbox and the pinned tool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat lsof postgresql-client
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          npm install --global "@anthropic-ai/claude-code@$CLI_VERSION"
+      - name: Build the application
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          failed=0
+          for attempt in 1 2; do
+            python3 runner/bench.py --stage 5 --timeout 5400 --series "$SERIES" --effort "$EFFORT" || failed=1
+          done
+          python3 runner/bench.py --stage 5 --timeout 5400 --series "$SERIES-control" --effort low || failed=1
+          exit $failed
+      - name: Refuse output that contains the token
+        if: always()
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -d .runs ] && grep -rqF -- "$TOKEN" .runs; then
+            rm -rf .runs
+            echo "::error::The output contained the token and was deleted."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: run
+          path: |
+            .runs
+            !.runs/*/transcript.jsonl
+            !.runs/*/stderr.txt
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  grade:
+    name: Hidden tests and quality rules
+    needs: generate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    services: *postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ vars.GRADER_REPOSITORY }}
+          ssh-key: ${{ secrets.GRADER_READ_KEY }}
+          path: hidden
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: run
+          path: .runs
+      - *dotnet
+      - *node
+      - *tofu
+      - name: Install the graders
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client
+          pip install --quiet --requirement grader/requirements.txt
+          npm ci --prefix hidden/stage3 --silent --no-audit --no-fund
+          cd hidden/stage3 && npx playwright install --with-deps chromium
+      - name: Grade
+        env:
+          BENCH_HIDDEN: ${{ github.workspace }}/hidden
+        run: |
+          for run in .runs/*/; do
+            python3 grader/grade.py "$run" || printf '{"reason": "the grader failed"}' > "$run/void.json"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: graded
+          path: .runs
+          include-hidden-files: true
+          retention-days: 14
+
+  publish:
+    name: Publish the code and the chart
+    needs: grade
+    if: ${{ !cancelled() && needs.grade.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: runs
+          path: archive
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: graded
+          path: .runs
+      - name: Update the archive, the chart and the table
+        run: |
+          python3 runner/publish.py --archive archive
+          python3 runner/report.py --series "$SERIES" --control "$SERIES-control" --runs archive
+      - name: Push
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          save() {
+            git -C "$1" add --all -- "${@:2}"
+            git -C "$1" diff --cached --quiet && return
+            git -C "$1" commit --quiet --message "Results of $(date -u +%F)"
+            git -C "$1" push --quiet
+          }
+          save archive .
+          save . results README.md
