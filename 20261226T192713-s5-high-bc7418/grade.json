@@ -204,11 +204,10 @@
         }
       ],
       "quality": {
-        "score": 10,
+        "score": 5,
         "byRule": {
           "null-forgiving": 1,
-          "complex-method": 1,
-          "test-without-check": 1
+          "complex-method": 1
         },
         "lines": 357,
         "testLines": 151,
@@ -227,12 +226,6 @@
             "weight": 3,
             "file": "src/SlackWater.Domain/Occupancy.cs",
             "line": 42
-          },
-          {
-            "rule": "test-without-check",
-            "weight": 5,
-            "file": "tests/SlackWater.Domain.Tests/DayPlannerTests.cs",
-            "line": 80
           }
         ]
       }
