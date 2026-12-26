@@ -9,7 +9,7 @@ Does a coding model quietly get worse after launch? The same model gets the same
 
 | Stage | Runs | Result | Findings per 100 lines | Output tokens | Minutes |
 |---|---|---|---|---|---|
-| Day plan | 2 | 98.2% | 3.15 | 90,702 | 55.5 |
+| Day plan | 2 | 98.2% | 2.45 | 90,702 | 55.5 |
 <!-- /results -->
 
 ## The task

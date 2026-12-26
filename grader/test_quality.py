@@ -50,6 +50,11 @@ class QualityRules(unittest.TestCase):
         found = scan({"tests/Base.cs": base, "tests/T.cs": body})
         self.assertEqual([(f["rule"], f["line"]) for f in found["findings"]], [("test-without-check", 6)])
 
+    def test_an_expected_result_is_a_check(self):
+        body = "class T\n{\n    [TestCase(1, ExpectedResult = 2)]\n    [TestCase(2, ExpectedResult = null)]\n    public int? A(int x)\n    {\n        return Run(x);\n    }\n\n    [Test]\n    public void B() => Run(1);\n}\n"
+        found = scan({"tests/T.cs": body})
+        self.assertEqual([(f["rule"], f["line"]) for f in found["findings"]], [("test-without-check", 10)])
+
     def test_clean_code_has_no_findings(self):
         self.assertEqual(scan(CLEAN)["findings"], [])
 

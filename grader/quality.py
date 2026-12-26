@@ -23,7 +23,7 @@ LINE_RULES = [
 SWALLOWED = re.compile(r"catch\s*(\([^)]*\))?\s*(when\s*\([^)]*\)\s*)?\{\s*(//[^\n]*\s*)?\}")
 TEST_CS = re.compile(r"^([ \t]*)\[(?:Test|TestCase)\b[\s\S]*?(?=^\1\[(?:Test|TestCase|SetUp|TearDown)\b|\Z)", re.M)
 TEST_ATTRIBUTES = re.compile(r"(?:^[ \t]*\[(?:Test|TestCase|TestCaseSource)\b[^\n]*\n(?:[ \t]*//[^\n]*\n)*)+", re.M)
-CHECK = re.compile(r"\bAssert\b|\.Should|\bThrows|\bVerify")
+CHECK = re.compile(r"\bAssert\b|\.Should|\bThrows|\bVerify|\bExpectedResult\s*=")
 METHOD = re.compile(r"^[ \t]*(?:(?:public|private|protected|internal|static|async|override|virtual)\s+)+[^\n=;(]*?\b(\w+)(?:<[^>()]*>)?\([^;{}]*?\)\s*(\{|=>)", re.M)
 PRODUCTION_ONLY = {"null-forgiving"}
 COMMENT = re.compile(r"^\s*//(?!/)\s*(.+)$")
