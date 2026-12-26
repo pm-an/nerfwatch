@@ -26,4 +26,5 @@ text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif}.title{font-size:17
 <text class="ink head" x="876" y="166.4">2.5</text>
 <text class="soft" x="236.0" y="274" text-anchor="middle">2026-12-26</text>
 <text class="soft" x="696.0" y="274" text-anchor="middle">2026-12-26</text>
+<text class="soft" x="940" y="30" text-anchor="end">nerfwatch by Angry Nerds</text>
 </svg>

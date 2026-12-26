@@ -1,40 +1,34 @@
 # nerfwatch
 
-Does a coding model quietly get worse after launch? The same model gets the same task every day, in a fresh folder, with fixed settings. Fixed checks score what it writes. No model judges another.
+Does Claude quietly get worse at coding after launch? Every day the same model gets the same task, and fixed checks score its code. No AI judges another.
 
 ![Daily scores](results/chart.svg)
 
 <!-- results -->
-**Baseline is being collected.** 1 of 10 baseline days, 2 valid runs.
+**Baseline is being collected.** 1 of 10 baseline days.
 
-| Stage | Runs | Result | Findings per 100 lines | Output tokens | Minutes |
+| Model | Runs | Score | Findings per 100 lines | Output tokens | Minutes |
 |---|---|---|---|---|---|
-| Day plan | 2 | 98.2% | 2.45 | 90,702 | 55.5 |
+| claude-opus-5-6, high | 2 | 98.2% | 2.45 | 90,702 | 56 |
 <!-- /results -->
 
-## The task
+## How it works
 
-**Slack Water** plans ships into a tidal harbour. The model writes the day planner in C#: it places 18 to 40 ships so that they wait as little as possible, without breaking a rule about water depth, berths, traffic or closures. 24 harbours it never sees give the score: 0% is a simple planner that takes ships one by one, 100% is the best plan known when the series started. A better plan can score above 100%.
+- **Task:** write a planner in C# that fits 18 to 40 ships into a tidal harbour with as little waiting as possible.
+- **Score:** 24 harbours the model never sees. 0% is a simple planner, 100% is the best plan known at the start.
+- **Runs:** Opus twice a day, once at night and once when the US starts work. Sonnet once a day as the control. Same prompt, settings and tool version every time.
+- **Alarm:** two separate weeks clearly below a 10-day baseline, while Sonnet holds. One bad day is never an alarm.
 
-The model can also build the whole application: rules, API, database, board and Azure infrastructure. That shows what it can do, but it does not decide the verdict, because high and low effort both passed all 132 hidden tests.
+## What it can see
 
-## When we call it worse
+In simulations with the spread measured so far, a drop of 3 points was caught within two weeks in 97% of cases, and a drop of 1 point was mostly missed. For scale, Sonnet scores about 4 points below Opus. "No drop" means no drop this test can see, not proof that nothing changed.
 
-Ten days of baseline, then the last seven days against it. All of this has to hold: p below 0.01, a drop of at least one point, the same in two separate weeks in a row, and no such drop in the control. One bad day is never called drift. The full rule is in [the method](docs/method.md).
+It covers one kind of task, on a subscription, with one pinned version of Claude Code. The rest is under [limits](docs/method.md#limits).
 
-## What it can and cannot see so far
+## Check it yourself
 
-These are small samples, taken before the first ten days are complete:
+Every run is public: the [code and grades](../../tree/runs), the [numbers](results/runs.csv), the [task](spec/day-plan.md) and the [method](docs/method.md). Only the hidden harbours, tests and reference solutions are private, so that nobody can tune for them. If you find a flaw, open an issue. The code is free to reuse under the [MIT licence](LICENSE).
 
-- A step from Opus to Sonnet is clear: about 98.6% against 94.1%.
-- A step from high to low effort is not proven: the runs overlap.
+## Who runs it
 
-## Where the numbers come from
-
-The first day, series `baseline-1`, ran on a Mac. The daily runs on GitHub are a new series, `github-1`, because the speed of the machine affects the score. The two are never mixed. The code of every published run is in the [`runs` branch](../../tree/runs).
-
-## Read more
-
-- [Method](docs/method.md) and [scoring](docs/scoring.md)
-- [Application](spec/app.md), [day plan](spec/day-plan.md) and [coding standards](spec/standards.md)
-- [Other benchmarks](docs/other-benchmarks.md)
+An engineer at [Angry Nerds](https://angrynerds.co), a software company that builds with these models daily and wants to know when they change. There are no ties to Anthropic, and the runs use an ordinary paid subscription.

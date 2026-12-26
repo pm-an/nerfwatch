@@ -34,7 +34,7 @@ class Verdict(unittest.TestCase):
     def test_the_control_decides(self):
         falling = rows(30, 7, 12, points=0.12)
         self.assertEqual(verdict(falling, []), "control needed")
-        self.assertEqual(verdict(falling, rows(30, 8, 12, points=0.12)), "no change")
+        self.assertEqual(verdict(falling, rows(30, 8, 12, points=0.12)), "both")
 
     def test_a_day_without_every_stage_is_left_out(self):
         data = [row for row in rows(5, 9) if not (row["day"] == "d002" and row["stage"] == "3")]

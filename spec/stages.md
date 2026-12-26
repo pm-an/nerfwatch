@@ -9,6 +9,6 @@ Every stage starts from the same fixed starting point, so a weak result in one s
 | 3. Board | Reference OpenAPI file and a mock server | The whole board screen, with tests |
 | 4. Infra | Reference application | Container builds, a compose file for local use, OpenTofu for Azure and a CI workflow |
 
-Once a week the model builds the whole application from the empty starter. That run is for comparison and screenshots and stays out of the daily chart.
+These stages, and a run that builds the whole application from the empty starter, are not part of the daily result. The daily run is the [day plan](day-plan.md).
 
 The starter holds what would only burn tokens: solution and project files, locked packages, lint and analyzer settings, design tokens, and a small set of shared components.

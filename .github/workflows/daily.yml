@@ -3,6 +3,7 @@ name: Daily run
 on:
   schedule:
     - cron: "17 1 * * *"
+    - cron: "17 14 * * *"
   workflow_dispatch:
     inputs:
       series:
@@ -64,12 +65,13 @@ jobs:
       - name: Build the application
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           failed=0
-          for attempt in 1 2; do
-            python3 runner/bench.py --stage 5 --timeout 5400 --series "$SERIES" --effort "$EFFORT" || failed=1
-          done
-          python3 runner/bench.py --stage 5 --timeout 5400 --series "$SERIES-control" --effort low || failed=1
+          python3 runner/bench.py --stage 5 --timeout 5400 --series "$SERIES" --effort "$EFFORT" || failed=1
+          if [ "$SCHEDULE" != "17 14 * * *" ]; then
+            python3 runner/bench.py --stage 5 --timeout 5400 --series "$SERIES-sonnet" --model claude-sonnet-5-6 --effort high || failed=1
+          fi
           exit $failed
       - name: Refuse output that contains the token
         if: always()
@@ -161,7 +163,7 @@ jobs:
       - name: Update the archive, the chart and the table
         run: |
           python3 runner/publish.py --archive archive
-          python3 runner/report.py --series "$SERIES" --control "$SERIES-control" --runs archive
+          python3 runner/report.py --series "$SERIES" --control "$SERIES-sonnet" --runs archive
       - name: Push
         run: |
           git config --global user.name "github-actions[bot]"

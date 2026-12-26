@@ -50,7 +50,7 @@ def dropped(baseline: list[dict], window: list[dict], points: float) -> bool:
     return False
 
 def verdict(rows: list[dict], control: list[dict]) -> str:
-    """One of: baseline, collecting, no change, watch, control needed, drift."""
+    """One of: baseline, collecting, no change, watch, control needed, both, drift. The control is another model on the same days."""
     if not rows:
         return "baseline"
     points = DAY_PLAN_POINTS if {row["stage"] for row in rows} == {DAY_PLAN} else POINTS
@@ -67,4 +67,4 @@ def verdict(rows: list[dict], control: list[dict]) -> str:
     beside = list(day_values(control).values()) if control else []
     if len(beside) < BASELINE_DAYS + WINDOW_DAYS:
         return "control needed"
-    return "no change" if dropped(beside[:BASELINE_DAYS], beside[-WINDOW_DAYS:], points) else "drift"
+    return "both" if dropped(beside[:BASELINE_DAYS], beside[-WINDOW_DAYS:], points) else "drift"

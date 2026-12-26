@@ -2,7 +2,7 @@
 
 Runs code written by a model. Never give this step a secret.
 """
-import argparse, fcntl, json, os, pathlib, re, shutil, subprocess, sys, tempfile, xml.etree.ElementTree as xml
+import argparse, fcntl, hashlib, json, os, pathlib, platform, re, shutil, subprocess, sys, tempfile, xml.etree.ElementTree as xml
 
 from quality import measure
 
@@ -124,6 +124,18 @@ def stage4(copy: pathlib.Path, hidden: pathlib.Path) -> tuple[dict, dict[str, bo
     found = json.loads(done.stdout)
     return {"builds": found["valid"]}, found
 
+def fingerprint(folder: pathlib.Path) -> str:
+    """Lets anyone see in the published records that the hidden part stayed the same."""
+    digest = hashlib.sha256()
+    for file in sorted(file for file in folder.rglob("*") if file.is_file() and not {"bin", "obj", ".DS_Store"} & set(file.parts)):
+        digest.update(str(file.relative_to(folder)).encode() + b"\0" + file.read_bytes() + b"\0")
+    return digest.hexdigest()
+
+def processor() -> str:
+    info = pathlib.Path("/proc/cpuinfo")
+    found = re.search(r"model name\s*:\s*(.+)", info.read_text()) if info.exists() else None
+    return found[1] if found else platform.machine()
+
 def stage5(copy: pathlib.Path, hidden: pathlib.Path) -> tuple[dict, dict[str, bool]]:
     own = own_dotnet(copy)
     judge = copy.parent / "judge"
@@ -139,7 +151,7 @@ def stage5(copy: pathlib.Path, hidden: pathlib.Path) -> tuple[dict, dict[str, bo
     if not rows:
         raise GraderFault((done.stdout + done.stderr)[-1500:])
     harbours = len(json.loads((hidden / "stage5/best.json").read_text()))
-    return {**own, "score": round(sum(row["score"] for row in rows) / harbours, 4), "harbours": rows}, {}
+    return {**own, "score": round(sum(row["score"] for row in rows) / harbours, 4), "harbours": rows, "judge": fingerprint(hidden / "stage5"), "processor": processor()}, {}
 
 STAGES = {"1": stage1, "2": stage2, "3": stage3, "4": stage4, "5": stage5}
 

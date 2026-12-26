@@ -1,5 +1,5 @@
 """Turns graded runs into results/runs.csv, results/chart.svg and the table in README.md."""
-import argparse, csv, datetime, json, pathlib, statistics
+import argparse, csv, datetime, json, math, pathlib, statistics
 from collections import defaultdict
 from html import escape
 
@@ -9,8 +9,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAMES = {"1": "Planning rules", "2": "API and database", "3": "Board", "4": "Infrastructure", "5": "Day plan"}
 COLUMNS = ["run", "day", "series", "stage", "model", "effort", "cli", "spec", "correctness", "hiddenPassed", "hiddenTotal", "findings", "score", "lines", "erosion", "clonedShare",
            "ownTests", "outputTokens", "turns", "seconds", "timedOut", "void"]
-WORDS = {"baseline": "Baseline is being collected", "collecting": "Baseline complete, first comparison window is being collected", "no change": "No change from the baseline",
-         "watch": "One window is worse than the baseline, not confirmed", "control needed": "Two windows are worse, the control model has too few days", "drift": "Worse than the baseline in two windows, control unchanged"}
+WORDS = {"baseline": "Baseline is being collected", "collecting": "Baseline complete, first comparison window is being collected", "no change": "No drop from the baseline",
+         "watch": "One window is worse than the baseline, not confirmed", "control needed": "Two windows are worse, the control model has too few days",
+         "both": "Both models are worse: suspect the service, the tool or the machine", "drift": "Worse than the baseline in two windows, control model unchanged"}
 STYLE = """
 .surface{fill:#ffffff}.ink{fill:#191919}.soft{fill:#666666}.grid{stroke:#e4e4e4;stroke-width:1}
 .mean{fill:none;stroke:#257de0;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{fill:#257de0;stroke:#ffffff;stroke-width:2}.run{fill:#257de0;opacity:.3}
@@ -18,6 +19,13 @@ STYLE = """
 text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif}.title{font-size:17px;font-weight:600}.head{font-weight:600}
 @media (prefers-color-scheme:dark){.surface{fill:#191919}.ink{fill:#efefef}.soft{fill:#9c9c9c}.grid{stroke:#383838}.mean{stroke:#338ced}.dot{fill:#338ced;stroke:#191919}.run{fill:#338ced}.base{stroke:#9c9c9c}}
 """
+
+def fault(run: dict) -> str:
+    """Why a run says nothing about the model. A run stopped by the time limit still counts."""
+    if not run["finished"] and not run["timedOut"]:
+        return "the service or a usage limit stopped the run"
+    others = [name for name in run["served"] if name != run["model"]]
+    return f"answered by {', '.join(others)}" if others else ""
 
 def load(folders: pathlib.Path) -> list[dict]:
     rows = []
@@ -29,6 +37,7 @@ def load(folders: pathlib.Path) -> list[dict]:
         if not void and not graded:
             continue
         run = json.loads((folder / ("grade.json" if graded else "run.json")).read_text())
+        void = void or fault(run)
         for part, result in run.get("parts", {run["stage"]: {}}).items():
             quality = result.get("quality", {})
             lines = quality.get("lines", 0)
@@ -89,22 +98,23 @@ def chart(rows: list[dict], said: str, subject: str, note: str) -> str:
         y = 116 + index * (tall + gap)
         mine = [row for row in rows if row["stage"] == stage]
         out.append(f'<text class="soft" x="{left}" y="{y - 10}">{NAMES[stage]}</text><text class="soft" x="{left + wide + 116}" y="{y - 10}">{NAMES[stage]}</text>')
-        out += panel(mine, days, "correctness", left, y, wide, tall, *((110, 90) if stage == "5" else (100, 0))) + panel(mine, days, "findings", left + wide + 116, y, wide, tall, top)
+        lowest = min((row["correctness"] * 100 for row in mine), default=100)
+        out += panel(mine, days, "correctness", left, y, wide, tall, *((110, min(90, 10 * math.floor(lowest / 10))) if stage == "5" else (100, 0))) + panel(mine, days, "findings", left + wide + 116, y, wide, tall, top)
     for start in (left, left + wide + 116):
         for day in sorted({days[0], days[-1]}):
             out.append(f'<text class="soft" x="{start + wide * (days.index(day) + 0.5) / len(days):.1f}" y="{height - 26}" text-anchor="middle">{day}</text>')
+    out.append('<text class="soft" x="940" y="30" text-anchor="end">nerfwatch by Angry Nerds</text>')
     return "\n".join(out + ["</svg>"])
 
-def table(rows: list[dict], said: str) -> str:
+def table(rows: list[dict], control: list[dict], said: str) -> str:
     count = len(day_values(rows)) if rows else 0
-    progress = f"{count} of {BASELINE_DAYS} baseline days" if count <= BASELINE_DAYS else f"{count} complete days"
-    out = [f"**{said}.** {progress}, {len(rows)} valid runs.", "",
-           "| Stage | Runs | Result | Findings per 100 lines | Output tokens | Minutes |", "|---|---|---|---|---|---|"]
-    for stage, name in NAMES.items():
-        mine = [row for row in rows if row["stage"] == stage]
-        if mine:
-            mean = lambda column: statistics.mean(row[column] for row in mine)
-            out.append(f"| {name} | {len(mine)} | {mean('correctness'):.1%} | {mean('findings'):.2f} | {mean('outputTokens'):,.0f} | {mean('seconds') / 60:.1f} |")
+    progress = f"{count} of {BASELINE_DAYS} baseline days" if count <= BASELINE_DAYS else f"{count} days"
+    out = [f"**{said}.** {progress}.", "", "| Model | Runs | Score | Findings per 100 lines | Output tokens | Minutes |", "|---|---|---|---|---|---|"]
+    for mine, role in ((rows, ""), (control, " (control)")):
+        for stage in sorted({row["stage"] for row in mine}):
+            part = [row for row in mine if row["stage"] == stage]
+            mean = lambda column: statistics.mean(row[column] for row in part)
+            out.append(f"| {part[0]['model']}, {part[0]['effort']}{role} | {len(part)} | {mean('correctness'):.1%} | {mean('findings'):.2f} | {mean('outputTokens'):,.0f} | {mean('seconds') / 60:.0f} |")
     return "\n".join(out)
 
 def main() -> None:
@@ -132,8 +142,8 @@ def main() -> None:
     start, end = "<!-- results -->", "<!-- /results -->"
     text = readme.read_text()
     if options.out == ROOT / "results" and start in text:
-        readme.write_text(text[:text.index(start) + len(start)] + "\n" + table(rows, said) + "\n" + text[text.index(end):])
-    print(table(rows, said))
+        readme.write_text(text[:text.index(start) + len(start)] + "\n" + table(rows, control, said) + "\n" + text[text.index(end):])
+    print(table(rows, control, said))
 
 if __name__ == "__main__":
     main()
