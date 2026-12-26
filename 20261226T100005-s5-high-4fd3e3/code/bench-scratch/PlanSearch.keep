@@ -1,0 +1,293 @@
+namespace SlackWater.Domain;
+
+internal sealed class PlanSearch
+{
+    public static int Iterations = 200_000;
+    public static int Seed = 1;
+    public static double T0 = 60, T1 = 1;
+    public static int MaxRuin = 10;
+    public static double Blink = 0.02;
+    public static double BlinkFar = 0.0;
+    public static int Mode = 0;
+    public static double Noise = 4, CostSeed = 0.5; public static string Modes = "012", Sorts = "01234";
+    public const int LeftOutSteps = 864;
+
+    private readonly WaitingCall[] calls;
+    private readonly DaySchedule schedule;
+    private readonly Random random = new(Seed);
+    private readonly int[] ruined;
+    private readonly long[] keys;
+    private readonly int[] oldOption;
+    private readonly int[] oldStep;
+    private readonly int[] bestOption;
+    private readonly int[] bestStep;
+    private int ruinedCount;
+    private double cost;
+    private double bestCost;
+
+    public PlanSearch(WaitingCall[] calls, int berths)
+    {
+        this.calls = calls;
+        schedule = new DaySchedule(calls, berths);
+        ruined = new int[calls.Length];
+        keys = new long[calls.Length];
+        oldOption = new int[calls.Length];
+        oldStep = new int[calls.Length];
+        bestOption = new int[calls.Length];
+        bestStep = new int[calls.Length];
+    }
+
+    public (double Cost, int[] Option, int[] Step) Run()
+    {
+        for (var i = 0; i < calls.Length; i++) { ruined[i] = i; keys[i] = calls[i].Requested; }
+        ruinedCount = calls.Length;
+        Array.Sort(keys, ruined);
+        cost = 0;
+        cost = Recreate(double.MaxValue);
+        Keep();
+        double lower = calls.Sum(c => c.Priority * c.FirstStep);
+        if (Mode == 1) { RunOrder(lower); return (bestCost, bestOption, bestStep); }
+        var temperature = T0;
+        var cooling = Math.Pow(T1 / T0, 1.0 / Iterations);
+        for (var it = 0; it < Iterations && bestCost > lower; it++)
+        {
+            temperature *= cooling;
+            var kept = Ruin();
+            SortRuined();
+            if (pinned >= 0) { schedule.Place(pinned, pinnedOption, pinnedStep); kept += calls[pinned].Priority * (double)pinnedStep; }
+            var limit = cost - (temperature * Math.Log(1 - random.NextDouble()));
+            var next = Recreate(limit - kept);
+            if (next < 0) { if (pinned >= 0) { schedule.Remove(pinned); if (oldStep[pinned] >= 0) schedule.Place(pinned, oldOption[pinned], oldStep[pinned]); } Restore(); continue; }
+            cost = kept + next;
+            if (cost < bestCost - 1e-9) Keep();
+        }
+        return (bestCost, bestOption, bestStep);
+    }
+
+    public static int Span = 40; public static double Tie = 1, Force = 0; private int[] force = [];
+    private void RunOrder(double lower)
+    {
+        var n = calls.Length;
+        var perm = (int[])ruined.Clone(); var prev = new int[n]; force = new int[n]; Array.Fill(force, -1);
+        var temperature = T0;
+        var cooling = Math.Pow(T1 / T0, 1.0 / Iterations);
+        for (var it = 0; it < Iterations && bestCost > lower; it++)
+        {
+            temperature *= cooling;
+            Array.Copy(perm, prev, n);
+            int a = random.Next(n), b;
+            if (random.Next(2) == 0)
+            {
+                double r = random.NextDouble() * (cost + 1), acc = 0;
+                for (var i = 0; i < n; i++) { acc += CostOf(perm[i]); if (acc >= r) { a = i; break; } }
+                b = random.Next(a + 1);
+            }
+            else b = Math.Clamp(a + random.Next(-Span, Span + 1), 0, n - 1);
+            int fc = -1, fo = 0;
+            if (random.NextDouble() < Force)
+            {
+                fc = perm[a]; fo = force[fc]; b = a;
+                force[fc] = fo >= 0 && random.Next(2) == 0 ? -1 : calls[fc].Options[random.Next(calls[fc].Options.Length)].Berth;
+                if (force[fc] == fo) continue;
+            }
+            else if (a == b) continue;
+            else if (random.Next(3) == 0) (perm[a], perm[b]) = (perm[b], perm[a]);
+            else
+            {
+                var x = perm[a];
+                if (a < b) Array.Copy(perm, a + 1, perm, a, b - a); else Array.Copy(perm, b, perm, b + 1, a - b);
+                perm[b] = x;
+            }
+            var from = Math.Min(a, b);
+            double kept = 0;
+            for (var i = 0; i < from; i++) kept += CostOf(perm[i]);
+            ruinedCount = n - from;
+            for (var i = from; i < n; i++)
+            {
+                var c = perm[i]; ruined[i - from] = c;
+                oldStep[c] = schedule.Step(c); oldOption[c] = schedule.Option(c);
+                if (oldStep[c] >= 0) schedule.Remove(c);
+            }
+            var limit = cost - (temperature * Math.Log(1 - random.NextDouble()));
+            var next = Recreate(limit - kept);
+            if (next < 0) { Restore(); Array.Copy(prev, perm, n); if (fc >= 0) force[fc] = fo; continue; }
+            cost = kept + next;
+            if (cost < bestCost - 1e-9) Keep();
+        }
+    }
+
+    private void Keep()
+    {
+        bestCost = cost;
+        for (var i = 0; i < calls.Length; i++) { bestStep[i] = schedule.Step(i); bestOption[i] = schedule.Option(i); }
+    }
+
+    private double CostOf(int c) { var s = schedule.Step(c); return calls[c].Priority * (double)(s < 0 ? LeftOutSteps : s); }
+
+    private double Ruin()
+    {
+        var n = calls.Length;
+        // seed
+        int seed = random.Next(n);
+        if (random.NextDouble() < CostSeed)
+        {
+            double r = random.NextDouble() * (cost + 1), a = 0;
+            for (var c = 0; c < n; c++) { a += CostOf(c); if (a >= r) { seed = c; break; } }
+        }
+        pinned = -1;
+        if (random.NextDouble() < Eject) { var k = RuinEject(seed); if (k >= 0) return k; }
+        long center;
+        if (schedule.Step(seed) < 0) center = calls[seed].Requested + random.NextInt64(calls[seed].Stay + 48 * TimeSpan.TicksPerHour);
+        else
+        {
+            center = calls[seed].Requested + (long)(random.NextDouble() * (schedule.Arrival(seed) - calls[seed].Requested));
+        }
+        if (Modes == "w") return RuinWindow(seed, center);
+        var mode = Modes[random.Next(Modes.Length)] - '0';
+        if (mode == 1) center += calls[seed].Stay;
+        for (var c = 0; c < n; c++)
+        {
+            ruined[c] = c;
+            if (c == seed || schedule.Step(c) < 0) { keys[c] = -1; continue; }
+            var da = Math.Abs(schedule.Arrival(c) - center);
+            var dd = Math.Abs(schedule.Departure(c) - center);
+            var d = Math.Min(da, dd);
+            if (mode >= 2) d = Math.Max(0, Math.Max(schedule.Arrival(c) - center - calls[seed].Stay, center - schedule.Departure(c)));
+            if (mode == 3 && !Array.Exists(calls[seed].Options, o => o.Berth == schedule.Berth(c))) d += 12 * TimeSpan.TicksPerHour;
+            if (mode == 4) d = Math.Abs(schedule.Arrival(c) + calls[c].Stay / 2 - center - calls[seed].Stay / 2);
+            keys[c] = d + (long)(random.NextDouble() * Noise * TimeSpan.TicksPerHour);
+        }
+        Array.Sort(keys, ruined);
+        var count = 1 + random.Next(Math.Min(MaxRuin, n));
+        while (count < n && keys[count] < 0) count++;
+        ruinedCount = count;
+        double kept = 0;
+        for (var i = count; i < n; i++) kept += CostOf(ruined[i]);
+        for (var i = 0; i < count; i++)
+        {
+            var c = ruined[i];
+            oldStep[c] = schedule.Step(c); oldOption[c] = schedule.Option(c);
+            if (oldStep[c] >= 0) schedule.Remove(c);
+        }
+        return kept;
+    }
+
+    public static int BlinkSpan = 12, Extra = 3; public static double Eject = 0, Early = 1;
+    private int pinned = -1, pinnedOption, pinnedStep;
+    private bool Conflicts(int c, int o, int step, int d)
+    {
+        var a = calls[c].Options[o]; var b = calls[d].Options[schedule.Option(d)];
+        long s1 = calls[c].Requested + step * ArrivalSteps.Ticks, e1 = s1 + calls[c].Stay, s2 = schedule.Arrival(d), e2 = schedule.Departure(d);
+        if (a.Berth == b.Berth) { var g = Math.Max(a.Turnaround, b.Turnaround); if (s1 < e2 + g && s2 < e1 + g) return true; }
+        long ta = a.Transit, tb = b.Transit;
+        return (s1 - ta < s2 && s2 - tb < s1) || (s1 - ta < e2 + tb && e2 < s1) || (e1 < s2 && s2 - tb < e1 + ta) || (e1 < e2 + tb && e2 < e1 + ta);
+    }
+    private double RuinEject(int seed)
+    {
+        var n = calls.Length; var o = random.Next(calls[seed].Options.Length); var opt = calls[seed].Options[o];
+        var old = schedule.Step(seed); var max = old < 0 ? ArrivalSteps.Count : old;
+        if (opt.FirstStep >= max) return -1;
+        var s = opt.FirstStep + (int)((max - opt.FirstStep) * Math.Pow(random.NextDouble(), Early));
+        var tries = 0;
+        while ((opt.Open[s >> 6] >> s & 1) == 0) { if (++tries > 20) return -1; s = opt.FirstStep + (int)((max - opt.FirstStep) * Math.Pow(random.NextDouble(), Early)); }
+        // slide to the start of the free run sometimes
+        ruinedCount = 0; double gone = 0;
+        var extra = random.Next(Extra + 1);
+        for (var c = 0; c < n; c++) if (c != seed && (schedule.Step(c) < 0 || Conflicts(seed, o, s, c))) ruined[ruinedCount++] = c;
+        for (; extra > 0; extra--) { var c = random.Next(n); if (c != seed && Array.IndexOf(ruined, c, 0, ruinedCount) < 0) ruined[ruinedCount++] = c; }
+        for (var i = 0; i <= ruinedCount; i++)
+        {
+            var c = i == ruinedCount ? seed : ruined[i]; var st = schedule.Step(c);
+            oldStep[c] = st; oldOption[c] = schedule.Option(c); gone += calls[c].Priority * (double)(st < 0 ? LeftOutSteps : st);
+            if (st >= 0) schedule.Remove(c);
+        }
+        pinned = seed; pinnedOption = o; pinnedStep = s;
+        return cost - gone;
+    }
+    public static double Slack = 4;
+    private double RuinWindow(int seed, long center)
+    {
+        var n = calls.Length;
+        var from = center - (long)(random.NextDouble() * Slack * TimeSpan.TicksPerHour);
+        var to = center + calls[seed].Stay + (long)(random.NextDouble() * Slack * TimeSpan.TicksPerHour);
+        var target = random.Next(Math.Min(MaxRuin, n));
+        var near = 0;
+        for (var c = 0; c < n; c++)
+        {
+            if (schedule.Step(c) >= 0 && schedule.Arrival(c) < to && schedule.Departure(c) > from) ruined[near++] = c;
+        }
+        // partial shuffle
+        target = Math.Min(target, near);
+        for (var i = 0; i < target; i++) { var j = i + random.Next(near - i); (ruined[i], ruined[j]) = (ruined[j], ruined[i]); }
+        ruinedCount = 0; var hasSeed = false; double gone = 0;
+        for (var i = 0; i < target; i++) hasSeed |= ruined[i] == seed;
+        ruinedCount = target;
+        if (!hasSeed && schedule.Step(seed) >= 0) ruined[ruinedCount++] = seed;
+        for (var c = 0; c < n; c++) if (schedule.Step(c) < 0) ruined[ruinedCount++] = c;
+        for (var i = 0; i < ruinedCount; i++)
+        {
+            var c = ruined[i]; var s = schedule.Step(c);
+            oldStep[c] = s; oldOption[c] = schedule.Option(c); gone += calls[c].Priority * (double)(s < 0 ? LeftOutSteps : s);
+            if (s >= 0) schedule.Remove(c);
+        }
+        return cost - gone;
+    }
+
+    private void SortRuined()
+    {
+        var mode = Sorts[random.Next(Sorts.Length)] - '0';
+        for (var i = 0; i < ruinedCount; i++)
+        {
+            var c = ruined[i];
+            keys[i] = mode switch
+            {
+                0 => random.Next(),
+                1 => calls[c].Requested,
+                2 => (-calls[c].Priority * 1000) + random.Next(1000),
+                3 => (long)(calls[c].Requested - calls[c].Priority * (random.NextDouble() * 3 * TimeSpan.TicksPerHour)),
+                4 => calls[c].Stay,
+                5 => (oldStep[c] < 0 ? calls[c].Requested : calls[c].Requested + oldStep[c] * ArrivalSteps.Ticks) + random.NextInt64(6 * TimeSpan.TicksPerHour),
+                6 => -calls[c].Stay,
+                8 => (long)(-1e6 * calls[c].Priority / (calls[c].Stay / 1e9 + 100) * (0.5 + random.NextDouble())),
+                9 => (long)(calls[c].Requested - 1e4 * TimeSpan.TicksPerHour * calls[c].Priority / (calls[c].Stay / 1e6) * random.NextDouble()),
+                _ => (long)(-1e6 * calls[c].Priority / (calls[c].Stay / 1e9) * (0.5 + random.NextDouble())),
+            };
+        }
+        Array.Sort(keys, ruined, 0, ruinedCount);
+    }
+
+    private double Recreate(double allowed)
+    {
+        schedule.RebuildChannel();
+        double total = 0;
+        for (var i = 0; i < ruinedCount; i++) total += calls[ruined[i]].Priority * calls[ruined[i]].FirstStep;
+        for (var i = 0; i < ruinedCount; i++)
+        {
+            if (total > allowed) { for (var j = 0; j < i; j++) if (schedule.Step(ruined[j]) >= 0) schedule.Remove(ruined[j]); return -1; }
+            var c = ruined[i];
+            var call = calls[c];
+            int best = ArrivalSteps.Count, bo = -1;
+            var len = call.Options.Length;
+            var forced = force.Length > 0 ? force[c] : -1; var o = random.NextDouble() < Tie ? random.Next(len) : len - 1;
+            for (var x = 0; x < len; x++)
+            {
+                if (++o >= len) o = 0;
+                if (call.Options[o].FirstStep >= best || (forced >= 0 && call.Options[o].Berth != forced)) continue;
+                var s = schedule.FirstFree(c, o, call.Options[o].FirstStep, best);
+                if (s < best && random.NextDouble() < Blink) s = schedule.FirstFree(c, o, Math.Min(best, s + 1 + random.Next(BlinkSpan)), best);
+                if (s < best) { best = s; bo = o; }
+            }
+            if (bo < 0) { total += call.Priority * (LeftOutSteps - call.FirstStep); continue; }
+            schedule.Place(c, bo, best);
+            schedule.BlockChannel(c);
+            total += call.Priority * (best - call.FirstStep);
+        }
+        if (total > allowed) { for (var j = 0; j < ruinedCount; j++) if (schedule.Step(ruined[j]) >= 0) schedule.Remove(ruined[j]); return -1; }
+        return total;
+    }
+
+    private void Restore()
+    {
+        for (var i = 0; i < ruinedCount; i++) { var c = ruined[i]; if (oldStep[c] >= 0) schedule.Place(c, oldOption[c], oldStep[c]); }
+    }
+}

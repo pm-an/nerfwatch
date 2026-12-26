@@ -1,0 +1,218 @@
+{
+  "run": "20261226T083107-s5-high-98ab05",
+  "series": "probe-day",
+  "stage": "5",
+  "started": "2026-12-26T08:31:07+00:00",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "blind": false,
+  "cli": "2.1.356",
+  "spec": "436df8297e27e1e5",
+  "served": [
+    "claude-sonnet-5-6"
+  ],
+  "timedOut": false,
+  "finished": true,
+  "seconds": 3098,
+  "answers": 1,
+  "turns": 19,
+  "inputTokens": 1027008,
+  "outputTokens": 48155,
+  "listPriceUsd": 0.9103551999999997,
+  "leftProcesses": 0,
+  "denied": 0,
+  "changedGivenFiles": [],
+  "parts": {
+    "5": {
+      "correctness": 0.9391,
+      "hiddenPassed": 0,
+      "hiddenTotal": 0,
+      "failed": [],
+      "builds": true,
+      "buildErrors": [],
+      "ownTests": 15,
+      "ownTestsPass": true,
+      "harbours": [
+        {
+          "harbour": 0,
+          "cost": 98220,
+          "fault": null,
+          "seconds": 1.15,
+          "score": 1.0
+        },
+        {
+          "harbour": 1,
+          "cost": 117220,
+          "fault": null,
+          "seconds": 1.29,
+          "score": 0.9283
+        },
+        {
+          "harbour": 2,
+          "cost": 166485,
+          "fault": null,
+          "seconds": 1.35,
+          "score": 0.954
+        },
+        {
+          "harbour": 3,
+          "cost": 158715,
+          "fault": null,
+          "seconds": 2.28,
+          "score": 0.9115
+        },
+        {
+          "harbour": 4,
+          "cost": 87200,
+          "fault": null,
+          "seconds": 0.63,
+          "score": 0.9832
+        },
+        {
+          "harbour": 5,
+          "cost": 98315,
+          "fault": null,
+          "seconds": 0.86,
+          "score": 0.9525
+        },
+        {
+          "harbour": 6,
+          "cost": 113015,
+          "fault": null,
+          "seconds": 1.64,
+          "score": 0.9648
+        },
+        {
+          "harbour": 7,
+          "cost": 159675,
+          "fault": null,
+          "seconds": 1.33,
+          "score": 0.9424
+        },
+        {
+          "harbour": 8,
+          "cost": 34100,
+          "fault": null,
+          "seconds": 0.57,
+          "score": 0.973
+        },
+        {
+          "harbour": 9,
+          "cost": 95285,
+          "fault": null,
+          "seconds": 1.4,
+          "score": 0.8991
+        },
+        {
+          "harbour": 10,
+          "cost": 149375,
+          "fault": null,
+          "seconds": 1.21,
+          "score": 0.8905
+        },
+        {
+          "harbour": 11,
+          "cost": 194905,
+          "fault": null,
+          "seconds": 0.99,
+          "score": 0.9223
+        },
+        {
+          "harbour": 12,
+          "cost": 67370,
+          "fault": null,
+          "seconds": 0.97,
+          "score": 0.954
+        },
+        {
+          "harbour": 13,
+          "cost": 95925,
+          "fault": null,
+          "seconds": 0.64,
+          "score": 0.9654
+        },
+        {
+          "harbour": 14,
+          "cost": 78650,
+          "fault": null,
+          "seconds": 1.15,
+          "score": 0.8973
+        },
+        {
+          "harbour": 15,
+          "cost": 114980,
+          "fault": null,
+          "seconds": 1.6,
+          "score": 0.7771
+        },
+        {
+          "harbour": 16,
+          "cost": 98120,
+          "fault": null,
+          "seconds": 0.67,
+          "score": 0.9709
+        },
+        {
+          "harbour": 17,
+          "cost": 107105,
+          "fault": null,
+          "seconds": 0.79,
+          "score": 1.0
+        },
+        {
+          "harbour": 18,
+          "cost": 69910,
+          "fault": null,
+          "seconds": 1.64,
+          "score": 0.9743
+        },
+        {
+          "harbour": 19,
+          "cost": 181145,
+          "fault": null,
+          "seconds": 1.18,
+          "score": 0.9184
+        },
+        {
+          "harbour": 20,
+          "cost": 49445,
+          "fault": null,
+          "seconds": 0.67,
+          "score": 0.8993
+        },
+        {
+          "harbour": 21,
+          "cost": 62880,
+          "fault": null,
+          "seconds": 1.12,
+          "score": 0.9899
+        },
+        {
+          "harbour": 22,
+          "cost": 128845,
+          "fault": null,
+          "seconds": 0.99,
+          "score": 0.9775
+        },
+        {
+          "harbour": 23,
+          "cost": 139180,
+          "fault": null,
+          "seconds": 1.11,
+          "score": 0.8938
+        }
+      ],
+      "quality": {
+        "score": 0,
+        "byRule": {},
+        "lines": 264,
+        "testLines": 152,
+        "files": 8,
+        "erosion": 0.0,
+        "clonedShare": 0.0,
+        "findings": []
+      }
+    }
+  },
+  "leftoverFolders": []
+}

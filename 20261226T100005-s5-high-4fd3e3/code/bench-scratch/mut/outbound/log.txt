@@ -1,0 +1,95 @@
+  Determining projects to restore...
+  Restored /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/SlackWater.Domain.Tests.csproj (in 133 ms).
+  Restored /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/src/SlackWater.Domain/SlackWater.Domain.csproj (in 4 ms).
+  SlackWater.Domain -> /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/src/SlackWater.Domain/bin/Debug/net10.0/SlackWater.Domain.dll
+  SlackWater.Domain.Tests -> /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/bin/Debug/net10.0/SlackWater.Domain.Tests.dll
+Test run for /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/bin/Debug/net10.0/SlackWater.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (arm64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/bin/Debug/net10.0/SlackWater.Domain.Tests.dll
+   NUnit3TestExecutor discovered 14 of 14 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Plan_ArrivalExactly48HoursLater_IsUsed [24 ms]
+  Passed Plan_CallThatFitsNowhere_IsLeftOutAndOthersArePlanned [25 ms]
+  Passed Plan_CallCostsOthersMoreThanLeavingItOut_IsLeftOut [555 ms]
+  Failed Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(1,18,5) [3 s]
+  Error Message:
+     Assert.That(VisitPlanner.Check(With(state, plan), visit, stay.BerthCode, stay.Arrival), Is.Empty)
+  Expected: <empty>
+  But was:  < "channel.busy" >
+
+  Stack Trace:
+     at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 86
+   at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 74
+   at SlackWater.Domain.Tests.DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Int32 seed, Int32 callCount, Int32 minuteStep) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/DayPlannerTests.cs:line 126
+
+1)    at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 85
+   at SlackWater.Domain.Tests.DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Int32 seed, Int32 callCount, Int32 minuteStep) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/DayPlannerTests.cs:line 126
+
+
+  Failed Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(2,40,5) [3 s]
+  Error Message:
+     Assert.That(VisitPlanner.Check(With(state, plan), visit, stay.BerthCode, stay.Arrival), Is.Empty)
+  Expected: <empty>
+  But was:  < "channel.busy" >
+
+  Stack Trace:
+     at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 86
+   at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 74
+   at SlackWater.Domain.Tests.DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Int32 seed, Int32 callCount, Int32 minuteStep) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/DayPlannerTests.cs:line 126
+   at InvokeStub_DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Object, Span`1)
+
+1)    at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 85
+   at SlackWater.Domain.Tests.DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Int32 seed, Int32 callCount, Int32 minuteStep) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/DayPlannerTests.cs:line 126
+   at InvokeStub_DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Object, Span`1)
+
+
+  Failed Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(3,30,1) [3 s]
+  Error Message:
+     Assert.That(VisitPlanner.Check(With(state, plan), visit, stay.BerthCode, stay.Arrival), Is.Empty)
+  Expected: <empty>
+  But was:  < "channel.busy" >
+
+  Stack Trace:
+     at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 86
+   at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 74
+   at SlackWater.Domain.Tests.DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Int32 seed, Int32 callCount, Int32 minuteStep) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/DayPlannerTests.cs:line 126
+   at InvokeStub_DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Object, Span`1)
+
+1)    at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 85
+   at SlackWater.Domain.Tests.DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Int32 seed, Int32 callCount, Int32 minuteStep) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/DayPlannerTests.cs:line 126
+   at InvokeStub_DayPlannerTests.Plan_CrowdedHarbour_IsAllowedAndMuchCheaperThanOneByOne(Object, Span`1)
+
+
+  Passed Plan_FirstFreeArrivalAfter48Hours_IsLeftOut [5 ms]
+  Passed Plan_FixedStay_StaysAndIsNotReturned [4 ms]
+  Passed Plan_OneCall_ArrivesAtTheSuggestedTime("2027-03-01 10:00",3,"2027-03-01 16:45") [4 ms]
+  Passed Plan_OneCall_ArrivesAtTheSuggestedTime("2027-03-01 08:00",9,"2027-03-01 08:00") [5 ms]
+  Passed Plan_RulesChangeBetweenTwoStays_KeepsTheLongerTurnaround [275 ms]
+  Failed Plan_TwoCallsForOneBerth_HigherPriorityGoesFirst [317 ms]
+  Error Message:
+     Assert.That(VisitPlanner.Check(With(state, plan), visit, stay.BerthCode, stay.Arrival), Is.Empty)
+  Expected: <empty>
+  But was:  < "channel.busy" >
+
+  Stack Trace:
+     at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 86
+   at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 74
+   at SlackWater.Domain.Tests.DayPlannerTests.Plan_TwoCallsForOneBerth_HigherPriorityGoesFirst() in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/DayPlannerTests.cs:line 64
+
+1)    at SlackWater.Domain.Tests.Harbours.AssertAllowed(HarbourState state, IReadOnlyList`1 calls, IReadOnlyList`1 plan) in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/Harbours.cs:line 85
+   at SlackWater.Domain.Tests.DayPlannerTests.Plan_TwoCallsForOneBerth_HigherPriorityGoesFirst() in /private/tmp/slackwater/runs/20261226T100005-s5-high-4fd3e3/work/bench-scratch/mut/outbound/tests/SlackWater.Domain.Tests/DayPlannerTests.cs:line 64
+
+
+  Passed Plan_WithoutCalls_IsEmpty [< 1 ms]
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed Plan_FewCalls_IsAsCheapAsTheBestOrder [5 s]
+
+Test Run Failed.
+Total tests: 14
+     Passed: 10
+     Failed: 4
+ Total time: 10.5275 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

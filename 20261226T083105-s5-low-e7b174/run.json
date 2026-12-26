@@ -1,0 +1,24 @@
+{
+  "run": "20261226T083105-s5-low-e7b174",
+  "series": "probe-day",
+  "stage": "5",
+  "started": "2026-12-26T08:31:05+00:00",
+  "model": "claude-opus-5-6",
+  "effort": "low",
+  "blind": false,
+  "cli": "2.1.356",
+  "spec": "436df8297e27e1e5",
+  "served": [
+    "claude-opus-5-6"
+  ],
+  "timedOut": false,
+  "finished": true,
+  "seconds": 2449,
+  "answers": 1,
+  "turns": 42,
+  "inputTokens": 1952377,
+  "outputTokens": 42240,
+  "listPriceUsd": 1.9818232,
+  "leftProcesses": 0,
+  "denied": 1
+}

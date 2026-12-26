@@ -1,0 +1,24 @@
+{
+  "run": "20261226T083109-s5-high-3d4ec3",
+  "series": "probe-day",
+  "stage": "5",
+  "started": "2026-12-26T08:31:09+00:00",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "blind": false,
+  "cli": "2.1.356",
+  "spec": "436df8297e27e1e5",
+  "served": [
+    "claude-sonnet-5-6"
+  ],
+  "timedOut": false,
+  "finished": true,
+  "seconds": 2085,
+  "answers": 1,
+  "turns": 80,
+  "inputTokens": 3507546,
+  "outputTokens": 72808,
+  "listPriceUsd": 1.5445059,
+  "leftProcesses": 0,
+  "denied": 3
+}

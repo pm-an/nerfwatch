@@ -1,0 +1,303 @@
+namespace SlackWater.Domain;
+
+internal static class Knobs
+{
+    public static long Work = 100_000_000;
+    public static int Seed = 1;
+    public static double T0 = 1000, T1 = 20;
+    public static int MaxRemove = 11;
+    public static double Blink = 0.02, Retry = 0.3, Force = 0.3;
+    public static int Extra = 12; public static string Orders = "0123", Ruins = "0123";
+    public static long Iterations;
+}
+
+internal sealed class PlanSearch
+{
+    private const int Unplaced = -1;
+    private const int W = DayProblem.WordCount;
+    private readonly DayProblem _problem;
+    private readonly Random _random = new(Knobs.Seed);
+    private readonly int[] _berthOf, _stepOf, _variantOf;
+    private readonly int[] _firstVariant;
+    private readonly ulong[] _blocked, _channel, _savedChannel;
+    private readonly bool[] _usable;
+    private readonly int[] _floor;
+    private readonly int[] _all, _keys, _pending, _pendingKeys, _oldBerth, _oldStep, _oldVariant;
+    private readonly int _n, _b, _vc;
+    private long _work;
+    private int _foundBerth, _foundStep;
+
+    public PlanSearch(DayProblem problem)
+    {
+        _problem = problem;
+        _n = problem.CallCount;
+        _b = problem.BerthCount;
+        _vc = problem.VariantCount;
+        _berthOf = new int[_n];
+        _stepOf = new int[_n];
+        _variantOf = new int[_n];
+        Array.Fill(_stepOf, Unplaced);
+        _firstVariant = new int[_n + 1];
+        for (int v = _vc - 1; v >= 0; v--) _firstVariant[problem.VariantCalls[v]] = v;
+        _firstVariant[_n] = _vc;
+        _blocked = new ulong[_b * W];
+        _channel = new ulong[problem.ClockCount * problem.ClockWords];
+        _savedChannel = new ulong[_channel.Length];
+        _usable = new bool[_n * _b];
+        for (int i = 0; i < _usable.Length; i++) _usable[i] = problem.OpenSteps.AsSpan(i * W, W).ContainsAnyExcept(0UL);
+        _floor = new int[_n];
+        _all = new int[_n]; _keys = new int[_n]; _pending = new int[_n]; _pendingKeys = new int[_n];
+        _oldBerth = new int[_n]; _oldStep = new int[_n]; _oldVariant = new int[_n];
+        for (int c = 0; c < _n; c++) _floor[c] = Find(c, DayProblem.StepCount, false) ? _foundStep * problem.Priorities[c] : problem.LeaveOutSteps * problem.Priorities[c];
+    }
+
+    private bool Find(int call, int limit, bool blink)
+    {
+        for (int v = _firstVariant[call]; v < _firstVariant[call + 1]; v++)
+            if (FindIn(call, v, limit, blink)) return true;
+        return false;
+    }
+
+    private bool FindIn(int call, int v, int limit, bool blink)
+    {
+        var problem = _problem;
+        int from = problem.VariantFirst[v], to = Math.Min(limit - 1, problem.VariantLast[v]);
+        if (from > to) return false;
+        var blocked = _blocked;
+        int B = _b, n = _n;
+        Array.Clear(blocked);
+        var bf = problem.BerthFirst; var bl = problem.BerthLast; var stepOf = _stepOf; var berthOf = _berthOf; var variantOf = _variantOf; var usable = _usable;
+        int rowBase = v * _vc, useBase = call * B;
+        for (int p = 0; p < n; p++)
+        {
+            int sp = stepOf[p];
+            if (sp < 0) continue;
+            int berth = berthOf[p];
+            if (!usable[useBase + berth]) continue;
+            int row = rowBase + variantOf[p];
+            int first = bf[row] + sp, last = bl[row] + sp;
+            if (first < from) first = from;
+            if (last > to) last = to;
+            if (first <= last) StepMask.Add(blocked, berth * W, first, last);
+        }
+        _work += n + 20;
+        var open = problem.OpenSteps;
+        var channel = _channel;
+        int inBit = problem.InTick[v], outBit = problem.OutTick[v];
+        int inWord = problem.InClock[v] * problem.ClockWords + (inBit >> 6), outWord = problem.OutClock[v] * problem.ClockWords + (outBit >> 6);
+        inBit &= 63; outBit &= 63;
+        int baseO = useBase * W;
+        for (int w = from >> 6; w <= to >> 6; w++)
+        {
+            ulong taken = (channel[inWord + w] >> inBit) | (channel[inWord + w + 1] << 1 << (63 - inBit))
+                | (channel[outWord + w] >> outBit) | (channel[outWord + w + 1] << 1 << (63 - outBit));
+            if (taken == ulong.MaxValue) continue;
+            ulong any = 0;
+            for (int b = 0, x = w; b < B; b++, x += W) any |= open[baseO + x] & ~blocked[x];
+            any &= ~taken;
+            while (any != 0)
+            {
+                int bit = System.Numerics.BitOperations.TrailingZeroCount(any);
+                int step = w * 64 + bit;
+                if (step > to) return false;
+                if (step < from || (blink && _random.NextDouble() < Knobs.Blink)) { any &= any - 1; continue; }
+                _foundStep = step;
+                int count = 0;
+                for (int b = 0, x = w; b < B; b++, x += W)
+                    if (((open[baseO + x] & ~blocked[x]) >> bit & 1) != 0)
+                    {
+                        count++;
+                        if (count == 1 || (blink && _random.Next(count) == 0)) _foundBerth = b;
+                    }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void Place(int c, int b, int s)
+    {
+        _berthOf[c] = b; _stepOf[c] = s;
+        int v = _firstVariant[c];
+        while (_problem.VariantLast[v] < s) v++;
+        _variantOf[c] = v;
+        Mark(v, s);
+    }
+
+    private void Mark(int v, int s)
+    {
+        int clocks = _problem.ClockCount, words = _problem.ClockWords;
+        var taken = _problem.Taken;
+        int row = v * clocks * 4;
+        for (int offset = 0; offset < _channel.Length; offset += words, row += 4)
+        {
+            Mark(offset, taken[row] + s, taken[row + 1] + s);
+            Mark(offset, taken[row + 2] + s, taken[row + 3] + s);
+        }
+    }
+
+    private void Mark(int offset, int first, int last)
+    {
+        if (first < 0) first = 0;
+        if (first <= last) StepMask.Add(_channel, offset, first, last);
+    }
+
+    private int CostOf(int c) => _problem.Priorities[c] * (_stepOf[c] < 0 ? _problem.LeaveOutSteps : _stepOf[c]);
+
+    public (int Cost, int[] Berths, int[] Steps) Run()
+    {
+        int n = _n;
+        for (int i = 0; i < n; i++) _all[i] = i;
+        int cur = 0;
+        for (int c = 0; c < n; c++) { if (Find(c, DayProblem.StepCount, false)) Place(c, _foundBerth, _foundStep); cur += CostOf(c); }
+        int best = cur, floor = _floor.Sum();
+        var bestB = (int[])_berthOf.Clone(); var bestS = (int[])_stepOf.Clone();
+        double cool = Math.Log(Knobs.T1 / Knobs.T0);
+        double temp = Knobs.T0;
+        long iter = 0;
+        while (_work < Knobs.Work && best > floor)
+        {
+            if ((iter++ & 63) == 0) temp = Knobs.T0 * Math.Exp(cool * _work / Knobs.Work);
+            _forced = -1; int m = _random.NextDouble() < Knobs.Force ? RuinFor() : Ruin(); if (m == 0) { _work += 20; continue; }
+            int cost = cur;
+            for (int i = 0; i < m; i++) { int c = _pending[i]; cost += _floor[c] - CostOf(c); }
+            double threshold = cur - temp * Math.Log(1 - _random.NextDouble());
+            if (cost >= threshold) { _work += n; continue; }
+            for (int i = 0; i < m; i++) { int c = _pending[i]; _oldBerth[c] = _berthOf[c]; _oldStep[c] = _stepOf[c]; _oldVariant[c] = _variantOf[c]; _stepOf[c] = Unplaced; }
+            Array.Copy(_channel, _savedChannel, _channel.Length);
+            Array.Clear(_channel);
+            for (int c = 0; c < n; c++) if (_stepOf[c] >= 0) Mark(_variantOf[c], _stepOf[c]);
+            _work += 2 * n + 2 * n * _problem.ClockCount;
+            Order(m);
+            int done = 0;
+            if (_forced >= 0)
+            {
+                int at = Array.IndexOf(_pending, _forced, 0, m);
+                _pending[at] = _pending[0]; _pending[0] = _forced;
+                Place(_forced, _forcedBerth, _forcedStep);
+                cost += CostOf(_forced) - _floor[_forced];
+                done = 1;
+            }
+            for (; done < m && cost < threshold; done++)
+            {
+                int c = _pending[done];
+                int pr = _problem.Priorities[c];
+                int limit = (int)Math.Min(DayProblem.StepCount, Math.Ceiling((threshold - cost + _floor[c]) / pr) + 1);
+                if (Find(c, limit, true)) Place(c, _foundBerth, _foundStep);
+                cost += CostOf(c) - _floor[c];
+            }
+            if (cost < threshold)
+            {
+                cur = cost;
+                if (cur < best) { best = cur; _berthOf.CopyTo(bestB, 0); _stepOf.CopyTo(bestS, 0); }
+            }
+            else
+            {
+                for (int i = 0; i < m; i++) { int c = _pending[i]; _berthOf[c] = _oldBerth[c]; _stepOf[c] = _oldStep[c]; _variantOf[c] = _oldVariant[c]; }
+                Array.Copy(_savedChannel, _channel, _channel.Length);
+            }
+        }
+        Knobs.Iterations = iter;
+        return (best, bestB, bestS);
+    }
+
+    private int Ruin()
+    {
+        int n = _n;
+        int seed = _random.Next(n);
+        int kind = Knobs.Ruins[_random.Next(Knobs.Ruins.Length)] - '0';
+        int center = Position(seed);
+        for (int c = 0; c < n; c++)
+        {
+            int key;
+            if (_stepOf[c] < 0) key = Knobs.Retry >= 1 || c == seed || _random.NextDouble() < Knobs.Retry ? -1 : 100000;
+            else if (kind == 0) key = _random.Next(1000);
+            else
+            {
+                int a = Position(c);
+                key = Math.Min(Math.Abs(a - center), Math.Abs(a + _problem.StaySteps[c] - center));
+                if (kind == 1 && _berthOf[c] != _berthOf[seed]) key += 1000;
+                key += _random.Next(kind == 3 ? 100 : 12);
+            }
+            _all[c] = c;
+            _keys[c] = key;
+        }
+        Array.Sort(_keys, _all);
+        int m = 0;
+        while (m < n && _keys[m] < 0) m++;
+        m = Math.Min(n, m + 1 + _random.Next(Knobs.MaxRemove));
+        while (_keys[m - 1] >= 100000) m--;
+        Array.Copy(_all, _pending, m);
+        return m;
+    }
+
+    private int _forced, _forcedBerth, _forcedStep;
+
+    private int RuinFor()
+    {
+        int s = _random.Next(_n), current = _stepOf[s] < 0 ? DayProblem.StepCount : _stepOf[s];
+        if (current == 0) return 0;
+        int b = _random.Next(_b);
+        if (!_usable[s * _b + b]) return 0;
+        int t = _random.Next(current), w = t >> 6, open = (s * _b + b) * W;
+        ulong word = _problem.OpenSteps[open + w] & (ulong.MaxValue << t);
+        while (word == 0) { if (++w == W) return 0; word = _problem.OpenSteps[open + w]; }
+        t = w * 64 + System.Numerics.BitOperations.TrailingZeroCount(word);
+        if (t >= current) return 0;
+        _forced = s; _forcedBerth = b; _forcedStep = t;
+        int v = _firstVariant[s];
+        while (_problem.VariantLast[v] < t) v++;
+        int clocks = _problem.ClockCount, center = _problem.RequestSteps[s] + t;
+        for (int c = 0; c < _n; c++)
+        {
+            _all[c] = c;
+            int sc = _stepOf[c], key;
+            if (c == s) key = -1;
+            else if (sc < 0) key = _random.NextDouble() < Knobs.Retry ? -1 : 100000;
+            else
+            {
+                int u = _variantOf[c], d = t - sc;
+                bool clash = (_berthOf[c] == b && d >= _problem.BerthFirst[v * _vc + u] && d <= _problem.BerthLast[v * _vc + u])
+                    || Clash((v * clocks + _problem.InClock[u]) * 4, _problem.InTick[u] - d)
+                    || Clash((v * clocks + _problem.OutClock[u]) * 4, _problem.OutTick[u] - d);
+                int a = Position(c);
+                key = clash ? -1 : Math.Min(Math.Abs(a - center), Math.Abs(a + _problem.StaySteps[c] - center)) + _random.Next(30);
+            }
+            _keys[c] = key;
+        }
+        Array.Sort(_keys, _all);
+        int m = 0;
+        while (m < _n && _keys[m] < 0) m++;
+        m = Math.Min(_n, m + _random.Next(Knobs.Extra));
+        while (_keys[m - 1] >= 100000) m--;
+        Array.Copy(_all, _pending, m);
+        return m;
+    }
+
+    private bool Clash(int row, int tick)
+    {
+        var taken = _problem.Taken;
+        return (tick >= taken[row] && tick <= taken[row + 1]) || (tick >= taken[row + 2] && tick <= taken[row + 3]);
+    }
+
+    private int Position(int c) => _problem.RequestSteps[c] + Math.Max(0, _stepOf[c]);
+
+    private void Order(int m)
+    {
+        int kind = Knobs.Orders[_random.Next(Knobs.Orders.Length)] - '0';
+        for (int i = 0; i < m; i++)
+        {
+            int c = _pending[i];
+            _pendingKeys[i] = kind switch
+            {
+                0 => _random.Next(1000),
+                1 => -_problem.Priorities[c] * 1000 + _random.Next(1500),
+                2 => _problem.RequestSteps[c] * 10 + _random.Next(300),
+                4 => (_problem.RequestSteps[c] + _floor[c] / _problem.Priorities[c]) * 4 + _random.Next(200),
+                5 => -_problem.Priorities[c] * 10000 / (_problem.StaySteps[c] + 40) + _random.Next(200),
+                _ => _problem.RequestSteps[c] + _floor[c] / _problem.Priorities[c] - 20 * _problem.Priorities[c] + _random.Next(40),
+            };
+        }
+        Array.Sort(_pendingKeys, _pending, 0, m);
+    }
+}
