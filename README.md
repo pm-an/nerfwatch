@@ -5,11 +5,11 @@ Does a coding model quietly get worse after launch? The same model gets the same
 ![Daily scores](results/chart.svg)
 
 <!-- results -->
-**Baseline is being collected.** 1 of 10 baseline days, 4 valid runs.
+**Baseline is being collected.** 1 of 10 baseline days, 2 valid runs.
 
 | Stage | Runs | Result | Findings per 100 lines | Output tokens | Minutes |
 |---|---|---|---|---|---|
-| Day plan | 4 | 98.6% | 0.11 | 86,310 | 51.8 |
+| Day plan | 2 | 98.2% | 3.15 | 90,702 | 55.5 |
 <!-- /results -->
 
 ## The task
