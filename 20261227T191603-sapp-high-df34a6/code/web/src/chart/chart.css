@@ -1,0 +1,29 @@
+.chart-gridline {
+  border-left: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+/* While a ship is chosen, water that is too shallow for it to pass turns pale at every berth. */
+.chart-veil {
+  background: color-mix(in srgb, var(--color-paper-raised) 70%, transparent);
+}
+
+/* The narrow ends of a bar: the ship is in the channel, not at the berth. */
+.chart-transit {
+  top: 9px;
+  height: 10px;
+}
+
+/* A pale rim under the focus ring keeps the ring clear of the water. */
+.chart-bar:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-paper-raised);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.appear {
+  animation: appear 180ms ease-out;
+}

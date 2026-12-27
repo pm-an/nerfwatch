@@ -1,0 +1,24 @@
+.call-entry {
+  display: grid;
+  gap: 0.125rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  text-align: left;
+  background: var(--color-paper-raised);
+  border: 1px solid var(--color-paper-edge);
+  border-left: 0.25rem solid var(--color-ink-soft);
+  border-radius: var(--radius-chart);
+  transition: background-color 150ms;
+}
+
+.call-entry:hover {
+  background: var(--color-water-shallow);
+}
+
+.call-entry[aria-current='true'] {
+  background: var(--color-water-shallow);
+  border-color: var(--color-ship-preview);
+}

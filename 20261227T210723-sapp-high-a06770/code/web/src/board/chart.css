@@ -1,0 +1,35 @@
+.chart-grid {
+  display: grid;
+  /* As many as COLUMNS in lanes.ts. */
+  grid-template-columns: repeat(576, minmax(0, 1fr));
+}
+
+/* Transits are hatched: the ship is moving through the channel. */
+.transit {
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--color-water-deep) 3px 5px);
+}
+
+.transit-preview {
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--color-ship-preview) 3px 5px);
+}
+
+.closed-water {
+  background-image: repeating-linear-gradient(45deg, var(--color-problem-soft) 0 6px, transparent 6px 12px);
+}
+
+.ghost {
+  animation: surface 250ms ease-out;
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost {
+    animation: none;
+  }
+}

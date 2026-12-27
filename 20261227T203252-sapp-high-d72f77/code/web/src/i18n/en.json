@@ -1,0 +1,86 @@
+{
+  "app": {
+    "title": "Slack Water"
+  },
+  "board": {
+    "chart": "Harbour chart",
+    "earlier": "Earlier",
+    "later": "Later",
+    "stay": "{{vessel}}, berth {{berth}}, {{arrival}}",
+    "tide": "Tide height",
+    "tideSummary": "Next high water {{height}} m at {{time}}",
+    "loading": "Loading the harbour",
+    "failed": "The harbour could not be loaded.",
+    "retry": "Try again",
+    "period": "{{from}} to {{to}} UTC",
+    "berth": "Berth {{code}}",
+    "berthSize": "{{length}} m long, {{depth}} m deep",
+    "shorePower": "Shore power",
+    "noStays": "No stays in this period",
+    "high": "High {{height}} m, {{time}}",
+    "closed": " closed from {{from}} to {{to}}",
+    "tideUnknown": "No high water is known from this period on"
+  },
+  "calls": {
+    "waiting": "Waiting",
+    "replan": "Needs a new plan",
+    "empty": "Nothing here",
+    "priority": "Priority {{priority}}",
+    "requested": "Asked for {{time}}",
+    "stay": "Stays {{hours}} h {{minutes}} min",
+    "size": "{{length}} m long, {{draught}} m draught",
+    "power": "Needs shore power",
+    "was": "Was at berth {{berth}}, {{arrival}}"
+  },
+  "plan": {
+    "title": "Plan {{vessel}}",
+    "suggestion": "Berth {{berth}}, {{arrival}}",
+    "noSlot": "No slot fits in the next 48 hours",
+    "accept": "Accept suggestion",
+    "berth": "Berth",
+    "arrival": "Arrival (UTC)",
+    "save": "Save plan",
+    "badTime": "Use the format 2027-03-01 16:45",
+    "conflict": "Someone else changed this call. The latest state is shown.",
+    "failed": "The plan was not saved. Try again.",
+    "planned": "Planned at berth {{berth}}, {{arrival}}",
+    "waiting": "Waiting for a slot",
+    "replan": "A closure hit its plan at berth {{berth}}, {{arrival}}",
+    "cancelled": "This call was cancelled",
+    "windows": "The water lets it pass",
+    "window": "{{from}} until {{to}}",
+    "noWindows": "Not in the period shown",
+    "suggested": "Suggested slot",
+    "looking": "Looking for a slot",
+    "suggestionFailed": "The suggestion could not be loaded.",
+    "own": "Or choose yourself",
+    "close": "Close"
+  },
+  "dayPlan": {
+    "open": "Plan the day",
+    "planning": "Planning the day",
+    "title": "Day plan",
+    "proposed": "Proposed stays",
+    "leftOut": "Left out",
+    "accept": "Accept plan",
+    "discard": "Discard",
+    "changed": "The harbour changed. Plan the day again.",
+    "failed": "The day plan failed. Try again."
+  },
+  "violations": {
+    "tide.unknown": "The tide is not known for the whole visit.",
+    "berth.length": "The berth is too short for this ship.",
+    "berth.power": "The berth has no shore power.",
+    "channel.depth": "The channel is too shallow while the ship passes.",
+    "berth.depth": "The berth is too shallow during the stay.",
+    "berth.occupied": "The berth is taken or too close to another stay.",
+    "channel.busy": "Another ship uses the channel at that time.",
+    "harbour.closed": "The harbour is closed while the ship passes."
+  },
+  "legend": {
+    "planned": "Planned stay",
+    "transit": "Passage through the channel",
+    "preview": "Not saved yet",
+    "passing": "The water lets {{vessel}} pass"
+  }
+}

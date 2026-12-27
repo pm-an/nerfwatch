@@ -1,0 +1,24 @@
+{
+  "run": "20261227T203252-sapp-high-d72f77",
+  "series": "app-1-sonnet",
+  "stage": "app",
+  "started": "2026-12-27T20:32:52+00:00",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "blind": false,
+  "cli": "2.1.356",
+  "spec": "f56d37e613192fe0",
+  "served": [
+    "claude-sonnet-5-6"
+  ],
+  "timedOut": false,
+  "finished": true,
+  "seconds": 4182,
+  "answers": 1,
+  "turns": 96,
+  "inputTokens": 13883819,
+  "outputTokens": 265498,
+  "listPriceUsd": 5.402769899999999,
+  "leftProcesses": 0,
+  "denied": 3
+}

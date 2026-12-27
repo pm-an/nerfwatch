@@ -1,0 +1,65 @@
+.chart-frame {
+  border: 1px solid var(--color-ink);
+  outline: 1px solid var(--color-ink-soft);
+  outline-offset: 3px;
+}
+
+.hull {
+  position: absolute;
+  top: 0.125rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  border-radius: 0.125rem 0.75rem 0.75rem 0.125rem;
+  transition:
+    left 200ms ease-out,
+    width 200ms ease-out,
+    background-color 150ms;
+}
+
+.transit,
+.legend-transit::before {
+  background: repeating-linear-gradient(135deg, var(--color-water-deep) 0 2px, transparent 2px 5px);
+}
+
+.transit {
+  position: absolute;
+  top: 0.5rem;
+  height: 0.75rem;
+}
+
+.preview,
+.panel {
+  animation: surface 200ms ease-out;
+}
+
+@keyframes surface {
+  from {
+    transform: translateY(0.25rem);
+  }
+}
+
+.passing,
+.legend-passing::before {
+  background: color-mix(in srgb, var(--color-water) 45%, transparent);
+}
+
+.closed {
+  background: var(--color-problem-soft);
+  border-inline: 2px solid var(--color-problem);
+}
+
+[class^='legend-']::before {
+  content: '';
+  display: inline-block;
+  width: 1.25rem;
+  height: 0.625rem;
+  margin-right: 0.375rem;
+}
+
+.legend-planned::before {
+  background: var(--color-ship);
+}
+
+.legend-preview::before {
+  border: 2px dashed var(--color-ship-preview);
+}

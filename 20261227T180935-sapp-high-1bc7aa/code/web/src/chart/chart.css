@@ -1,0 +1,68 @@
+.chart-frame {
+  border: 1px solid var(--color-ink);
+  outline: 1px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* The black and white scale along the edge of a nautical chart, one step per hour. */
+.chart-scale {
+  height: 0.5rem;
+  border: 1px solid var(--color-ink);
+  background-image: linear-gradient(90deg, var(--color-ink) 50%, var(--color-paper-raised) 50%);
+}
+
+.chart-timeline {
+  display: grid;
+  grid-template-rows: subgrid;
+  overflow: auto hidden;
+}
+
+.chart-closed {
+  background-color: color-mix(in srgb, var(--color-problem-soft) 60%, transparent);
+  background-image: repeating-linear-gradient(135deg, var(--color-problem) 0 1px, transparent 1px 9px);
+  border-inline: 1px solid var(--color-problem);
+}
+
+.ship-hull {
+  background-color: var(--color-ship);
+  color: var(--color-paper-raised);
+  border: 2px solid var(--color-ship);
+}
+
+.ship-transit {
+  border-block: 2px solid var(--color-ship);
+  background-color: var(--color-paper-raised);
+  background-image: repeating-linear-gradient(90deg, var(--color-ship) 0 4px, transparent 4px 8px);
+}
+
+.ship-preview .ship-hull {
+  background-color: var(--color-paper-raised);
+  color: var(--color-ship-preview);
+  border: 2px dashed var(--color-ship-preview);
+}
+
+.ship-preview .ship-transit {
+  border-block-color: var(--color-ship-preview);
+  background-image: repeating-linear-gradient(90deg, var(--color-ship-preview) 0 4px, transparent 4px 8px);
+}
+
+.ship-bow {
+  border-start-end-radius: 0.875rem 50%;
+  border-end-end-radius: 0.875rem 50%;
+}
+
+.ship-chosen .ship-hull {
+  box-shadow:
+    0 0 0 2px var(--color-paper-raised),
+    0 0 0 4px var(--color-ship);
+}
+
+.ship {
+  animation: ship-in 180ms ease-out;
+}
+
+@keyframes ship-in {
+  from {
+    transform: translateX(-0.5rem);
+  }
+}

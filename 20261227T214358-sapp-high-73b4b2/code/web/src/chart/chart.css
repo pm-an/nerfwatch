@@ -1,0 +1,23 @@
+.hatch-closure {
+  background-image: repeating-linear-gradient(135deg, var(--color-problem-soft) 0 6px, transparent 6px 11px);
+}
+
+/* The transits at both ends of a bar: the ship is under way, not yet alongside. */
+.hatch-planned {
+  background-image: repeating-linear-gradient(135deg, var(--color-ship) 0 2px, transparent 2px 6px);
+}
+
+.hatch-proposed {
+  background-image: repeating-linear-gradient(135deg, var(--color-ship-preview) 0 2px, transparent 2px 6px);
+}
+
+.settle {
+  animation: settle 200ms ease-out;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

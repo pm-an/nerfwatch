@@ -1,0 +1,50 @@
+/* Depth by tone: the deeper the water, the more of the water colour. The share comes from the tide. */
+.sea-chart {
+  --tone-deepest: 62%;
+}
+
+.closure-band {
+  background-color: var(--color-problem-soft);
+  border-inline: 2px solid var(--color-problem);
+}
+
+/* Where the chosen ship can use the channel. */
+.passable-water {
+  background-color: var(--color-water);
+  border-inline: 1px solid var(--color-water-deep);
+}
+
+/* The wake of a ship on its way in or out. */
+.wake {
+  background-image: repeating-linear-gradient(90deg, currentcolor 0 0.375rem, transparent 0.375rem 0.5625rem);
+}
+
+.hull {
+  background-color: var(--color-ship);
+}
+
+/* A ship seen from above, with the bow to where time goes. */
+.hull-with-bow {
+  border-start-end-radius: 1.25rem 50%;
+  border-end-end-radius: 1.25rem 50%;
+}
+
+.hull-proposed {
+  background-color: var(--color-paper-raised);
+  border: 0.1875rem solid var(--color-ship-preview);
+}
+
+.scale-frame {
+  background-image: linear-gradient(90deg, var(--color-ink) 50%, var(--color-paper-raised) 50%);
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
+
+.surfacing {
+  animation: surface 220ms ease-out;
+}

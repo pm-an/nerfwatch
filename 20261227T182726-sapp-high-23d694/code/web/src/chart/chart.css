@@ -1,0 +1,118 @@
+/* The chart is one time axis. Everything in it is placed in percent of its width, which is what `cqw` measures in here. */
+.chart-paper {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+
+.chart-tick {
+  position: absolute;
+  inset-block: 0;
+  z-index: -1;
+  border-left: 1px solid var(--color-paper-edge);
+}
+
+.chart-tick-midnight {
+  border-left-color: var(--color-ink-soft);
+}
+
+.chart-closed {
+  position: absolute;
+  inset-block: 0;
+  z-index: -1;
+  border-inline: 1px solid var(--color-problem);
+  background: repeating-linear-gradient(135deg, var(--color-problem-soft) 0 0.5rem, transparent 0.5rem 1rem);
+}
+
+.chart-water {
+  stroke: var(--color-water-deep);
+  stroke-width: 2;
+}
+
+.chart-water-surface {
+  stop-color: var(--color-water-shallow);
+}
+
+.chart-water-bottom {
+  stop-color: var(--color-water-deep);
+}
+
+.chart-needed {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 2px dashed var(--color-ship-preview);
+}
+
+/* A ship is an outline over its whole visit. The hull is filled while it lies at the berth and open while it moves. */
+.ship {
+  --ship: var(--color-ship);
+  position: absolute;
+  display: flex;
+  height: 1.5rem;
+  min-width: 0.375rem;
+  border: 2px solid var(--ship);
+  border-radius: 0.375rem 0.875rem 0.875rem 0.375rem;
+  background-color: var(--color-paper-raised);
+  color: var(--color-ink);
+  text-align: left;
+  animation: ship-arrives 180ms ease-out;
+}
+
+.ship-proposed {
+  --ship: var(--color-ship-preview);
+  border-style: dashed;
+}
+
+.ship-starts-earlier {
+  border-left-style: none;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.ship-ends-later {
+  border-right-style: none;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+button.ship {
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+button.ship:hover {
+  background-color: var(--color-water-shallow);
+}
+
+.ship-chosen {
+  box-shadow: 0 0 0 2px var(--color-paper-raised), 0 0 0 4px var(--color-water-deep);
+}
+
+.ship-hull {
+  flex: 1;
+  background-color: var(--ship);
+}
+
+.ship-proposed .ship-hull {
+  background: repeating-linear-gradient(90deg, var(--ship) 0 0.375rem, var(--color-paper-raised) 0.375rem 0.5rem);
+}
+
+/* The wake: thin strokes that lean the way the ship goes. */
+.ship-transit {
+  flex: none;
+  background: repeating-linear-gradient(115deg, transparent 0 0.25rem, var(--ship) 0.25rem 0.3125rem);
+}
+
+.ship-name {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  line-height: 1.125rem;
+  white-space: nowrap;
+}
+
+@keyframes ship-arrives {
+  from {
+    transform: translateX(-0.5rem);
+  }
+}

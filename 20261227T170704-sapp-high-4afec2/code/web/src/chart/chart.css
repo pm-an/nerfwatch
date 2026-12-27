@@ -1,0 +1,122 @@
+:root {
+  --axis-height: 2.5rem;
+  --tide-height: 9rem;
+  --chart-head: calc(var(--axis-height) + var(--tide-height));
+  --wake: repeating-linear-gradient(90deg, currentColor 0 2px, var(--color-paper-raised) 2px 6px);
+}
+
+/* The scale along the edge of a nautical chart: one block for every hour. */
+.axis {
+  height: var(--axis-height);
+  background: repeating-linear-gradient(90deg, var(--color-ink) 0 var(--hour), var(--color-paper-raised) var(--hour) calc(2 * var(--hour))) bottom / 100% 0.375rem
+    no-repeat;
+}
+
+.tide {
+  height: var(--tide-height);
+}
+
+.shallow {
+  background: color-mix(in srgb, var(--color-paper) 85%, transparent);
+}
+
+.bar {
+  height: 1.75rem;
+  border: 2px solid;
+  border-radius: var(--radius-chart) 0.875rem 0.875rem var(--radius-chart);
+  background: var(--wake);
+}
+
+.bar-planned {
+  color: var(--color-ship);
+  transition: outline-offset 120ms ease-out;
+}
+
+.bar-planned[aria-current] {
+  outline: 2px solid var(--color-ship);
+  outline-offset: 2px;
+}
+
+.bar-planned:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.bar-proposed {
+  border-style: dashed;
+  color: var(--color-ship-preview);
+}
+
+.hull {
+  background: currentColor;
+}
+
+.bar-proposed .hull {
+  background: var(--color-paper-raised);
+}
+
+.stay-name {
+  top: 0;
+  line-height: 1.5rem;
+  border-radius: var(--radius-chart);
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-paper-raised) 70%, transparent);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.stay-name[data-place='inside'] {
+  color: var(--color-paper-raised);
+  background: none;
+}
+
+.bar-proposed .stay-name[data-place='inside'] {
+  color: var(--color-ship-preview);
+}
+
+.stay-name[data-place='below'] {
+  top: 2rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.sample {
+  width: 1.75rem;
+  height: 0.875rem;
+  flex: none;
+  border: 1px solid var(--color-ink);
+}
+
+.sample-water {
+  background: linear-gradient(90deg, var(--color-water-shallow), var(--color-water));
+}
+
+.sample-planned {
+  color: var(--color-ship);
+  background: linear-gradient(currentColor, currentColor) center / 50% 100% no-repeat, var(--wake);
+}
+
+.sample-proposed {
+  border: 2px dashed var(--color-ship-preview);
+  background: var(--color-paper-raised);
+}
+
+.sample-closed {
+  border-color: var(--color-problem);
+  background: var(--color-problem-soft);
+}
+
+.sample-shallow {
+  background: var(--color-paper);
+}
+
+.sheet {
+  animation: lay-down 160ms ease-out;
+}
+
+@keyframes lay-down {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+}

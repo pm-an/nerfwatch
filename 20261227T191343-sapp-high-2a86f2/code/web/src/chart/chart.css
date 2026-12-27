@@ -1,0 +1,18 @@
+.closed-water {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-problem) 38%, transparent) 0 2px,
+    transparent 2px 9px
+  );
+}
+
+.surfacing {
+  animation: surface 220ms ease-out;
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
