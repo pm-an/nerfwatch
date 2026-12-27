@@ -1,0 +1,15 @@
+.chart-closed {
+  border-inline: 1px solid var(--color-problem);
+  background: repeating-linear-gradient(135deg, var(--color-problem-soft) 0 8px, transparent 8px 14px);
+}
+
+.chart-arriving {
+  animation: chart-arriving 240ms ease-out;
+}
+
+@keyframes chart-arriving {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+}

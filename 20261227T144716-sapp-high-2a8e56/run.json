@@ -1,0 +1,24 @@
+{
+  "run": "20261227T144716-sapp-high-2a8e56",
+  "series": "app-1",
+  "stage": "app",
+  "started": "2026-12-27T14:47:16+00:00",
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "blind": false,
+  "cli": "2.1.356",
+  "spec": "f56d37e613192fe0",
+  "served": [
+    "claude-opus-5-6"
+  ],
+  "timedOut": false,
+  "finished": true,
+  "seconds": 3374,
+  "answers": 1,
+  "turns": 84,
+  "inputTokens": 10475353,
+  "outputTokens": 236203,
+  "listPriceUsd": 9.435386199999996,
+  "leftProcesses": 0,
+  "denied": 4
+}
