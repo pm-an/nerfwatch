@@ -5,11 +5,12 @@ Does Claude quietly get worse at coding after launch? Every day the same model g
 ![Daily scores](results/chart.svg)
 
 <!-- results -->
-**Baseline is being collected.** 1 of 10 baseline days.
+**Baseline is being collected.** 2 of 10 baseline days.
 
 | Model | Runs | Score | Findings per 100 lines | Output tokens | Minutes |
 |---|---|---|---|---|---|
-| claude-opus-5-6, high | 2 | 98.2% | 2.45 | 90,702 | 56 |
+| claude-opus-5-6, high | 3 | 98.0% | 1.63 | 84,410 | 46 |
+| claude-sonnet-5-6, high (control) | 1 | 96.0% | 0.00 | 43,081 | 58 |
 <!-- /results -->
 
 ## How it works

@@ -11,20 +11,24 @@ text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif}.title{font-size:17
 <line class="grid" x1="64" x2="408" y1="236.0" y2="236.0"/><text class="soft" x="56" y="240.0" text-anchor="end">90%</text>
 <line class="grid" x1="64" x2="408" y1="176.0" y2="176.0"/><text class="soft" x="56" y="180.0" text-anchor="end">100%</text>
 <line class="grid" x1="64" x2="408" y1="116.0" y2="116.0"/><text class="soft" x="56" y="120.0" text-anchor="end">110%</text>
-<path class="mean" d="M236.0 187.0"/>
-<circle class="run" cx="236.0" cy="185.2" r="4"><title>2026-12-26: 98.5</title></circle>
-<circle class="run" cx="236.0" cy="188.7" r="4"><title>2026-12-26: 97.9</title></circle>
-<circle class="dot" cx="236.0" cy="187.0" r="5"><title>2026-12-26, mean: 98.2</title></circle>
-<text class="ink head" x="416" y="191.0">98.2%</text>
+<path class="mean" d="M150.0 187.0L322.0 189.5"/>
+<circle class="run" cx="150.0" cy="185.2" r="4"><title>2026-12-26: 98.5</title></circle>
+<circle class="run" cx="150.0" cy="188.7" r="4"><title>2026-12-26: 97.9</title></circle>
+<circle class="dot" cx="150.0" cy="187.0" r="5"><title>2026-12-26, mean: 98.2</title></circle>
+<circle class="dot" cx="322.0" cy="189.5" r="5"><title>2026-12-27, mean: 97.8</title></circle>
+<text class="ink head" x="416" y="193.5">97.8%</text>
 <line class="grid" x1="524" x2="868" y1="236.0" y2="236.0"/><text class="soft" x="516" y="240.0" text-anchor="end">0</text>
 <line class="grid" x1="524" x2="868" y1="176.0" y2="176.0"/><text class="soft" x="516" y="180.0" text-anchor="end">2</text>
 <line class="grid" x1="524" x2="868" y1="116.0" y2="116.0"/><text class="soft" x="516" y="120.0" text-anchor="end">4</text>
-<path class="mean" d="M696.0 162.4"/>
-<circle class="run" cx="696.0" cy="130.9" r="4"><title>2026-12-26: 3.5</title></circle>
-<circle class="run" cx="696.0" cy="194.0" r="4"><title>2026-12-26: 1.4</title></circle>
-<circle class="dot" cx="696.0" cy="162.4" r="5"><title>2026-12-26, mean: 2.5</title></circle>
-<text class="ink head" x="876" y="166.4">2.5</text>
-<text class="soft" x="236.0" y="274" text-anchor="middle">2026-12-26</text>
-<text class="soft" x="696.0" y="274" text-anchor="middle">2026-12-26</text>
+<path class="mean" d="M610.0 162.4L782.0 236.0"/>
+<circle class="run" cx="610.0" cy="130.9" r="4"><title>2026-12-26: 3.5</title></circle>
+<circle class="run" cx="610.0" cy="194.0" r="4"><title>2026-12-26: 1.4</title></circle>
+<circle class="dot" cx="610.0" cy="162.4" r="5"><title>2026-12-26, mean: 2.5</title></circle>
+<circle class="dot" cx="782.0" cy="236.0" r="5"><title>2026-12-27, mean: 0.0</title></circle>
+<text class="ink head" x="876" y="240.0">0.0</text>
+<text class="soft" x="150.0" y="274" text-anchor="middle">2026-12-26</text>
+<text class="soft" x="322.0" y="274" text-anchor="middle">2026-12-27</text>
+<text class="soft" x="610.0" y="274" text-anchor="middle">2026-12-26</text>
+<text class="soft" x="782.0" y="274" text-anchor="middle">2026-12-27</text>
 <text class="soft" x="940" y="30" text-anchor="end">nerfwatch by Angry Nerds</text>
 </svg>
