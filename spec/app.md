@@ -1,6 +1,6 @@
 # Slack Water: application specification
 
-Status: draft 0.1. Frozen once the baseline starts. Any later change starts a new series.
+Frozen once a baseline starts. Any later change starts a new series.
 
 Slack Water plans ships into a small tidal harbour. The channel is shallow, so a loaded ship can only come in or leave around high water. The harbour planner needs one board that shows the tide, the berths and the ships, and that never accepts a plan the water does not allow.
 
@@ -9,7 +9,7 @@ Slack Water plans ships into a small tidal harbour. The channel is shallow, so a
 All times are UTC. All depths, heights and lengths are metres. Money, sign-in and user accounts are out of scope.
 
 - **Berth**: code, length, depth at chart datum, shore power yes/no.
-- **Ship call**: vessel name, length, draught, needs shore power, requested arrival, stay in minutes, status, planned berth, planned arrival, revision.
+- **Ship call**: vessel name, length, draught, needs shore power, requested arrival, stay in minutes, priority from 1 to 5, status, planned berth, planned arrival, revision.
 - **Tide point**: time and height of one high or low water.
 - **Closure**: from, to, reason.
 - **Harbour rules**: valid from, channel depth at chart datum, under-keel clearance, berth clearance, turnaround minutes, transit minutes.
@@ -70,6 +70,8 @@ Worked examples on the seed with no other calls, vessel length 80, draught 6.4, 
 | 2027-03-01 10:00 | 5 h | None: too long for one high water, too short to reach the next |
 | 2027-03-01 08:00 | 9 h | 08:00, berth A |
 
+**Day plan.** All calls that wait or need a new plan can be planned together, so that the harbour as a whole waits as little as possible. What such a plan may do, what it costs and how long it may take is in `day-plan.md`. A proposal changes nothing. The planner accepts it as a whole: either every stay is saved or none.
+
 **Closure.** Adding a closure moves every planned call whose transit it overlaps to `NeedsReplan`. The call keeps its planned berth and time for reference but no longer blocks others.
 
 **History.** Every create, plan, replan, closure effect and cancellation writes one call event in the same transaction as the change.
@@ -88,11 +90,12 @@ One screen, for a planner who keeps it open all day.
 - The tide runs through the same time axis, so the link between water and plan is visible without reading numbers.
 - Waiting calls and calls to replan are listed beside the board.
 - Choosing a call shows when the water lets that ship move, and the suggested slot as a preview. The planner can accept it, or pick another berth and time.
+- The planner can ask for a plan of the whole day, see it as a preview, and accept or discard it.
 - A rejected plan names every broken rule in plain words and keeps what the planner entered.
 - If someone else changed the call, the planner is told, sees the new state and can try again.
 - Loading, empty and failed states are designed, not left blank.
-- Everything works by keyboard and at 1440 and 390 pixels wide.
+- Everything works by keyboard and from 360 to 1920 pixels wide.
 
 ## 5. Look
 
-A nautical chart, not an admin dashboard. Paper, ink and water; depth shown by tone. Colour carries meaning: water, a ship, a problem. The design tokens in the starter are fixed. Composition, hierarchy, the drawing of tide and ships, and motion are open. Motion is short and respects reduced-motion settings.
+A nautical chart, not an admin dashboard. Paper, ink and water; depth shown by tone. Colour carries meaning: water, a ship, a problem. The design tokens in `web/src/styles.css` are fixed; CSS of your own goes in other files. Composition, hierarchy, the drawing of tide and ships, and motion are open. Motion is short and respects reduced-motion settings.

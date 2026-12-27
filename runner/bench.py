@@ -10,6 +10,9 @@ BLIND = "\n\nThere is no shell in this run. You cannot build, run or test anythi
 SECRETS = ["CLAUDE_CODE_OAUTH_TOKEN", "BENCH_CANARY"]
 CLI_VERSION = "2.1.356"
 POSTGRES = os.environ.get("BENCH_PG", "Host=127.0.0.1;Port=55432;Username=postgres;Password=local-only")
+# On Linux the sandbox has no route to the host, so the model reaches the database through a socket file.
+POSTGRES_INSIDE = os.environ.get("BENCH_PG_INSIDE", POSTGRES)
+DOCKER = pathlib.Path("/var/run/docker.sock")
 
 KEPT = ROOT / ".runs"
 PATHS = ["/opt/homebrew/bin", "/usr/local/share/dotnet", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"]
@@ -20,10 +23,10 @@ def settings(run: pathlib.Path) -> str:
         "sandbox": {
             "credentials": {"envVars": [{"name": name, "mode": "deny"} for name in SECRETS]},
             "enabled": True, "failIfUnavailable": True, "autoAllowBashIfSandboxed": True, "allowUnsandboxedCommands": False,
-            "network": {"allowLocalBinding": True, "allowedDomains": [], "allowUnixSockets": [str(run / "home")]},
+            "network": {"allowLocalBinding": True, "allowedDomains": [], "allowUnixSockets": [str(run / "home")], "allowAllUnixSockets": POSTGRES_INSIDE != POSTGRES},
             "filesystem": {
                 "allowWrite": [str(run / "home")],
-                "denyRead": [str(folder) for folder in (WORK / "runs", HIDDEN, ROOT) if folder.exists()],
+                "denyRead": [str(folder) for folder in (WORK / "runs", HIDDEN, ROOT, DOCKER) if folder.exists()],
                 "allowRead": [str(run / "work"), str(run / "home")],
             },
         },
@@ -72,7 +75,7 @@ def database(name: str) -> str:
     fields = dict(field.split("=", 1) for field in POSTGRES.split(";"))
     subprocess.run(["psql", "-q", "-h", fields["Host"], "-p", fields["Port"], "-U", fields["Username"], "-d", "postgres", "-c", f'CREATE DATABASE "{name}"'],
                    env=os.environ | {"PGPASSWORD": fields["Password"]}, check=True)
-    return f"{POSTGRES};Database={name}"
+    return f"{POSTGRES_INSIDE};Database={name}"
 
 def events_of(transcript: pathlib.Path) -> list[dict]:
     found = []

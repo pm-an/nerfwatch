@@ -2,13 +2,12 @@ name: Daily run
 
 on:
   schedule:
-    - cron: "17 1 * * *"
     - cron: "17 14 * * *"
   workflow_dispatch:
     inputs:
       series:
         description: Series name
-        default: github-1
+        default: app-1
       effort:
         description: Effort
         default: high
@@ -20,9 +19,10 @@ concurrency:
 permissions: {}
 
 env:
-  SERIES: ${{ inputs.series || 'github-1' }}
+  SERIES: ${{ inputs.series || 'app-1' }}
   EFFORT: ${{ inputs.effort || 'high' }}
   CLI_VERSION: 2.1.356
+  BENCH_PG_INSIDE: Host=/tmp/slackwater/pg;Port=5432;Username=postgres;Password=local-only
   BENCH_PG: Host=127.0.0.1;Port=55432;Username=postgres;Password=local-only
 
 jobs:
@@ -38,6 +38,7 @@ jobs:
         env:
           POSTGRES_PASSWORD: local-only
         ports: ["55432:5432"]
+        volumes: ["/tmp/slackwater/pg:/var/run/postgresql"]
         options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,17 +63,20 @@ jobs:
           sudo apt-get install -y -qq bubblewrap socat lsof postgresql-client
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           npm install --global "@anthropic-ai/claude-code@$CLI_VERSION"
+          sudo chown "$USER" /tmp/slackwater
+          psql -h /tmp/slackwater/pg -U postgres -tc "select 1"
+          sudo chmod 600 /var/run/docker.sock
       - name: Build the application
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          SCHEDULE: ${{ github.event.schedule }}
         run: |
           failed=0
-          python3 runner/bench.py --stage 5 --timeout 5400 --series "$SERIES" --effort "$EFFORT" || failed=1
-          if [ "$SCHEDULE" != "17 14 * * *" ]; then
-            python3 runner/bench.py --stage 5 --timeout 5400 --series "$SERIES-sonnet" --model claude-sonnet-5-6 --effort high || failed=1
-          fi
+          python3 runner/bench.py --stage app --timeout 7200 --series "$SERIES" --effort "$EFFORT" || failed=1
+          python3 runner/bench.py --stage app --timeout 7200 --series "$SERIES-sonnet" --model claude-sonnet-5-6 --effort high || failed=1
           exit $failed
+      - name: Give the runner its containers back
+        if: always()
+        run: sudo chmod 660 /var/run/docker.sock
       - name: Refuse output that contains the token
         if: always()
         env:
@@ -100,7 +104,7 @@ jobs:
     needs: generate
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     permissions:
       contents: read
     services: *postgres
@@ -126,6 +130,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq postgresql-client
           pip install --quiet --requirement grader/requirements.txt
+          sudo chown "$USER" /tmp/slackwater
           npm ci --prefix hidden/stage3 --silent --no-audit --no-fund
           cd hidden/stage3 && npx playwright install --with-deps chromium
       - name: Grade

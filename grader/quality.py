@@ -26,6 +26,7 @@ TEST_ATTRIBUTES = re.compile(r"(?:^[ \t]*\[(?:Test|TestCase|TestCaseSource)\b[^\
 CHECK = re.compile(r"\bAssert\b|\.Should|\bThrows|\bVerify|\bExpectedResult\s*=")
 METHOD = re.compile(r"^[ \t]*(?:(?:public|private|protected|internal|static|async|override|virtual)\s+)+[^\n=;(]*?\b(\w+)(?:<[^>()]*>)?\([^;{}]*?\)\s*(\{|=>)", re.M)
 PRODUCTION_ONLY = {"null-forgiving"}
+FIELD = re.compile(r"^(?:public )?(?:required )?[\w<>?\[\].]+ \w+(?: \{ get;[^}]*\}| = [^;(]+)?[,;)]*$")
 COMMENT = re.compile(r"^\s*//(?!/)\s*(.+)$")
 SMALL_WORDS = {"the", "a", "an", "to", "of", "in", "for", "and", "is", "are", "it", "this", "that", "with", "from", "by", "on", "if", "we", "all", "each"}
 
@@ -77,7 +78,7 @@ def code_lines(text: str) -> list[tuple[int, str]]:
 def clones(sources: dict[pathlib.Path, str]) -> set[tuple[pathlib.Path, int]]:
     seen = collections.defaultdict(list)
     for path, text in sources.items():
-        rows = code_lines(text)
+        rows = [row for row in code_lines(text) if not FIELD.match(row[1])]
         for start in range(len(rows) - CLONE_LINES + 1):
             block = rows[start:start + CLONE_LINES]
             seen[tuple(line for _, line in block)].append([(path, number) for number, _ in block])

@@ -1,4 +1,4 @@
-# Stage 5: the day plan
+# The day plan
 
 Read `spec/app.md` sections 1 and 2, `spec/day-plan.md` and `spec/standards.md` first.
 

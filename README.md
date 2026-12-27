@@ -1,33 +1,45 @@
 # nerfwatch
 
-Does Claude quietly get worse at coding after launch? Every day the same model gets the same task, and fixed checks score its code. No AI judges another.
+Does Claude quietly get worse at building software after launch? Every day the same model builds the same full-stack application from scratch, and fixed checks score it. No AI judges another.
 
 ![Daily scores](results/chart.svg)
 
 <!-- results -->
-**Baseline is being collected.** 1 of 10 baseline days.
+**Baseline is being collected.** 2 of 10 baseline days.
 
 | Model | Runs | Score | Findings per 100 lines | Output tokens | Minutes |
 |---|---|---|---|---|---|
-| claude-opus-5-6, high | 2 | 98.2% | 2.45 | 90,702 | 56 |
+| claude-opus-5-6, high | 3 | 98.0% | 1.63 | 84,410 | 46 |
+| claude-sonnet-5-6, high (control) | 1 | 96.0% | 0.00 | 43,081 | 58 |
 <!-- /results -->
 
 ## How it works
 
-- **Task:** write a planner in C# that fits 18 to 40 ships into a tidal harbour with as little waiting as possible.
-- **Score:** 24 harbours the model never sees. 0% is a simple planner, 100% is the best plan known at the start.
-- **Runs:** Opus twice a day, once at night and once when the US starts work. Sonnet once a day as the control. Same prompt, settings and tool version every time.
-- **Alarm:** two separate weeks clearly below a 10-day baseline, while Sonnet holds. One bad day is never an alarm.
+**Slack Water** plans ships into a tidal harbour. From one [specification](spec/app.md) the model builds five layers, and each gets its own score:
+
+| Layer | Built with | Scored by |
+|---|---|---|
+| Rules | C# | 40 hidden tests |
+| API | ASP.NET Core, PostgreSQL | 78 hidden tests over HTTP |
+| Board | React, TypeScript | 58 hidden tests in a real browser |
+| Infrastructure | OpenTofu for Azure | 29 hidden checks of the plan |
+| Day plan | an algorithm in C# | 24 hidden harbours; 100% is the best plan known at the start |
+
+The overall score is the mean of the five. Fixed rules also count [quality findings](docs/method.md#what-is-measured) in the code.
+
+**Alarm:** two separate weeks clearly below a 10-day baseline, while Sonnet, the control, holds. One bad day is never an alarm.
 
 ## What it can see
 
-In simulations with the spread measured so far, a drop of 3 points was caught within two weeks in 97% of cases, and a drop of 1 point was mostly missed. For scale, Sonnet scores about 4 points below Opus. "No drop" means no drop this test can see, not proof that nothing changed.
+The day plan is the sensitive part, because it has no pass mark. In simulations, a lasting drop of 2 points there is reported within three weeks in 9 of 10 cases, and none of 150 series without a drop raised an alarm. For scale: Sonnet plans about 3.5 points worse than Opus.
 
-It covers one kind of task, on a subscription, with one pinned version of Claude Code. The rest is under [limits](docs/method.md#limits).
+The hidden tests are different: both models pass nearly all of them, so they show only a large drop.
+
+It covers one application in one stack, on a subscription, with one pinned version of Claude Code. The rest is under [limits](docs/method.md#limits).
 
 ## Check it yourself
 
-Every run is public: the [code and grades](../../tree/runs), the [numbers](results/runs.csv), the [task](spec/day-plan.md) and the [method](docs/method.md). Only the hidden harbours, tests and reference solutions are private, so that nobody can tune for them. If you find a flaw, open an issue. The code is free to reuse under the [MIT licence](LICENSE).
+Every run is public: the [code and grades](../../tree/runs), the [numbers](results/runs.csv), the [task](stages/app.md) and the [method](docs/method.md). Only the hidden harbours, tests and reference solutions are private, so that nobody can tune for them. If you find a flaw, open an issue. The code is free to reuse under the [MIT licence](LICENSE).
 
 ## Who runs it
 

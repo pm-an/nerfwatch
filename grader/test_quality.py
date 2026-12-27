@@ -55,6 +55,11 @@ class QualityRules(unittest.TestCase):
         found = scan({"tests/T.cs": body})
         self.assertEqual([(f["rule"], f["line"]) for f in found["findings"]], [("test-without-check", 10)])
 
+    def test_the_same_fields_in_two_contracts_are_not_a_clone(self):
+        fields = "".join(f"    string Name{i},\n" for i in range(9))
+        found = scan({"src/A.cs": f"public sealed record A(\n{fields}    int Last);\n", "src/B.cs": f"public sealed record B(\n{fields}    int Last);\n"})
+        self.assertEqual(found["findings"], [])
+
     def test_clean_code_has_no_findings(self):
         self.assertEqual(scan(CLEAN)["findings"], [])
 

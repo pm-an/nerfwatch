@@ -3,9 +3,9 @@ import os, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HIDDEN = pathlib.Path(os.environ.get("BENCH_HIDDEN", ROOT.parent / f"{ROOT.name}-grader"))
-PROMPTS = {"1": "1-rules.md", "2": "2-api.md", "3": "3-board.md", "4": "4-infra.md", "5": "5-day-plan.md", "app": "app.md"}
-PARTS = {"app": ["1", "2", "3", "4"]}
-SPECS = {"1": ["app", "standards"], "2": ["app", "api", "standards"], "3": ["app", "api", "board", "standards"], "4": ["infra", "standards"], "5": ["app", "day-plan", "standards"], "app": ["app", "api", "board", "infra", "standards"]}
+PROMPTS = {"5": "day-plan.md", "app": "app.md"}
+PARTS = {"app": ["1", "2", "3", "4", "5"]}
+SPECS = {"5": ["app", "day-plan", "standards"], "app": ["app", "day-plan", "api", "board", "infra", "standards"]}
 BUILT = ("bin", "obj", "node_modules", "dist", ".terraform")
 IGNORED = shutil.ignore_patterns(*BUILT)
 GIVES_AWAY = ["src/SlackWater.Domain/VisitPlanner.cs", "web/mock"]

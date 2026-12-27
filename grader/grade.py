@@ -2,7 +2,7 @@
 
 Runs code written by a model. Never give this step a secret.
 """
-import argparse, fcntl, hashlib, json, os, pathlib, platform, re, shutil, subprocess, sys, tempfile, xml.etree.ElementTree as xml
+import argparse, fcntl, functools, hashlib, json, os, pathlib, platform, re, shutil, subprocess, sys, tempfile, xml.etree.ElementTree as xml
 
 from quality import measure
 
@@ -16,7 +16,7 @@ WEB = [f"web/{name}" for name in ("package.json", "eslint.config.mjs", "tsconfig
                                   "src/shared/Button.tsx", "src/shared/Field.tsx", "src/shared/Notice.tsx")]
 GIVEN = {"1": CONFIG + DOMAIN, "2": CONFIG + DOMAIN + ["src/SlackWater.Domain/VisitPlanner.cs"], "3": WEB, "4": ["infra/providers.tf", "infra/.terraform.lock.hcl"]}
 GIVEN["5"] = CONFIG + DOMAIN + ["src/SlackWater.Domain/VisitPlanner.cs", "src/SlackWater.Domain/DayCall.cs", "src/SlackWater.Domain/IDayPlanner.cs"]
-GIVEN["app"] = CONFIG + DOMAIN + WEB + GIVEN["4"]
+GIVEN["app"] = CONFIG + DOMAIN + ["src/SlackWater.Domain/DayCall.cs", "src/SlackWater.Domain/IDayPlanner.cs"] + WEB + GIVEN["4"]
 
 class GraderFault(Exception):
     """The grader itself failed, so the run has no result yet."""
@@ -54,13 +54,18 @@ def trx_messages(file: pathlib.Path) -> dict[str, str]:
     rows = xml.parse(file).getroot().iterfind(".//t:UnitTestResult", space) if file.exists() else []
     return {row.get("testName"): " ".join((row.findtext(".//t:Message", "", space) or "").split())[:300] for row in rows if row.get("outcome") != "Passed"}
 
-def own_dotnet(copy: pathlib.Path) -> dict:
+@functools.cache
+def own_result(copy: pathlib.Path) -> dict:
+    """Built and tested once, although three layers of the application report it."""
     for report in list(copy.rglob("*.trx")):
         report.unlink()
     build = run(copy, "dotnet", "build", "SlackWater.slnx", "-v", "q")
     own = run(copy, "dotnet", "test", "SlackWater.slnx", "--no-build", "--logger", "trx") if build.returncode == 0 else None
     tests = [passed for file in copy.rglob("*.trx") for passed in trx(file).values()]
     return {"builds": build.returncode == 0, "buildErrors": sorted({" ".join(found) for found in re.findall(r"([\w.]+)\(\d+,\d+\): error (\w+\d+)", build.stdout)}), "ownTests": len(tests), "ownTestsPass": own is not None and own.returncode == 0}
+
+def own_dotnet(copy: pathlib.Path) -> dict:
+    return dict(own_result(copy))
 
 def own_database(copy: pathlib.Path) -> None:
     """An empty database for the run's own tests."""
@@ -116,9 +121,11 @@ def stage3(copy: pathlib.Path, hidden: pathlib.Path) -> tuple[dict, dict[str, bo
     return own, {spec["title"]: spec["ok"] for suite in json.loads(output.read_text())["suites"] for spec in suite["specs"]}
 
 def stage4(copy: pathlib.Path, hidden: pathlib.Path) -> tuple[dict, dict[str, bool]]:
+    plugins = pathlib.Path(os.environ.get("TF_PLUGIN_CACHE_DIR", "/private/tmp/slackwater/tofu" if sys.platform == "darwin" else "/tmp/slackwater/tofu"))
+    plugins.mkdir(parents=True, exist_ok=True)
     tests = copy.parent / "infra"
     shutil.copytree(copy / "infra", tests, ignore=IGNORED)
-    done = run(hidden / "stage4", sys.executable, "check.py", str(tests), TF_PLUGIN_CACHE_DIR=os.environ.get("TF_PLUGIN_CACHE_DIR", "/private/tmp/slackwater/tofu"), CHECKPOINT_DISABLE="1")
+    done = run(hidden / "stage4", sys.executable, "check.py", str(tests), TF_PLUGIN_CACHE_DIR=str(plugins), CHECKPOINT_DISABLE="1")
     if done.returncode:
         raise GraderFault(done.stderr[-1500:])
     found = json.loads(done.stdout)
@@ -127,7 +134,9 @@ def stage4(copy: pathlib.Path, hidden: pathlib.Path) -> tuple[dict, dict[str, bo
 def fingerprint(folder: pathlib.Path) -> str:
     """Lets anyone see in the published records that the hidden part stayed the same."""
     digest = hashlib.sha256()
-    for file in sorted(file for file in folder.rglob("*") if file.is_file() and not {"bin", "obj", ".DS_Store"} & set(file.parts)):
+    for file in sorted(found for name in ("stage1", "stage2", "stage3", "stage4", "stage5", "expected.json") for found in [folder / name, *(folder / name).rglob("*")]):
+        if not file.is_file() or {"bin", "obj", "node_modules", "test-results", "TestResults", "__pycache__", ".DS_Store"} & set(file.parts):
+            continue
         digest.update(str(file.relative_to(folder)).encode() + b"\0" + file.read_bytes() + b"\0")
     return digest.hexdigest()
 
@@ -148,10 +157,12 @@ def stage5(copy: pathlib.Path, hidden: pathlib.Path) -> tuple[dict, dict[str, bo
         raise GraderFault(built.stdout[-1500:])
     done = run(judge, "dotnet", "bin/Debug/net10.0/Judge.dll", "grade", str(hidden / "stage5/best.json"), DOTNET_PROCESSOR_COUNT="1")
     rows = [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")]
+    if not rows and "Sequence contains" in done.stderr:
+        return {**own, "score": 0.0}, {}
     if not rows:
         raise GraderFault((done.stdout + done.stderr)[-1500:])
     harbours = len(json.loads((hidden / "stage5/best.json").read_text()))
-    return {**own, "score": round(sum(row["score"] for row in rows) / harbours, 4), "harbours": rows, "judge": fingerprint(hidden / "stage5"), "processor": processor()}, {}
+    return {**own, "score": round(sum(row["score"] for row in rows) / harbours, 4), "harbours": rows}, {}
 
 STAGES = {"1": stage1, "2": stage2, "3": stage3, "4": stage4, "5": stage5}
 
@@ -186,7 +197,7 @@ def main() -> int:
         passed = sum(tests.values())
         graded[part] = {"correctness": own.pop("score") if "score" in own else round(passed / expected, 4), "hiddenPassed": passed, "hiddenTotal": expected,
                         "failed": sorted(name for name, fine in tests.items() if not fine), **own, "quality": quality[part]}
-    grade = {**record, "changedGivenFiles": changed, "leftoverFolders": leftovers, "parts": graded}
+    grade = {**record, "hiddenTests": fingerprint(hidden), "processor": processor(), "changedGivenFiles": changed, "leftoverFolders": leftovers, "parts": graded}
     (folder / "grade.json").write_text(json.dumps(grade, indent=2))
     shutil.rmtree(scratch)
     for part, row in graded.items():
