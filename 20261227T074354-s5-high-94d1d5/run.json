@@ -1,0 +1,24 @@
+{
+  "run": "20261227T074354-s5-high-94d1d5",
+  "series": "github-1-sonnet",
+  "stage": "5",
+  "started": "2026-12-27T07:43:54+00:00",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "blind": false,
+  "cli": "2.1.356",
+  "spec": "436df8297e27e1e5",
+  "served": [
+    "claude-sonnet-5-6"
+  ],
+  "timedOut": false,
+  "finished": true,
+  "seconds": 3495,
+  "answers": 1,
+  "turns": 17,
+  "inputTokens": 820536,
+  "outputTokens": 43081,
+  "listPriceUsd": 0.7695209,
+  "leftProcesses": 0,
+  "denied": 0
+}

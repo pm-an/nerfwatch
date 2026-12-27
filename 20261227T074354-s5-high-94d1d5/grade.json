@@ -1,0 +1,220 @@
+{
+  "run": "20261227T074354-s5-high-94d1d5",
+  "series": "github-1-sonnet",
+  "stage": "5",
+  "started": "2026-12-27T07:43:54+00:00",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "blind": false,
+  "cli": "2.1.356",
+  "spec": "436df8297e27e1e5",
+  "served": [
+    "claude-sonnet-5-6"
+  ],
+  "timedOut": false,
+  "finished": true,
+  "seconds": 3495,
+  "answers": 1,
+  "turns": 17,
+  "inputTokens": 820536,
+  "outputTokens": 43081,
+  "listPriceUsd": 0.7695209,
+  "leftProcesses": 0,
+  "denied": 0,
+  "changedGivenFiles": [],
+  "leftoverFolders": [],
+  "parts": {
+    "5": {
+      "correctness": 0.9599,
+      "hiddenPassed": 0,
+      "hiddenTotal": 0,
+      "failed": [],
+      "builds": true,
+      "buildErrors": [],
+      "ownTests": 12,
+      "ownTestsPass": true,
+      "harbours": [
+        {
+          "harbour": 0,
+          "cost": 98220,
+          "fault": null,
+          "seconds": 5.46,
+          "score": 1
+        },
+        {
+          "harbour": 1,
+          "cost": 116790,
+          "fault": null,
+          "seconds": 5.45,
+          "score": 0.9345
+        },
+        {
+          "harbour": 2,
+          "cost": 166535,
+          "fault": null,
+          "seconds": 5.63,
+          "score": 0.9535
+        },
+        {
+          "harbour": 3,
+          "cost": 156515,
+          "fault": null,
+          "seconds": 5.05,
+          "score": 0.9349
+        },
+        {
+          "harbour": 4,
+          "cost": 87200,
+          "fault": null,
+          "seconds": 4.02,
+          "score": 0.9832
+        },
+        {
+          "harbour": 5,
+          "cost": 98315,
+          "fault": null,
+          "seconds": 5.07,
+          "score": 0.9525
+        },
+        {
+          "harbour": 6,
+          "cost": 110615,
+          "fault": null,
+          "seconds": 4.82,
+          "score": 1.0083
+        },
+        {
+          "harbour": 7,
+          "cost": 155155,
+          "fault": null,
+          "seconds": 4.96,
+          "score": 0.9786
+        },
+        {
+          "harbour": 8,
+          "cost": 33430,
+          "fault": null,
+          "seconds": 2.86,
+          "score": 1
+        },
+        {
+          "harbour": 9,
+          "cost": 93925,
+          "fault": null,
+          "seconds": 5.09,
+          "score": 0.9643
+        },
+        {
+          "harbour": 10,
+          "cost": 141710,
+          "fault": null,
+          "seconds": 5.25,
+          "score": 0.9623
+        },
+        {
+          "harbour": 11,
+          "cost": 191740,
+          "fault": null,
+          "seconds": 5.03,
+          "score": 0.9673
+        },
+        {
+          "harbour": 12,
+          "cost": 68060,
+          "fault": null,
+          "seconds": 5.18,
+          "score": 0.9364
+        },
+        {
+          "harbour": 13,
+          "cost": 95295,
+          "fault": null,
+          "seconds": 5.02,
+          "score": 0.9837
+        },
+        {
+          "harbour": 14,
+          "cost": 72040,
+          "fault": null,
+          "seconds": 5.23,
+          "score": 0.9911
+        },
+        {
+          "harbour": 15,
+          "cost": 115990,
+          "fault": null,
+          "seconds": 5.1,
+          "score": 0.756
+        },
+        {
+          "harbour": 16,
+          "cost": 99125,
+          "fault": null,
+          "seconds": 5.13,
+          "score": 0.9504
+        },
+        {
+          "harbour": 17,
+          "cost": 107105,
+          "fault": null,
+          "seconds": 4.77,
+          "score": 1
+        },
+        {
+          "harbour": 18,
+          "cost": 71845,
+          "fault": null,
+          "seconds": 4.93,
+          "score": 0.9467
+        },
+        {
+          "harbour": 19,
+          "cost": 179980,
+          "fault": null,
+          "seconds": 5.25,
+          "score": 0.9385
+        },
+        {
+          "harbour": 20,
+          "cost": 48445,
+          "fault": null,
+          "seconds": 3.95,
+          "score": 0.9529
+        },
+        {
+          "harbour": 21,
+          "cost": 62265,
+          "fault": null,
+          "seconds": 4.75,
+          "score": 1
+        },
+        {
+          "harbour": 22,
+          "cost": 128870,
+          "fault": null,
+          "seconds": 4.98,
+          "score": 0.977
+        },
+        {
+          "harbour": 23,
+          "cost": 133645,
+          "fault": null,
+          "seconds": 5,
+          "score": 0.965
+        }
+      ],
+      "judge": "a6e7aa2136cbe6192775a1c0df1d1331e234acc84b16d5e2992e22424261cfbe",
+      "processor": "AMD EPYC 9V74 80-Core Processor",
+      "quality": {
+        "score": 0,
+        "byRule": {},
+        "lines": 304,
+        "testLines": 134,
+        "files": 6,
+        "erosion": 0.0,
+        "clonedShare": 0.0,
+        "findings": []
+      }
+    }
+  }
+}
