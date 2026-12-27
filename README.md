@@ -27,11 +27,11 @@ Does Claude quietly get worse at building software after launch? Every day the s
 
 The overall score is the mean of the five. Fixed rules also count [quality findings](docs/method.md#what-is-measured) in the code.
 
-**Alarm:** two separate weeks clearly below a 10-day baseline, while Sonnet, the control, holds. One bad day is never an alarm.
+**Alarm:** on the first day Opus builds the application 8 times, and that is the baseline. After that it builds it once a day. The alarm needs two stretches of 5 days in a row clearly below the baseline, while Sonnet, the control, holds. One bad day is never an alarm.
 
 ## What it can see
 
-The day plan is the sensitive part, because it has no pass mark. In simulations, a lasting drop of 2 points there is reported within three weeks in 9 of 10 cases, and none of 150 series without a drop raised an alarm. For scale: Sonnet plans about 3.5 points worse than Opus.
+The day plan is the sensitive part, because it has no pass mark. In simulations, a lasting drop of 3 points there is reported within three weeks in 97% of cases and one of 2 points in 63%. Without a drop, 0.4% of series raised a false alarm within 60 days. For scale: Sonnet plans about 3.5 points worse than Opus.
 
 The hidden tests are different: both models pass nearly all of them, so they show only a large drop.
 

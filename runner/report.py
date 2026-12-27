@@ -2,14 +2,14 @@
 import argparse, csv, datetime, json, math, pathlib, shutil, statistics
 from html import escape
 
-from verdict import BASELINE_DAYS, day_values, verdict
+from verdict import BASELINE_RUNS, split, verdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LAYERS = {"1": "Rules", "2": "API", "3": "Board", "4": "Infrastructure", "5": "Day plan"}
 SCREENSHOT = "board-1440.png"
 COLUMNS = ["run", "day", "series", "stage", "model", "effort", "cli", "spec", "correctness", "hiddenPassed", "hiddenTotal", "findings", "score", "lines", "erosion", "clonedShare",
            "ownTests", "outputTokens", "turns", "seconds", "timedOut", "void"]
-WORDS = {"baseline": "Baseline is being collected", "collecting": "Baseline complete, first comparison window is being collected", "no change": "No drop from the baseline",
+WORDS = {"baseline": "Baseline is being collected", "collecting": "Baseline complete, the first five days are being collected", "no change": "No drop from the baseline",
          "watch": "One window is worse than the baseline, not confirmed", "control needed": "Two windows are worse, the control model has too few days",
          "both": "Both models are worse: suspect the service, the tool or the machine", "drift": "Worse than the baseline in two windows, control model unchanged"}
 STYLE = """
@@ -72,8 +72,12 @@ def daily(runs: list[dict], value) -> dict[str, float]:
             days.setdefault(run["day"], []).append(found)
     return {day: statistics.mean(those) for day, those in days.items()}
 
-def panel(lines: list[tuple[str, dict[str, float]]], days: list[str], box: tuple[float, float, float, float], title: str, percent: bool = True) -> list[str]:
-    """One small chart. The first line is the tested model, a second one the control."""
+def baseline(runs: list[dict], value) -> float | None:
+    found = [value(run) for run in runs[:BASELINE_RUNS]]
+    return statistics.mean(found) if len(found) == BASELINE_RUNS and None not in found else None
+
+def panel(lines: list[tuple[str, dict[str, float]]], base: float | None, days: list[str], box: tuple[float, float, float, float], title: str, percent: bool = True) -> list[str]:
+    """One small chart. The first line is the tested model, a second one the control, the dashed one the baseline of the first."""
     x, y, width, height = box
     values = [value for _, line in lines for value in line.values()]
     bottom = min(90, 10 * math.floor(min(values, default=100) / 10)) if percent else 0
@@ -84,9 +88,8 @@ def panel(lines: list[tuple[str, dict[str, float]]], days: list[str], box: tuple
     for tick in (bottom, (bottom + top) / 2, top):
         out.append(f'<line class="grid" x1="{x}" x2="{x + width}" y1="{down(tick):.1f}" y2="{down(tick):.1f}"/>'
                    f'<text class="soft" x="{x - 6}" y="{down(tick) + 4:.1f}" text-anchor="end">{tick:g}{"%" if percent else ""}</text>')
-    if len(lines[0][1]) >= BASELINE_DAYS:
-        base = down(statistics.mean(list(lines[0][1].values())[:BASELINE_DAYS]))
-        out.append(f'<line class="base" x1="{x}" x2="{x + width}" y1="{base:.1f}" y2="{base:.1f}"/>')
+    if base is not None:
+        out.append(f'<line class="base" x1="{x}" x2="{x + width}" y1="{down(base):.1f}" y2="{down(base):.1f}"/>')
     ends, roomy = [], width / len(days) >= 8
     for index, (name, line) in reversed(list(enumerate(lines))):
         if not line:
@@ -119,22 +122,22 @@ def chart(runs: list[dict], control: list[dict], said: str, subject: str, note: 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" role="img" aria-label="{escape(subject + ". " + said)}"><style>{STYLE}</style>',
            f'<rect class="surface" width="960" height="{height}"/><text class="ink title" x="20" y="30">{escape(said)}</text><text class="soft" x="20" y="52">{escape(subject + note)}</text>',
            '<text class="soft" x="940" y="30" text-anchor="end">nerfwatch by Angry Nerds</text>']
-    out += panel([(name, daily(those, percent(lambda run: run["overall"]))) for name, those in both], days, (60, 104, 420, 130), "Overall score, mean of the layers")
-    out += panel([(name, daily(those, lambda run: run["findings"])) for name, those in both], days, (640, 104, 210, 130), "Quality findings per 100 lines, lower is better", False)
+    out += panel([(name, daily(those, percent(lambda run: run["overall"]))) for name, those in both], baseline(runs, percent(lambda run: run["overall"])), days, (60, 104, 420, 130), "Overall score, mean of the layers")
+    out += panel([(name, daily(those, lambda run: run["findings"])) for name, those in both], baseline(runs, lambda run: run["findings"]), days, (640, 104, 210, 130), "Quality findings per 100 lines, lower is better", False)
     for start, width in ((60, 420), (640, 210)):
         for day in sorted({days[0], days[-1]}):
             out.append(f'<text class="soft" x="{start + width * (days.index(day) + 0.5) / len(days):.1f}" y="256" text-anchor="middle">{day[5:]}</text>')
     if len(layers) > 1:
         for index, name in enumerate(layers):
-            out += panel([("", daily(those, percent(lambda run, name=name: run["layers"].get(name)))) for _, those in both], days, (60 + index * 182, 316, 74, 84), LAYERS[name])
+            out += panel([("", daily(those, percent(lambda run, name=name: run["layers"].get(name)))) for _, those in both], baseline(runs, percent(lambda run, name=name: run["layers"].get(name))), days, (60 + index * 182, 316, 74, 84), LAYERS[name])
         out.append(f'<text class="soft" x="20" y="434">By layer, in the same colours: hidden tests passed, and for the day plan the score against the best plan known.</text>')
     return "\n".join(out + ["</svg>"])
 
 def table(runs: list[dict], control: list[dict], said: str) -> str:
-    count = len(day_values(runs)) if runs else 0
+    count = len(split(runs)[1]) if len(runs) >= BASELINE_RUNS else 0
     layers = [name for name in LAYERS if any(name in run["layers"] for run in runs)]
     names = ["Overall", *(LAYERS[name] for name in layers)] if len(layers) > 1 else ["Score"]
-    out = [f"**{said}.** " + (f"{count} of {BASELINE_DAYS} baseline days." if count <= BASELINE_DAYS else f"{count} days."), "",
+    out = [f"**{said}.** " + (f"{count} days after the baseline." if len(runs) >= BASELINE_RUNS else f"{len(runs)} of {BASELINE_RUNS} baseline runs."), "",
            f"| Model | Runs | {' | '.join(names)} | Findings per 100 lines | Minutes |", "|---" * (len(names) + 4) + "|"]
     for those, role in ((runs, ""), (control, " (control)")):
         if those:
@@ -172,7 +175,7 @@ def main() -> None:
     if runs:
         (options.out / "chart.svg").write_text(chart(runs, control, said, ", ".join(models), options.note))
     void = {row["run"]: row["void"] for row in everything if row["void"]}
-    summary = {"series": options.series, "verdict": said, "days": day_values(runs) if runs else {}, "void": [{"run": run, "reason": reason} for run, reason in void.items()]}
+    summary = {"series": options.series, "verdict": said, "days": split(runs)[1] if runs else {}, "void": [{"run": run, "reason": reason} for run, reason in void.items()]}
     (options.out / "summary.json").write_text(json.dumps(summary, indent=2))
     readme, start, end = ROOT / "README.md", "<!-- results -->", "<!-- /results -->"
     text, shown = readme.read_text(), table(runs, control, said) + screenshot(runs, options.runs, options.out)

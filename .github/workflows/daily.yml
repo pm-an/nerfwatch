@@ -8,9 +8,9 @@ on:
       series:
         description: Series name
         default: app-1
-      effort:
-        description: Effort
-        default: high
+      runs:
+        description: One entry a run, any number of opus-N and sonnet-N
+        default: '["opus-1", "sonnet-1"]'
 
 concurrency:
   group: daily
@@ -20,7 +20,6 @@ permissions: {}
 
 env:
   SERIES: ${{ inputs.series || 'app-1' }}
-  EFFORT: ${{ inputs.effort || 'high' }}
   CLI_VERSION: 2.1.356
   BENCH_PG_INSIDE: Host=/tmp/slackwater/pg;Port=5432;Username=postgres;Password=local-only
   BENCH_PG: Host=127.0.0.1;Port=55432;Username=postgres;Password=local-only
@@ -28,8 +27,13 @@ env:
 jobs:
   generate:
     name: The model builds the application
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: &runs
+        run: ${{ fromJSON(inputs.runs || '["opus-1", "sonnet-1"]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 150
     permissions:
       contents: read
     services: &postgres
@@ -69,11 +73,13 @@ jobs:
       - name: Build the application
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          RUN: ${{ matrix.run }}
         run: |
-          failed=0
-          python3 runner/bench.py --stage app --timeout 7200 --series "$SERIES" --effort "$EFFORT" || failed=1
-          python3 runner/bench.py --stage app --timeout 7200 --series "$SERIES-sonnet" --model claude-sonnet-5-6 --effort high || failed=1
-          exit $failed
+          case "$RUN" in
+            opus-*) python3 runner/bench.py --stage app --timeout 7200 --series "$SERIES" --model claude-opus-5-6 --effort high ;;
+            sonnet-*) python3 runner/bench.py --stage app --timeout 7200 --series "$SERIES-sonnet" --model claude-sonnet-5-6 --effort high ;;
+            *) echo "::error::Unknown run $RUN"; exit 1 ;;
+          esac
       - name: Give the runner its containers back
         if: always()
         run: sudo chmod 660 /var/run/docker.sock
@@ -90,7 +96,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: run
+          name: run-${{ matrix.run }}
           path: |
             .runs
             !.runs/*/transcript.jsonl
@@ -102,9 +108,12 @@ jobs:
   grade:
     name: Hidden tests and quality rules
     needs: generate
+    strategy:
+      fail-fast: false
+      matrix: *runs
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 60
     permissions:
       contents: read
     services: *postgres
@@ -120,7 +129,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: run
+          name: run-${{ matrix.run }}
           path: .runs
       - *dotnet
       - *node
@@ -142,32 +151,36 @@ jobs:
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: graded
+          name: graded-${{ matrix.run }}
           path: .runs
           include-hidden-files: true
+          if-no-files-found: error
           retention-days: 14
 
   publish:
     name: Publish the code and the chart
     needs: grade
-    if: ${{ !cancelled() && needs.grade.result == 'success' }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: runs
           path: archive
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: graded
+          pattern: graded-*
+          merge-multiple: true
           path: .runs
       - name: Update the archive, the chart and the table
         run: |
-          python3 runner/publish.py --archive archive
+          python3 runner/publish.py --archive archive || echo "REFUSED=1" >> "$GITHUB_ENV"
           python3 runner/report.py --series "$SERIES" --control "$SERIES-sonnet" --runs archive
       - name: Push
         run: |
@@ -181,3 +194,4 @@ jobs:
           }
           save archive .
           save . results README.md
+          if [ -n "${REFUSED:-}" ]; then echo "::error::A run was held back, see the previous step."; exit 1; fi

@@ -8,7 +8,7 @@ Does the same model, on the same settings, build measurably worse software than 
 
 ## One day
 
-GitHub Actions starts two runs a day, one after the other: Opus, then Sonnet as the control. Each run starts in a fresh folder, with no memory of earlier runs and no network. The model gets the specification, the standards, the task and a fixed starting point: project files, locked packages, design tokens, a few shared components and the API contract. The task lists the given files that must not change, and they are put back before grading. Model, effort, tool version, tools, packages and environment variables are fixed. A run has two hours.
+On the first day GitHub Actions runs Opus 8 times and Sonnet, the control, 5 times. After that it runs each once a day. Each run starts in a fresh folder, with no memory of earlier runs and no network. The model gets the specification, the standards, the task and a fixed starting point: project files, locked packages, design tokens, a few shared components and the API contract. The task lists the given files that must not change, and they are put back before grading. Model, effort, tool version, tools, packages and environment variables are fixed. A run has two hours.
 
 ## What is measured
 
@@ -24,10 +24,10 @@ Recorded, never used for the verdict: tokens, turns, duration, lines, erosion, o
 
 - The unit is a run. The tests inside one run are not independent, so they are never counted as separate samples.
 - Three measures decide: the share of all hidden tests passed, the day plan score, and the quality findings.
-- The baseline is 10 days. Until then no verdict is given.
-- After it, the last 7 days are compared with the baseline by a permutation test over days, 10,000 shuffles, two-sided.
+- The baseline is the first 8 valid runs of Opus, and the first 5 of Sonnet.
+- After it, the last 5 days are compared with the baseline runs by a permutation test, 10,000 shuffles, two-sided.
 
-**Drift is reported only when all of these hold for one measure:** p below 0.01; a drop of at least 2 points in the tests, 1 point in the day plan, or half a baseline standard deviation in the findings (never taken as less than 0.5 findings); the same in two windows in a row that do not overlap; and no such drop in the control model.
+**Drift is reported only when all of these hold for one measure:** p below 0.005; a drop of at least 2 points in the tests, 1 point in the day plan, or half a baseline standard deviation in the findings (never taken as less than 0.5 findings); the same in two windows in a row that do not overlap; and no such drop in the control model, tested at 0.05.
 
 **The control is another model, Sonnet.** If both models fall together, the chart says so separately, because the cause is then more likely the service, the tool or the machine. The same model on a lower effort would be a poor control: a real drop would hit it too and hide itself.
 
@@ -35,17 +35,20 @@ The rule is code: `runner/verdict.py`, with tests on simulated data in `runner/t
 
 ## Checks of the benchmark itself
 
-- **How small a drop shows.** Simulated with one run of each model a day and the spread measured before the start, a standard deviation of 0.95 points in the day plan. Share of series in which the alarm came:
+- **How small a drop shows.** Simulated with the code of the verdict and the spread measured before the start, a standard deviation of 0.95 points in the day plan. The drop starts on day 6 and stays. Share of series in which the alarm came:
 
-  | Lasting drop from day 11 | Within 2 weeks | Within 3 weeks | Within 7 weeks |
+  | Lasting drop | Within 2 weeks | Within 3 weeks | By day 60 |
   |---|---|---|---|
-  | None, 150 series | 0% | 0% | 0% |
-  | 1 point in the day plan | 8% | 17% | 37% |
-  | 1.5 points in the day plan | 35% | 55% | 90% |
-  | 2 points in the day plan | 78% | 92% | 100% |
+  | None, 700 series | 0.4% | 0.4% | 0.4% |
+  | 1 point in the day plan | 6% | 11% | 24% |
+  | 1.5 points in the day plan | 19% | 29% | 50% |
+  | 2 points in the day plan | 48% | 63% | 78% |
+  | 3 points in the day plan | 93% | 97% | 100% |
   | 3 points in the hidden tests | 100% | 100% | 100% |
+  | 1.5 more findings per 100 lines | 44% | 53% | 78% |
 
-  60 series for each row with a drop. The first possible day for an alarm is day 24.
+  60 to 120 series for each row with a drop. The first possible day for an alarm is day 11. When both models drop by 3 points, 90% of the series say so.
+- **Why the baseline is one day.** A baseline of many days would swallow an early drop: with 10 days, a drop of 2 points on day 6 was found within three weeks in only 4% of simulated series. The price is that a day on which the service itself is unusual can shift the baseline.
 - **The day plan tells models apart.** Before the start, Opus scored 98.7% on average in 8 runs and Sonnet 94.9% in 3, both on high effort.
 - **The hidden tests catch mistakes.** Each suite is run against versions that were broken on purpose. All are caught.
 - **The task can be done.** A reference solution passes every hidden test with no findings.

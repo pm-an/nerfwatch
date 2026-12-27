@@ -24,7 +24,7 @@ def main() -> int:
     refused = 0
     for run in sorted(options.runs.iterdir()):
         target = options.archive / run.name
-        if run.name.startswith(("REF-", "VOID-")) or target.exists() or not any((run / name).exists() for name in RECORDS[1:]):
+        if run.name.startswith(("REF-", "VOID-")) or target.exists() or not (run / "work").exists() or not any((run / name).exists() for name in RECORDS[1:]):
             continue
         shutil.copytree(run / "work", target / "code", ignore=shutil.ignore_patterns(*BUILT, "spec"))
         for name in RECORDS:
