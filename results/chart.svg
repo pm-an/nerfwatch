@@ -1,34 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="claude-opus-5-6, high effort. Baseline is being collected"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" role="img" aria-label="claude-opus-5-6, high effort. Baseline complete, the first five days are being collected"><style>
 .surface{fill:#ffffff}.ink{fill:#191919}.soft{fill:#666666}.grid{stroke:#e4e4e4;stroke-width:1}
-.mean{fill:none;stroke:#257de0;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{fill:#257de0;stroke:#ffffff;stroke-width:2}.run{fill:#257de0;opacity:.3}
+.mean{fill:none;stroke:#257de0;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{fill:#257de0;stroke:#ffffff;stroke-width:2}
+.beside{fill:none;stroke:#8c8c8c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.besideDot{fill:#8c8c8c;stroke:#ffffff;stroke-width:2}
 .base{stroke:#666666;stroke-width:1.5;stroke-dasharray:6 4}
 text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif}.title{font-size:17px;font-weight:600}.head{font-weight:600}
-@media (prefers-color-scheme:dark){.surface{fill:#191919}.ink{fill:#efefef}.soft{fill:#9c9c9c}.grid{stroke:#383838}.mean{stroke:#338ced}.dot{fill:#338ced;stroke:#191919}.run{fill:#338ced}.base{stroke:#9c9c9c}}
+@media (prefers-color-scheme:dark){.surface{fill:#191919}.ink{fill:#efefef}.soft{fill:#9c9c9c}.grid{stroke:#383838}.mean{stroke:#338ced}.dot{fill:#338ced;stroke:#191919}.beside{stroke:#8c8c8c}.besideDot{stroke:#191919}.base{stroke:#9c9c9c}}
 </style>
-<rect class="surface" width="960" height="300"/><text class="ink title" x="20" y="30">Baseline is being collected</text><text class="soft" x="20" y="52">claude-opus-5-6, high effort</text>
-<text class="ink head" x="64" y="82">Score, 100% is the best plan known</text><text class="ink head" x="524" y="82">Quality findings per 100 lines, lower is better</text>
-<text class="soft" x="64" y="106">Day plan</text><text class="soft" x="524" y="106">Day plan</text>
-<line class="grid" x1="64" x2="408" y1="236.0" y2="236.0"/><text class="soft" x="56" y="240.0" text-anchor="end">90%</text>
-<line class="grid" x1="64" x2="408" y1="176.0" y2="176.0"/><text class="soft" x="56" y="180.0" text-anchor="end">100%</text>
-<line class="grid" x1="64" x2="408" y1="116.0" y2="116.0"/><text class="soft" x="56" y="120.0" text-anchor="end">110%</text>
-<path class="mean" d="M150.0 187.0L322.0 189.5"/>
-<circle class="run" cx="150.0" cy="185.2" r="4"><title>2026-12-26: 98.5</title></circle>
-<circle class="run" cx="150.0" cy="188.7" r="4"><title>2026-12-26: 97.9</title></circle>
-<circle class="dot" cx="150.0" cy="187.0" r="5"><title>2026-12-26, mean: 98.2</title></circle>
-<circle class="dot" cx="322.0" cy="189.5" r="5"><title>2026-12-27, mean: 97.8</title></circle>
-<text class="ink head" x="416" y="193.5">97.8%</text>
-<line class="grid" x1="524" x2="868" y1="236.0" y2="236.0"/><text class="soft" x="516" y="240.0" text-anchor="end">0</text>
-<line class="grid" x1="524" x2="868" y1="176.0" y2="176.0"/><text class="soft" x="516" y="180.0" text-anchor="end">2</text>
-<line class="grid" x1="524" x2="868" y1="116.0" y2="116.0"/><text class="soft" x="516" y="120.0" text-anchor="end">4</text>
-<path class="mean" d="M610.0 162.4L782.0 236.0"/>
-<circle class="run" cx="610.0" cy="130.9" r="4"><title>2026-12-26: 3.5</title></circle>
-<circle class="run" cx="610.0" cy="194.0" r="4"><title>2026-12-26: 1.4</title></circle>
-<circle class="dot" cx="610.0" cy="162.4" r="5"><title>2026-12-26, mean: 2.5</title></circle>
-<circle class="dot" cx="782.0" cy="236.0" r="5"><title>2026-12-27, mean: 0.0</title></circle>
-<text class="ink head" x="876" y="240.0">0.0</text>
-<text class="soft" x="150.0" y="274" text-anchor="middle">2026-12-26</text>
-<text class="soft" x="322.0" y="274" text-anchor="middle">2026-12-27</text>
-<text class="soft" x="610.0" y="274" text-anchor="middle">2026-12-26</text>
-<text class="soft" x="782.0" y="274" text-anchor="middle">2026-12-27</text>
+<rect class="surface" width="960" height="452"/><text class="ink title" x="20" y="30">Baseline complete, the first five days are being collected</text><text class="soft" x="20" y="52">claude-opus-5-6, high effort</text>
 <text class="soft" x="940" y="30" text-anchor="end">nerfwatch by Angry Nerds</text>
+<text class="ink head" x="60" y="92">Overall score, mean of the layers</text>
+<line class="grid" x1="60" x2="480" y1="234.0" y2="234.0"/><text class="soft" x="54" y="238.0" text-anchor="end">90%</text>
+<line class="grid" x1="60" x2="480" y1="169.0" y2="169.0"/><text class="soft" x="54" y="173.0" text-anchor="end">95%</text>
+<line class="grid" x1="60" x2="480" y1="104.0" y2="104.0"/><text class="soft" x="54" y="108.0" text-anchor="end">100%</text>
+<line class="base" x1="60" x2="480" y1="117.9" y2="117.9"/>
+<path class="beside" d="M270.0 118.7"/>
+<circle class="besideDot" cx="270.0" cy="118.7" r="4"><title>Sonnet 2026-12-27: 98.9</title></circle>
+<path class="mean" d="M270.0 117.9"/>
+<circle class="dot" cx="270.0" cy="117.9" r="4"><title>Opus 2026-12-27: 98.9</title></circle>
+<text class="ink head" x="488" y="114.3">98.9% Opus</text>
+<text class="soft" x="488" y="130.3">98.9% Sonnet</text>
+<text class="ink head" x="640" y="92">Quality findings per 100 lines, lower is better</text>
+<line class="grid" x1="640" x2="850" y1="234.0" y2="234.0"/><text class="soft" x="634" y="238.0" text-anchor="end">0</text>
+<line class="grid" x1="640" x2="850" y1="169.0" y2="169.0"/><text class="soft" x="634" y="173.0" text-anchor="end">1</text>
+<line class="grid" x1="640" x2="850" y1="104.0" y2="104.0"/><text class="soft" x="634" y="108.0" text-anchor="end">2</text>
+<line class="base" x1="640" x2="850" y1="205.2" y2="205.2"/>
+<path class="beside" d="M745.0 180.8"/>
+<circle class="besideDot" cx="745.0" cy="180.8" r="4"><title>Sonnet 2026-12-27: 0.8</title></circle>
+<path class="mean" d="M745.0 205.2"/>
+<circle class="dot" cx="745.0" cy="205.2" r="4"><title>Opus 2026-12-27: 0.4</title></circle>
+<text class="soft" x="858" y="184.8">0.8 Sonnet</text>
+<text class="ink head" x="858" y="209.2">0.4 Opus</text>
+<text class="soft" x="270.0" y="256" text-anchor="middle">12-27</text>
+<text class="soft" x="745.0" y="256" text-anchor="middle">12-27</text>
+<text class="ink head" x="60" y="304">Rules</text>
+<line class="grid" x1="60" x2="134" y1="400.0" y2="400.0"/><text class="soft" x="54" y="404.0" text-anchor="end">90%</text>
+<line class="grid" x1="60" x2="134" y1="358.0" y2="358.0"/><text class="soft" x="54" y="362.0" text-anchor="end">95%</text>
+<line class="grid" x1="60" x2="134" y1="316.0" y2="316.0"/><text class="soft" x="54" y="320.0" text-anchor="end">100%</text>
+<line class="base" x1="60" x2="134" y1="316.0" y2="316.0"/>
+<path class="beside" d="M97.0 316.0"/>
+<circle class="besideDot" cx="97.0" cy="316.0" r="4"><title> 2026-12-27: 100.0</title></circle>
+<path class="mean" d="M97.0 316.0"/>
+<circle class="dot" cx="97.0" cy="316.0" r="4"><title> 2026-12-27: 100.0</title></circle>
+<text class="ink head" x="142" y="320.0">100.0%</text>
+<text class="ink head" x="242" y="304">API</text>
+<line class="grid" x1="242" x2="316" y1="400.0" y2="400.0"/><text class="soft" x="236" y="404.0" text-anchor="end">90%</text>
+<line class="grid" x1="242" x2="316" y1="358.0" y2="358.0"/><text class="soft" x="236" y="362.0" text-anchor="end">95%</text>
+<line class="grid" x1="242" x2="316" y1="316.0" y2="316.0"/><text class="soft" x="236" y="320.0" text-anchor="end">100%</text>
+<line class="base" x1="242" x2="316" y1="317.3" y2="317.3"/>
+<path class="beside" d="M279.0 316.0"/>
+<circle class="besideDot" cx="279.0" cy="316.0" r="4"><title> 2026-12-27: 100.0</title></circle>
+<path class="mean" d="M279.0 317.3"/>
+<circle class="dot" cx="279.0" cy="317.3" r="4"><title> 2026-12-27: 99.8</title></circle>
+<text class="ink head" x="324" y="321.3">99.8%</text>
+<text class="ink head" x="424" y="304">Board</text>
+<line class="grid" x1="424" x2="498" y1="400.0" y2="400.0"/><text class="soft" x="418" y="404.0" text-anchor="end">90%</text>
+<line class="grid" x1="424" x2="498" y1="358.0" y2="358.0"/><text class="soft" x="418" y="362.0" text-anchor="end">95%</text>
+<line class="grid" x1="424" x2="498" y1="316.0" y2="316.0"/><text class="soft" x="418" y="320.0" text-anchor="end">100%</text>
+<line class="base" x1="424" x2="498" y1="334.1" y2="334.1"/>
+<path class="beside" d="M461.0 318.9"/>
+<circle class="besideDot" cx="461.0" cy="318.9" r="4"><title> 2026-12-27: 99.7</title></circle>
+<path class="mean" d="M461.0 334.1"/>
+<circle class="dot" cx="461.0" cy="334.1" r="4"><title> 2026-12-27: 97.8</title></circle>
+<text class="ink head" x="506" y="338.1">97.8%</text>
+<text class="ink head" x="606" y="304">Infrastructure</text>
+<line class="grid" x1="606" x2="680" y1="400.0" y2="400.0"/><text class="soft" x="600" y="404.0" text-anchor="end">90%</text>
+<line class="grid" x1="606" x2="680" y1="358.0" y2="358.0"/><text class="soft" x="600" y="362.0" text-anchor="end">95%</text>
+<line class="grid" x1="606" x2="680" y1="316.0" y2="316.0"/><text class="soft" x="600" y="320.0" text-anchor="end">100%</text>
+<line class="base" x1="606" x2="680" y1="316.0" y2="316.0"/>
+<path class="beside" d="M643.0 316.0"/>
+<circle class="besideDot" cx="643.0" cy="316.0" r="4"><title> 2026-12-27: 100.0</title></circle>
+<path class="mean" d="M643.0 316.0"/>
+<circle class="dot" cx="643.0" cy="316.0" r="4"><title> 2026-12-27: 100.0</title></circle>
+<text class="ink head" x="688" y="320.0">100.0%</text>
+<text class="ink head" x="788" y="304">Day plan</text>
+<line class="grid" x1="788" x2="862" y1="400.0" y2="400.0"/><text class="soft" x="782" y="404.0" text-anchor="end">90%</text>
+<line class="grid" x1="788" x2="862" y1="358.0" y2="358.0"/><text class="soft" x="782" y="362.0" text-anchor="end">95%</text>
+<line class="grid" x1="788" x2="862" y1="316.0" y2="316.0"/><text class="soft" x="782" y="320.0" text-anchor="end">100%</text>
+<line class="base" x1="788" x2="862" y1="341.5" y2="341.5"/>
+<path class="beside" d="M825.0 360.6"/>
+<circle class="besideDot" cx="825.0" cy="360.6" r="4"><title> 2026-12-27: 94.7</title></circle>
+<path class="mean" d="M825.0 341.5"/>
+<circle class="dot" cx="825.0" cy="341.5" r="4"><title> 2026-12-27: 97.0</title></circle>
+<text class="ink head" x="870" y="345.5">97.0%</text>
+<text class="soft" x="20" y="434">By layer, in the same colours: hidden tests passed, and for the day plan the score against the best plan known.</text>
 </svg>
