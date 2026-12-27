@@ -35,7 +35,7 @@ def settings(run: pathlib.Path) -> str:
 def environment(run: pathlib.Path) -> dict[str, str]:
     """A fixed environment, so nothing personal or accidental reaches the model."""
     kept = {name: os.environ[name] for name in ("HOME", "USER", "TMPDIR", "CLAUDE_CODE_OAUTH_TOKEN") if name in os.environ}
-    tools = [str(pathlib.Path(found).parent) for name in ("claude", "dotnet", "node") if (found := shutil.which(name))]
+    tools = [str(pathlib.Path(found).parent) for name in ("claude", "dotnet", "node", "tofu") if (found := shutil.which(name))]
     return kept | {
         "PATH": ":".join(dict.fromkeys(tools + PATHS)), "LANG": "en_US.UTF-8", "TZ": "UTC", "DISABLE_AUTOUPDATER": "1",
         "NUGET_PACKAGES": str(WORK / "nuget"), "TF_PLUGIN_CACHE_DIR": str(WORK / "tofu"), "TF_CLI_CONFIG_FILE": str(run / "home/tofu.rc"), "PLUGIN_UNIX_SOCKET_DIR": str(run / "home"), "CHECKPOINT_DISABLE": "1", "DOTNET_CLI_HOME": str(run / "home"), "DOTNET_NOLOGO": "1", "DOTNET_CLI_TELEMETRY_OPTOUT": "1",

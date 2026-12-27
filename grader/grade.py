@@ -21,7 +21,7 @@ GIVEN["app"] = CONFIG + DOMAIN + ["src/SlackWater.Domain/DayCall.cs", "src/Slack
 class GraderFault(Exception):
     """The grader itself failed, so the run has no result yet."""
 
-def run(folder: pathlib.Path, *command: str, seconds: int = 300, **env: str) -> subprocess.CompletedProcess:
+def run(folder: pathlib.Path, *command: str, seconds: int = 900, **env: str) -> subprocess.CompletedProcess:
     fixed = {"MSBUILDDISABLENODEREUSE": "1", "DOTNET_CLI_USE_MSBUILD_SERVER": "0", "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1"}
     clean = {name: value for name, value in os.environ.items() if not name.startswith(("CLAUDE", "ANTHROPIC", "GH_", "GITHUB_TOKEN"))}
     try:
