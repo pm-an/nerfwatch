@@ -2,6 +2,8 @@
 
 A change to the task, the starting point, the hidden tests, the tool version or the decision rule starts a new series.
 
+There is one exception. When a hidden test turns out to fail correct code, it is corrected and every run of the series is graded again with it. The code of the runs stays as it was, and each grade lists what was graded again. This happened once, on 28 December 2026, the day after the baseline, with two board tests. One scrolled the chart in steps that were too long and missed names that were fully visible. The other wanted the words "Nothing here" inside the empty list, while the specification does not say whether they stand in it or beside it.
+
 ## Question
 
 Does the same model, on the same settings, build measurably worse software than it did during its baseline?

@@ -1,0 +1,92 @@
+name: Grade the board again
+
+on:
+  workflow_dispatch:
+    inputs:
+      series:
+        description: Series name
+        default: app-1
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  SERIES: ${{ inputs.series }}
+
+jobs:
+  grade:
+    name: Hidden board tests on the archived code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: runs
+          path: archive
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ vars.GRADER_REPOSITORY }}
+          ssh-key: ${{ secrets.GRADER_READ_KEY }}
+          path: hidden
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install the graders
+        run: |
+          pip install --quiet --requirement grader/requirements.txt
+          npm ci --prefix hidden/stage3 --silent --no-audit --no-fund
+          cd hidden/stage3 && npx playwright install --with-deps chromium
+      - name: Grade
+        env:
+          BENCH_HIDDEN: ${{ github.workspace }}/hidden
+        run: python3 grader/regrade.py archive --series "$SERIES" --out graded
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: graded-again
+          path: graded
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish the grades and the chart
+    needs: grade
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: runs
+          path: archive
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: graded-again
+          path: archive
+      - name: Update the chart and the table
+        run: python3 runner/report.py --series "$SERIES" --control "$SERIES-sonnet" --runs archive
+      - name: Push
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          save() {
+            git -C "$1" add --all -- "${@:2}"
+            git -C "$1" diff --cached --quiet && return
+            git -C "$1" commit --quiet --message "Grade the board again after a test was corrected"
+            git -C "$1" push --quiet
+          }
+          save archive .
+          save . results README.md

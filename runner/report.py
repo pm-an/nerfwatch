@@ -137,7 +137,7 @@ def table(runs: list[dict], control: list[dict], said: str) -> str:
     count = len(split(runs)[1]) if len(runs) >= BASELINE_RUNS else 0
     layers = [name for name in LAYERS if any(name in run["layers"] for run in runs)]
     names = ["Overall", *(LAYERS[name] for name in layers)] if len(layers) > 1 else ["Score"]
-    out = [f"**{said}.** " + (f"{count} days after the baseline." if len(runs) >= BASELINE_RUNS else f"{len(runs)} of {BASELINE_RUNS} baseline runs."), "",
+    out = [f"**{said}.** " + (f"{count} {'day' if count == 1 else 'days'} after the baseline." if len(runs) >= BASELINE_RUNS else f"{len(runs)} of {BASELINE_RUNS} baseline runs."), "",
            f"| Model | Runs | {' | '.join(names)} | Findings per 100 lines | Minutes |", "|---" * (len(names) + 4) + "|"]
     for those, role in ((runs, ""), (control, " (control)")):
         if those:
