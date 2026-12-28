@@ -1,0 +1,5 @@
+/* A button that waits for a save keeps the keyboard, so it only looks disabled. */
+button[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.6;
+}

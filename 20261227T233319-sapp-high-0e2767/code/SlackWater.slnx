@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/SlackWater.Domain/SlackWater.Domain.csproj" />
+  <Project Path="src/SlackWater.Application/SlackWater.Application.csproj" />
+  <Project Path="src/SlackWater.Infrastructure/SlackWater.Infrastructure.csproj" />
+  <Project Path="src/SlackWater.Api/SlackWater.Api.csproj" />
+  <Project Path="tests/SlackWater.Domain.Tests/SlackWater.Domain.Tests.csproj" />
+  <Project Path="tests/SlackWater.Api.Tests/SlackWater.Api.Tests.csproj" />
+</Solution>

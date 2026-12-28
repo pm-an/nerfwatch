@@ -1,0 +1,33 @@
+/* The time axis is a size container, so 1cqw is one percent of the period for everything drawn on it. */
+.time-axis {
+  container-type: inline-size;
+}
+
+/* A ship seen from above, with its bow in the direction of time. */
+.hull {
+  clip-path: polygon(0 0, calc(100% - min(0.75rem, 50%)) 0, 100% 50%, calc(100% - min(0.75rem, 50%)) 100%, 0 100%);
+}
+
+/* The recommended track of a chart: a dashed line through the channel. */
+.track {
+  background: repeating-linear-gradient(to right, currentcolor 0 0.25rem, transparent 0.25rem 0.375rem);
+}
+
+.closed-water {
+  background: repeating-linear-gradient(135deg, var(--color-problem-soft) 0 0.375rem, var(--color-paper-raised) 0.375rem 0.75rem);
+}
+
+/* The black and white scale along the edge of a chart, six hours for each part. */
+.scale-bar {
+  background: repeating-linear-gradient(to right, var(--color-ink) 0 6.25cqw, var(--color-paper-raised) 6.25cqw 12.5cqw);
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+  }
+}
+
+.surface {
+  animation: surface 200ms ease-out;
+}

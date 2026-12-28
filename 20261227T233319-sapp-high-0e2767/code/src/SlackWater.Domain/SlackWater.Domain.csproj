@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- The day planner has a fixed amount of work to do, so a Debug build must run it at full speed too. -->
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+</Project>

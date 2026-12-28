@@ -1,0 +1,14 @@
+.chart-hours {
+  background-image: repeating-linear-gradient(to right, var(--color-paper-edge) 0 1px, transparent 1px 12.5%);
+}
+
+.chart-stay {
+  animation: chart-stay-in 220ms ease-out;
+}
+
+@keyframes chart-stay-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
