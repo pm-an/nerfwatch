@@ -9,7 +9,7 @@ Does Claude quietly get worse at building software after launch? Every day the s
 
 | Model | Runs | Overall | Rules | API | Board | Infrastructure | Day plan | Findings per 100 lines | Minutes |
 |---|---|---|---|---|---|---|---|---|---|
-| claude-opus-5-6, high | 9 | 99.1% | 100.0% | 99.9% | 98.7% | 100.0% | 97.0% | 0.5 | 61 |
+| claude-opus-5-6, high | 9 | 99.3% | 100.0% | 99.9% | 99.8% | 100.0% | 97.0% | 0.5 | 61 |
 | claude-sonnet-5-6, high (control) | 6 | 98.8% | 100.0% | 100.0% | 100.0% | 100.0% | 93.8% | 1.2 | 63 |
 
 The board Opus built on 2026-12-27:

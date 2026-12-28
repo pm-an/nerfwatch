@@ -3,7 +3,7 @@
   "verdict": "Baseline complete, the first five days are being collected",
   "days": {
     "2026-12-27": {
-      "tests": 0.4878048780487809,
+      "tests": 0.12195121951219523,
       "plan": 0.2662500000000012,
       "findings": -0.9606447377061863
     }
