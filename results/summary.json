@@ -1,6 +1,12 @@
 {
   "series": "app-1",
   "verdict": "Baseline complete, the first five days are being collected",
-  "days": {},
+  "days": {
+    "2026-12-27": {
+      "tests": 0.18292682926829285,
+      "plan": 0.2662500000000012,
+      "findings": -0.9606447377061863
+    }
+  },
   "void": []
 }

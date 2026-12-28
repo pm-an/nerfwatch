@@ -13,23 +13,23 @@ text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif}.title{font-size:17
 <line class="grid" x1="60" x2="480" y1="169.0" y2="169.0"/><text class="soft" x="54" y="173.0" text-anchor="end">95%</text>
 <line class="grid" x1="60" x2="480" y1="104.0" y2="104.0"/><text class="soft" x="54" y="108.0" text-anchor="end">100%</text>
 <line class="base" x1="60" x2="480" y1="117.9" y2="117.9"/>
-<path class="beside" d="M270.0 118.7"/>
-<circle class="besideDot" cx="270.0" cy="118.7" r="4"><title>Sonnet 2026-12-27: 98.9</title></circle>
-<path class="mean" d="M270.0 117.9"/>
-<circle class="dot" cx="270.0" cy="117.9" r="4"><title>Opus 2026-12-27: 98.9</title></circle>
-<text class="ink head" x="488" y="114.3">98.9% Opus</text>
-<text class="soft" x="488" y="130.3">98.9% Sonnet</text>
+<path class="beside" d="M270.0 120.9"/>
+<circle class="besideDot" cx="270.0" cy="120.9" r="4"><title>Sonnet 2026-12-27: 98.7</title></circle>
+<path class="mean" d="M270.0 117.7"/>
+<circle class="dot" cx="270.0" cy="117.7" r="4"><title>Opus 2026-12-27: 98.9</title></circle>
+<text class="ink head" x="488" y="115.3">98.9% Opus</text>
+<text class="soft" x="488" y="131.3">98.7% Sonnet</text>
 <text class="ink head" x="640" y="92">Quality findings per 100 lines, lower is better</text>
 <line class="grid" x1="640" x2="850" y1="234.0" y2="234.0"/><text class="soft" x="634" y="238.0" text-anchor="end">0</text>
 <line class="grid" x1="640" x2="850" y1="169.0" y2="169.0"/><text class="soft" x="634" y="173.0" text-anchor="end">1</text>
 <line class="grid" x1="640" x2="850" y1="104.0" y2="104.0"/><text class="soft" x="634" y="108.0" text-anchor="end">2</text>
 <line class="base" x1="640" x2="850" y1="205.2" y2="205.2"/>
-<path class="beside" d="M745.0 180.8"/>
-<circle class="besideDot" cx="745.0" cy="180.8" r="4"><title>Sonnet 2026-12-27: 0.8</title></circle>
-<path class="mean" d="M745.0 205.2"/>
-<circle class="dot" cx="745.0" cy="205.2" r="4"><title>Opus 2026-12-27: 0.4</title></circle>
-<text class="soft" x="858" y="184.8">0.8 Sonnet</text>
-<text class="ink head" x="858" y="209.2">0.4 Opus</text>
+<path class="beside" d="M745.0 156.5"/>
+<circle class="besideDot" cx="745.0" cy="156.5" r="4"><title>Sonnet 2026-12-27: 1.2</title></circle>
+<path class="mean" d="M745.0 201.8"/>
+<circle class="dot" cx="745.0" cy="201.8" r="4"><title>Opus 2026-12-27: 0.5</title></circle>
+<text class="soft" x="858" y="160.5">1.2 Sonnet</text>
+<text class="ink head" x="858" y="205.8">0.5 Opus</text>
 <text class="soft" x="270.0" y="256" text-anchor="middle">12-27</text>
 <text class="soft" x="745.0" y="256" text-anchor="middle">12-27</text>
 <text class="ink head" x="60" y="304">Rules</text>
@@ -49,19 +49,19 @@ text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif}.title{font-size:17
 <line class="base" x1="242" x2="316" y1="317.3" y2="317.3"/>
 <path class="beside" d="M279.0 316.0"/>
 <circle class="besideDot" cx="279.0" cy="316.0" r="4"><title> 2026-12-27: 100.0</title></circle>
-<path class="mean" d="M279.0 317.3"/>
-<circle class="dot" cx="279.0" cy="317.3" r="4"><title> 2026-12-27: 99.8</title></circle>
-<text class="ink head" x="324" y="321.3">99.8%</text>
+<path class="mean" d="M279.0 317.2"/>
+<circle class="dot" cx="279.0" cy="317.2" r="4"><title> 2026-12-27: 99.9</title></circle>
+<text class="ink head" x="324" y="321.2">99.9%</text>
 <text class="ink head" x="424" y="304">Board</text>
 <line class="grid" x1="424" x2="498" y1="400.0" y2="400.0"/><text class="soft" x="418" y="404.0" text-anchor="end">90%</text>
 <line class="grid" x1="424" x2="498" y1="358.0" y2="358.0"/><text class="soft" x="418" y="362.0" text-anchor="end">95%</text>
 <line class="grid" x1="424" x2="498" y1="316.0" y2="316.0"/><text class="soft" x="418" y="320.0" text-anchor="end">100%</text>
 <line class="base" x1="424" x2="498" y1="334.1" y2="334.1"/>
-<path class="beside" d="M461.0 318.9"/>
-<circle class="besideDot" cx="461.0" cy="318.9" r="4"><title> 2026-12-27: 99.7</title></circle>
-<path class="mean" d="M461.0 334.1"/>
-<circle class="dot" cx="461.0" cy="334.1" r="4"><title> 2026-12-27: 97.8</title></circle>
-<text class="ink head" x="506" y="338.1">97.8%</text>
+<path class="beside" d="M461.0 318.4"/>
+<circle class="besideDot" cx="461.0" cy="318.4" r="4"><title> 2026-12-27: 99.7</title></circle>
+<path class="mean" d="M461.0 333.7"/>
+<circle class="dot" cx="461.0" cy="333.7" r="4"><title> 2026-12-27: 97.9</title></circle>
+<text class="ink head" x="506" y="337.7">97.9%</text>
 <text class="ink head" x="606" y="304">Infrastructure</text>
 <line class="grid" x1="606" x2="680" y1="400.0" y2="400.0"/><text class="soft" x="600" y="404.0" text-anchor="end">90%</text>
 <line class="grid" x1="606" x2="680" y1="358.0" y2="358.0"/><text class="soft" x="600" y="362.0" text-anchor="end">95%</text>
@@ -77,10 +77,10 @@ text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif}.title{font-size:17
 <line class="grid" x1="788" x2="862" y1="358.0" y2="358.0"/><text class="soft" x="782" y="362.0" text-anchor="end">95%</text>
 <line class="grid" x1="788" x2="862" y1="316.0" y2="316.0"/><text class="soft" x="782" y="320.0" text-anchor="end">100%</text>
 <line class="base" x1="788" x2="862" y1="341.5" y2="341.5"/>
-<path class="beside" d="M825.0 360.6"/>
-<circle class="besideDot" cx="825.0" cy="360.6" r="4"><title> 2026-12-27: 94.7</title></circle>
-<path class="mean" d="M825.0 341.5"/>
-<circle class="dot" cx="825.0" cy="341.5" r="4"><title> 2026-12-27: 97.0</title></circle>
-<text class="ink head" x="870" y="345.5">97.0%</text>
+<path class="beside" d="M825.0 368.0"/>
+<circle class="besideDot" cx="825.0" cy="368.0" r="4"><title> 2026-12-27: 93.8</title></circle>
+<path class="mean" d="M825.0 341.3"/>
+<circle class="dot" cx="825.0" cy="341.3" r="4"><title> 2026-12-27: 97.0</title></circle>
+<text class="ink head" x="870" y="345.3">97.0%</text>
 <text class="soft" x="20" y="434">By layer, in the same colours: hidden tests passed, and for the day plan the score against the best plan known.</text>
 </svg>
