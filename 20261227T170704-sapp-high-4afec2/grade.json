@@ -21,7 +21,7 @@
   "listPriceUsd": 11.568082999999998,
   "leftProcesses": 0,
   "denied": 4,
-  "hiddenTests": "e199d05608767825d966ea9f7e548f95c024b2b81599b4ef136bf1eb639db4e3",
+  "hiddenTests": "801e9e3a4b81cd71512e247d1b31d31956524f26cdff121667865df4029a7059",
   "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
   "changedGivenFiles": [],
   "leftoverFolders": [],
@@ -315,5 +315,12 @@
         "findings": []
       }
     }
-  }
+  },
+  "regraded": [
+    {
+      "part": "3",
+      "hiddenTestsBefore": "e199d05608767825d966ea9f7e548f95c024b2b81599b4ef136bf1eb639db4e3",
+      "hiddenPassedBefore": 56
+    }
+  ]
 }

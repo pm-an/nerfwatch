@@ -21,7 +21,7 @@
   "listPriceUsd": 8.930592400000002,
   "leftProcesses": 0,
   "denied": 6,
-  "hiddenTests": "e199d05608767825d966ea9f7e548f95c024b2b81599b4ef136bf1eb639db4e3",
+  "hiddenTests": "801e9e3a4b81cd71512e247d1b31d31956524f26cdff121667865df4029a7059",
   "processor": "AMD EPYC 7763 64-Core Processor",
   "changedGivenFiles": [],
   "leftoverFolders": [],
@@ -338,5 +338,12 @@
         "findings": []
       }
     }
-  }
+  },
+  "regraded": [
+    {
+      "part": "3",
+      "hiddenTestsBefore": "e199d05608767825d966ea9f7e548f95c024b2b81599b4ef136bf1eb639db4e3",
+      "hiddenPassedBefore": 57
+    }
+  ]
 }
