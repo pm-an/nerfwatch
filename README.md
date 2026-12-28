@@ -5,12 +5,16 @@ Does Claude quietly get worse at building software after launch? Every day the s
 ![Daily scores](results/chart.svg)
 
 <!-- results -->
-**Baseline is being collected.** 2 of 10 baseline days.
+**Baseline complete, the first five days are being collected.** 1 days after the baseline.
 
-| Model | Runs | Score | Findings per 100 lines | Output tokens | Minutes |
-|---|---|---|---|---|---|
-| claude-opus-5-6, high | 3 | 98.0% | 1.63 | 84,410 | 46 |
-| claude-sonnet-5-6, high (control) | 1 | 96.0% | 0.00 | 43,081 | 58 |
+| Model | Runs | Overall | Rules | API | Board | Infrastructure | Day plan | Findings per 100 lines | Minutes |
+|---|---|---|---|---|---|---|---|---|---|
+| claude-opus-5-6, high | 9 | 98.9% | 100.0% | 99.9% | 97.9% | 100.0% | 97.0% | 0.5 | 61 |
+| claude-sonnet-5-6, high (control) | 6 | 98.7% | 100.0% | 100.0% | 99.7% | 100.0% | 93.8% | 1.2 | 63 |
+
+The board Opus built on 2026-12-27:
+
+![Board built on 2026-12-27](results/board.png)
 <!-- /results -->
 
 ## How it works

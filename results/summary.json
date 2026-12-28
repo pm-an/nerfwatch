@@ -1,14 +1,11 @@
 {
-  "series": "github-1",
-  "verdict": "Baseline is being collected",
+  "series": "app-1",
+  "verdict": "Baseline complete, the first five days are being collected",
   "days": {
-    "2026-12-26": {
-      "correctness": 0.13999999999999568,
-      "findings": 0.5677475529914641
-    },
     "2026-12-27": {
-      "correctness": -0.28000000000000247,
-      "findings": -1.1354951059829281
+      "tests": 0.18292682926829285,
+      "plan": 0.2662500000000012,
+      "findings": -0.9606447377061863
     }
   },
   "void": []
