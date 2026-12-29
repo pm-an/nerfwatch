@@ -1,0 +1,44 @@
+@layer components {
+  .chart-paper {
+    min-width: 48rem;
+  }
+
+  .chart-closed {
+    border-inline: 2px solid var(--color-problem);
+    background: var(--color-problem-soft);
+  }
+
+  .chart-passable {
+    border-inline: 1px dashed var(--color-water-deep);
+  }
+
+  .chart-hull {
+    border: 2px solid var(--color-ship);
+    border-radius: 2px 999px 999px 2px;
+    background-color: var(--color-ship);
+  }
+
+  .chart-hull-proposed {
+    border: 2px dashed var(--color-ship-preview);
+    border-radius: 2px 999px 999px 2px;
+    background-color: var(--color-paper-raised);
+  }
+
+  .chart-transit {
+    border-block: 2px solid var(--color-ship);
+  }
+
+  .chart-transit-proposed {
+    border-block: 2px dashed var(--color-ship-preview);
+  }
+
+  .chart-ship {
+    animation: chart-ship-arrives 220ms ease-out;
+  }
+
+  @keyframes chart-ship-arrives {
+    from {
+      translate: -0.75rem 0;
+    }
+  }
+}

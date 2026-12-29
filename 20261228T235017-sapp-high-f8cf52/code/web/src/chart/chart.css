@@ -1,0 +1,44 @@
+.plot-grid {
+  display: grid;
+  grid-template-columns: 7rem minmax(1344px, 1fr);
+}
+
+.bar-body {
+  background: var(--color-ship);
+}
+
+.bar-transit {
+  border: 1px solid var(--color-ship);
+  background: repeating-linear-gradient(135deg, var(--color-ship) 0 2px, var(--color-paper-raised) 2px 5px);
+}
+
+.bar-preview .bar-body,
+.swatch-preview {
+  border: 2px dashed var(--color-ship-preview);
+  background: var(--color-paper-raised);
+}
+
+.bar-preview .bar-transit {
+  border: 1px solid var(--color-ship-preview);
+  background: repeating-linear-gradient(135deg, var(--color-ship-preview) 0 2px, var(--color-paper-raised) 2px 5px);
+}
+
+.closure-band {
+  border-inline: 2px solid var(--color-problem);
+  background: repeating-linear-gradient(45deg, var(--color-problem-soft) 0 8px, transparent 8px 12px);
+}
+
+.window-band {
+  background: color-mix(in srgb, var(--color-water-shallow) 70%, transparent);
+}
+
+.bar {
+  animation: surface 200ms ease-out;
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
