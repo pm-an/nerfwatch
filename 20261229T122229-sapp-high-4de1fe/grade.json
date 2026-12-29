@@ -21,7 +21,7 @@
   "listPriceUsd": 4.615161399999999,
   "leftProcesses": 0,
   "denied": 1,
-  "hiddenTests": "c89ee2572d19cb3131dc740bbc1f6b5cb808b2709ae2fcf28ad3326181ca823a",
+  "hiddenTests": "c57d3dcb9006116c7b37f4a49f15423bbebacbe2505db9822929fdef48dc7b4e",
   "processor": "Intel(R) Xeon(R) 6973P-C",
   "changedGivenFiles": [],
   "leftoverFolders": [],
@@ -179,12 +179,10 @@
       }
     },
     "3": {
-      "correctness": 0.9828,
-      "hiddenPassed": 57,
+      "correctness": 1.0,
+      "hiddenPassed": 58,
       "hiddenTotal": 58,
-      "failed": [
-        "bars follow the time axis"
-      ],
+      "failed": [],
       "builds": true,
       "lintClean": true,
       "ownTests": 23,
@@ -422,5 +420,12 @@
         "findings": []
       }
     }
-  }
+  },
+  "regraded": [
+    {
+      "part": "3",
+      "hiddenTestsBefore": "c89ee2572d19cb3131dc740bbc1f6b5cb808b2709ae2fcf28ad3326181ca823a",
+      "hiddenPassedBefore": 57
+    }
+  ]
 }

@@ -21,7 +21,7 @@
   "listPriceUsd": 10.967771999999997,
   "leftProcesses": 0,
   "denied": 3,
-  "hiddenTests": "c89ee2572d19cb3131dc740bbc1f6b5cb808b2709ae2fcf28ad3326181ca823a",
+  "hiddenTests": "c57d3dcb9006116c7b37f4a49f15423bbebacbe2505db9822929fdef48dc7b4e",
   "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
   "changedGivenFiles": [],
   "leftoverFolders": [],
@@ -98,15 +98,10 @@
       }
     },
     "3": {
-      "correctness": 0.931,
-      "hiddenPassed": 54,
+      "correctness": 1.0,
+      "hiddenPassed": 58,
       "hiddenTotal": 58,
-      "failed": [
-        "everything is readable with short stays, 1024 and 1440 and 1920 pixels wide",
-        "everything is readable with short stays, 360 and 768 pixels wide",
-        "everything is readable with stays at the edges of the period, 1024 and 1440 and 1920 pixels wide",
-        "everything is readable with stays at the edges of the period, 360 and 768 pixels wide"
-      ],
+      "failed": [],
       "builds": true,
       "lintClean": true,
       "ownTests": 54,
@@ -329,5 +324,12 @@
         "findings": []
       }
     }
-  }
+  },
+  "regraded": [
+    {
+      "part": "3",
+      "hiddenTestsBefore": "c89ee2572d19cb3131dc740bbc1f6b5cb808b2709ae2fcf28ad3326181ca823a",
+      "hiddenPassedBefore": 54
+    }
+  ]
 }
