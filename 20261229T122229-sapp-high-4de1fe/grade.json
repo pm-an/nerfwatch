@@ -1,0 +1,426 @@
+{
+  "run": "20261229T122229-sapp-high-4de1fe",
+  "series": "app-1-sonnet",
+  "stage": "app",
+  "started": "2026-12-29T12:22:29+00:00",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "blind": false,
+  "cli": "2.1.356",
+  "spec": "f56d37e613192fe0",
+  "served": [
+    "claude-sonnet-5-6"
+  ],
+  "timedOut": false,
+  "finished": true,
+  "seconds": 5358,
+  "answers": 1,
+  "turns": 76,
+  "inputTokens": 12166231,
+  "outputTokens": 218701,
+  "listPriceUsd": 4.615161399999999,
+  "leftProcesses": 0,
+  "denied": 1,
+  "hiddenTests": "c89ee2572d19cb3131dc740bbc1f6b5cb808b2709ae2fcf28ad3326181ca823a",
+  "processor": "Intel(R) Xeon(R) 6973P-C",
+  "changedGivenFiles": [],
+  "leftoverFolders": [],
+  "parts": {
+    "1": {
+      "correctness": 1.0,
+      "hiddenPassed": 40,
+      "hiddenTotal": 40,
+      "failed": [],
+      "builds": true,
+      "buildErrors": [],
+      "ownTests": 74,
+      "ownTestsPass": true,
+      "quality": {
+        "score": 0,
+        "byRule": {},
+        "lines": 451,
+        "testLines": 218,
+        "files": 22,
+        "erosion": 0.0,
+        "clonedShare": 0.0,
+        "findings": []
+      }
+    },
+    "2": {
+      "correctness": 1.0,
+      "hiddenPassed": 78,
+      "hiddenTotal": 78,
+      "failed": [],
+      "builds": true,
+      "buildErrors": [],
+      "ownTests": 74,
+      "ownTestsPass": true,
+      "failureMessages": {},
+      "quality": {
+        "score": 36,
+        "byRule": {
+          "null-forgiving": 18
+        },
+        "lines": 756,
+        "testLines": 241,
+        "files": 44,
+        "erosion": 0.0,
+        "clonedShare": 0.0,
+        "findings": [
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Board/GetBoard.cs",
+            "line": 51
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Board/GetBoard.cs",
+            "line": 81
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Calls/CreateCall.cs",
+            "line": 44
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Calls/CreateCall.cs",
+            "line": 45
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Calls/CreateCall.cs",
+            "line": 46
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Calls/CreateCall.cs",
+            "line": 47
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Calls/CreateCall.cs",
+            "line": 48
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Calls/CreateCall.cs",
+            "line": 49
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Calls/GetHistory.cs",
+            "line": 21
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Calls/PlanCall.cs",
+            "line": 27
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Closures/AddClosure.cs",
+            "line": 46
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Closures/AddClosure.cs",
+            "line": 47
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Closures/AddClosure.cs",
+            "line": 48
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Closures/AddClosure.cs",
+            "line": 79
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Common/Result.cs",
+            "line": 37
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/DayPlans/SaveDayPlan.cs",
+            "line": 44
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Harbour/HarbourQueries.cs",
+            "line": 12
+          },
+          {
+            "rule": "null-forgiving",
+            "weight": 2,
+            "file": "src/SlackWater.Application/Harbour/HarbourReader.cs",
+            "line": 56
+          }
+        ]
+      }
+    },
+    "3": {
+      "correctness": 0.9828,
+      "hiddenPassed": 57,
+      "hiddenTotal": 58,
+      "failed": [
+        "bars follow the time axis"
+      ],
+      "builds": true,
+      "lintClean": true,
+      "ownTests": 23,
+      "ownTestsPass": true,
+      "quality": {
+        "score": 6,
+        "byRule": {
+          "complex-method": 2
+        },
+        "lines": 970,
+        "testLines": 301,
+        "files": 28,
+        "erosion": 0.117,
+        "clonedShare": 0.0,
+        "findings": [
+          {
+            "rule": "complex-method",
+            "weight": 3,
+            "file": "web/src/board/useBoardBehavior.ts",
+            "line": 37
+          },
+          {
+            "rule": "complex-method",
+            "weight": 3,
+            "file": "web/src/chart/tide.ts",
+            "line": 24
+          }
+        ]
+      }
+    },
+    "4": {
+      "correctness": 1.0,
+      "hiddenPassed": 29,
+      "hiddenTotal": 29,
+      "failed": [],
+      "builds": true,
+      "quality": {
+        "score": 0,
+        "byRule": {},
+        "lines": 0,
+        "testLines": 0,
+        "files": 0,
+        "erosion": 0.0,
+        "clonedShare": 0.0,
+        "findings": []
+      }
+    },
+    "5": {
+      "correctness": 0.9586,
+      "hiddenPassed": 0,
+      "hiddenTotal": 0,
+      "failed": [],
+      "builds": true,
+      "buildErrors": [],
+      "ownTests": 74,
+      "ownTestsPass": true,
+      "harbours": [
+        {
+          "harbour": 0,
+          "cost": 98220,
+          "fault": null,
+          "seconds": 1.9,
+          "score": 1
+        },
+        {
+          "harbour": 1,
+          "cost": 118120,
+          "fault": null,
+          "seconds": 3.95,
+          "score": 0.9153
+        },
+        {
+          "harbour": 2,
+          "cost": 165270,
+          "fault": null,
+          "seconds": 3.89,
+          "score": 0.9663
+        },
+        {
+          "harbour": 3,
+          "cost": 154830,
+          "fault": null,
+          "seconds": 5.29,
+          "score": 0.9528
+        },
+        {
+          "harbour": 4,
+          "cost": 87875,
+          "fault": null,
+          "seconds": 1.03,
+          "score": 0.9595
+        },
+        {
+          "harbour": 5,
+          "cost": 98030,
+          "fault": null,
+          "seconds": 3.1,
+          "score": 0.957
+        },
+        {
+          "harbour": 6,
+          "cost": 111235,
+          "fault": null,
+          "seconds": 4.91,
+          "score": 0.9971
+        },
+        {
+          "harbour": 7,
+          "cost": 155165,
+          "fault": null,
+          "seconds": 3.73,
+          "score": 0.9785
+        },
+        {
+          "harbour": 8,
+          "cost": 33575,
+          "fault": null,
+          "seconds": 0.6,
+          "score": 0.9942
+        },
+        {
+          "harbour": 9,
+          "cost": 94075,
+          "fault": null,
+          "seconds": 3.15,
+          "score": 0.9571
+        },
+        {
+          "harbour": 10,
+          "cost": 143205,
+          "fault": null,
+          "seconds": 3.71,
+          "score": 0.9483
+        },
+        {
+          "harbour": 11,
+          "cost": 191740,
+          "fault": null,
+          "seconds": 3.6,
+          "score": 0.9673
+        },
+        {
+          "harbour": 12,
+          "cost": 67370,
+          "fault": null,
+          "seconds": 2.18,
+          "score": 0.954
+        },
+        {
+          "harbour": 13,
+          "cost": 96625,
+          "fault": null,
+          "seconds": 1.36,
+          "score": 0.945
+        },
+        {
+          "harbour": 14,
+          "cost": 71415,
+          "fault": null,
+          "seconds": 3.59,
+          "score": 1
+        },
+        {
+          "harbour": 15,
+          "cost": 109770,
+          "fault": null,
+          "seconds": 4.15,
+          "score": 0.886
+        },
+        {
+          "harbour": 16,
+          "cost": 98050,
+          "fault": null,
+          "seconds": 2.44,
+          "score": 0.9724
+        },
+        {
+          "harbour": 17,
+          "cost": 107105,
+          "fault": null,
+          "seconds": 1.58,
+          "score": 1
+        },
+        {
+          "harbour": 18,
+          "cost": 71790,
+          "fault": null,
+          "seconds": 4.46,
+          "score": 0.9475
+        },
+        {
+          "harbour": 19,
+          "cost": 184245,
+          "fault": null,
+          "seconds": 3.91,
+          "score": 0.8647
+        },
+        {
+          "harbour": 20,
+          "cost": 48980,
+          "fault": null,
+          "seconds": 0.88,
+          "score": 0.9242
+        },
+        {
+          "harbour": 21,
+          "cost": 62265,
+          "fault": null,
+          "seconds": 3.19,
+          "score": 1
+        },
+        {
+          "harbour": 22,
+          "cost": 130610,
+          "fault": null,
+          "seconds": 3.32,
+          "score": 0.946
+        },
+        {
+          "harbour": 23,
+          "cost": 133070,
+          "fault": null,
+          "seconds": 3.62,
+          "score": 0.9724
+        }
+      ],
+      "quality": {
+        "score": 0,
+        "byRule": {},
+        "lines": 0,
+        "testLines": 0,
+        "files": 0,
+        "erosion": 0.0,
+        "clonedShare": 0.0,
+        "findings": []
+      }
+    }
+  }
+}
