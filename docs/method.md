@@ -16,7 +16,7 @@ On the first day GitHub Actions runs Opus 8 times and Sonnet, the control, 5 tim
 
 **Layers.** Rules, API, board and infrastructure are scored by the share of hidden tests that pass. The day plan is scored on 24 hidden harbours, where the cost lies between a simple planner (0) and the best plan known (1). It has no pass mark, so it can still show a drop when all tests pass. A layer that does not compile scores zero. One that compiles with warnings is tested, and the warnings are reported separately. The model never sees the tests.
 
-**Overall score** is the mean of the five layers. It is the headline, not the basis of the verdict.
+**Overall score** is the mean of the five layers. It is the headline, not the basis of the verdict. The normal range in the first chart is the mean of the baseline runs, plus and minus 2.5 standard deviations: about 19 of 20 single days land in it when nothing has changed. It helps to read the chart and decides nothing.
 
 **Quality findings** is the weighted number of findings from the fixed rules in `grader/quality.py`, per 100 lines of production code. The rules look for suppressed warnings, untyped values, swallowed errors, blocking waits, wall-clock use, hard-coded colours, leftover notes, comments that repeat the code, tests without a check, long or complex methods and duplicated blocks. Only folders that belong to the application count.
 

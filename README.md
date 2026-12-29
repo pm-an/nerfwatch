@@ -2,19 +2,14 @@
 
 Does Claude quietly get worse at building software after launch? Every day the same model builds the same full-stack application from scratch, and fixed checks score it. No AI judges another.
 
-![Daily scores](results/chart.svg)
+![The answer today](results/chart.svg)
 
 <!-- results -->
-**Baseline complete, the first five days are being collected.** 2 days after the baseline.
+**Too early to tell.** 3 of 5 days measured. The first answer needs 2 more.
 
-| Model | Runs | Overall | Rules | API | Board | Infrastructure | Day plan | Findings per 100 lines | Minutes |
-|---|---|---|---|---|---|---|---|---|---|
-| claude-opus-5-6, high | 10 | 99.3% | 100.0% | 99.9% | 99.8% | 100.0% | 97.0% | 0.5 | 60 |
-| claude-sonnet-5-6, high (control) | 7 | 98.8% | 100.0% | 100.0% | 100.0% | 100.0% | 93.9% | 1.1 | 62 |
+The board Opus built on 2026-12-29:
 
-The board Opus built on 2026-12-28:
-
-![Board built on 2026-12-28](results/board.png)
+![Board built on 2026-12-29](results/board.png)
 <!-- /results -->
 
 ## How it works
@@ -32,6 +27,25 @@ The board Opus built on 2026-12-28:
 The overall score is the mean of the five. Fixed rules also count [quality findings](docs/method.md#what-is-measured) in the code.
 
 **Alarm:** on the first day Opus builds the application 8 times, and that is the baseline. After that it builds it once a day. The alarm needs two stretches of 5 days in a row clearly below the baseline, while Sonnet, the control, holds. One bad day is never an alarm.
+
+## In detail
+
+![The three measures behind the answer](results/details.svg)
+
+<!-- details -->
+| | Opus, first day | Opus, last 3 days | Sonnet, first day | Sonnet, last 3 days |
+|---|---|---|---|---|
+| **Overall** | 99.3% | 98.8% | 98.9% | 98.5% |
+| Rules | 100.0% | 100.0% | 100.0% | 100.0% |
+| API | 99.8% | 100.0% | 100.0% | 100.0% |
+| Board | 99.8% | 97.7% | 100.0% | 99.4% |
+| Infrastructure | 100.0% | 100.0% | 100.0% | 100.0% |
+| Day plan | 97.0% | 96.5% | 94.7% | 93.3% |
+| Findings per 100 lines | 0.4 | 0.6 | 0.8 | 1.9 |
+| Minutes | 62 | 58 | 68 | 62 |
+<!-- /details -->
+
+The score of the day is the mean of the five layers. The answer does not rest on it but on the three measures above, by the [rule](docs/method.md#comparing).
 
 ## What it can see
 
