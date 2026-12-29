@@ -2,7 +2,11 @@
 
 A change to the task, the starting point, the hidden tests, the tool version or the decision rule starts a new series.
 
-There is one exception. When a hidden test turns out to fail correct code, it is corrected and every run of the series is graded again with it. The code of the runs stays as it was, and each grade lists what was graded again. This happened once, on 28 December 2026, the day after the baseline, with two board tests. One wanted a ship's name to show whole at one scroll position. The specification does not ask for that, and whether a long name fits depends on the fonts of the computer that grades. Now every piece of the name has to show at some position. The other wanted the words "Nothing here" inside the empty list, while the specification does not say whether they stand in it or beside it.
+There is one exception. When a hidden test turns out to fail correct code, it is corrected and every run of the series is graded again with it. The code of the runs stays as it was, and each grade lists what was graded again. This has happened twice, both times with two board tests.
+
+**28 December 2026,** the day after the baseline. One test wanted a ship's name to show whole at one scroll position. The specification does not ask for that, and whether a long name fits depends on the fonts of the computer that grades. Now every piece of the name has to show at some position. The other wanted the words "Nothing here" inside the empty list, while the specification does not say whether they stand in it or beside it.
+
+**29 December 2026.** We looked at these tests because Opus had failed four of them that day, so the reason came after a weak score. One wanted a ship's name within 24 pixels of its bar. The specification says "in the bar or beside it", and that board stacked long names under short stays, each whole and with a line to its bar. Now a name may also stand straight above or below its bar, up to 100 pixels away, as long as no other bar is nearer. The other test measured where the button of a bar starts, and a board by Sonnet made the whole row the button, with the bar drawn at the right time in it. Now the drawn bar is measured. Every board was graded again with both: Opus went from 54 to 58 of 58 for that day, Sonnet from 57 to 58, and no other run changed. All 66 versions broken on purpose are still caught.
 
 ## Question
 
