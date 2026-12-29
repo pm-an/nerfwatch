@@ -25,11 +25,11 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="firstDot faint" cx="103.7" cy="240.2" r="4.5"/>
 <circle class="firstDot faint" cx="107.2" cy="240.4" r="4.5"/>
 <circle class="firstDot faint" cx="110.7" cy="256.5" r="4.5"/>
-<path class="first" d="M139.2 241.7L180.0 241.2L220.8 293.1"/>
+<path class="first" d="M139.2 241.7L180.0 241.2L220.8 254.1"/>
 <circle class="firstDot" cx="139.2" cy="241.7" r="5"><title>Opus, 27 Dec: 99.4%</title></circle>
 <circle class="firstDot" cx="180.0" cy="241.2" r="5"><title>Opus, 28 Dec: 99.5%</title></circle>
-<circle class="firstDot" cx="220.8" cy="293.1" r="6.5"><title>Opus, 29 Dec: 97.6%</title></circle>
-<text class="ink now" x="235.8" y="301.1">97.6%</text>
+<circle class="firstDot" cx="220.8" cy="254.1" r="6.5"><title>Opus, 29 Dec: 99.0%</title></circle>
+<text class="ink now" x="235.8" y="262.1">99.0%</text>
 <text class="soft" x="68" y="424">First day</text>
 <text class="soft" x="220.8" y="424" text-anchor="middle">29 Dec</text>
 <text class="soft" x="768" y="458" text-anchor="end">nerfwatch by Angry Nerds</text>
