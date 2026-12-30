@@ -1,7 +1,7 @@
 {
   "series": "app-1",
   "verdict": "Too early to tell",
-  "why": "3 of 5 days measured. The first answer needs 2 more.",
+  "why": "4 of 5 days measured. The first answer needs 1 more.",
   "days": {
     "2026-12-27": {
       "tests": 0.12195121951219523,
@@ -17,6 +17,11 @@
       "tests": 0.12195121951219523,
       "plan": -1.913750000000003,
       "findings": 0.16199239431114865
+    },
+    "2026-12-30": {
+      "tests": 0.12195121951219523,
+      "plan": -0.12375000000000025,
+      "findings": -0.7686189901930293
     }
   },
   "void": []

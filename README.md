@@ -5,11 +5,11 @@ Does Claude quietly get worse at building software after launch? Every day the s
 ![The answer today](results/chart.svg)
 
 <!-- results -->
-**Too early to tell.** 3 of 5 days measured. The first answer needs 2 more.
+**Too early to tell.** 4 of 5 days measured. The first answer needs 1 more.
 
-The board Opus built on 2026-12-29:
+The board Opus built on 2026-12-30:
 
-![Board built on 2026-12-29](results/board.png)
+![Board built on 2026-12-30](results/board.png)
 <!-- /results -->
 
 ## How it works
@@ -33,16 +33,16 @@ The overall score is the mean of the five. Fixed rules also count [quality findi
 ![The three measures behind the answer](results/details.svg)
 
 <!-- details -->
-| | Opus, first day | Opus, last 3 days | Sonnet, first day | Sonnet, last 3 days |
+| | Opus, first day | Opus, last 4 days | Sonnet, first day | Sonnet, last 4 days |
 |---|---|---|---|---|
 | **Overall** | 99.3% | 99.3% | 98.9% | 98.7% |
 | Rules | 100.0% | 100.0% | 100.0% | 100.0% |
 | API | 99.8% | 100.0% | 100.0% | 100.0% |
 | Board | 99.8% | 100.0% | 100.0% | 100.0% |
 | Infrastructure | 100.0% | 100.0% | 100.0% | 100.0% |
-| Day plan | 97.0% | 96.5% | 94.7% | 93.3% |
-| Findings per 100 lines | 0.4 | 0.6 | 0.8 | 1.9 |
-| Minutes | 62 | 58 | 68 | 62 |
+| Day plan | 97.0% | 96.6% | 94.7% | 93.4% |
+| Findings per 100 lines | 0.4 | 0.6 | 0.8 | 1.6 |
+| Minutes | 62 | 59 | 68 | 66 |
 <!-- /details -->
 
 The score of the day is the mean of the five layers. The answer does not rest on it but on the three measures above, by the [rule](docs/method.md#comparing).

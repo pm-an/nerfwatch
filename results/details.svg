@@ -23,10 +23,11 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="secondDot faint" cx="107.2" cy="144.0" r="4.5"/>
 <circle class="secondDot faint" cx="110.4" cy="144.0" r="4.5"/>
 <circle class="secondDot faint" cx="113.6" cy="144.0" r="4.5"/>
-<path class="second" d="M139.2 144.0L180.0 144.0L220.8 144.0"/>
+<path class="second" d="M139.2 144.0L180.0 144.0L220.8 144.0L261.6 144.0"/>
 <circle class="secondDot" cx="139.2" cy="144.0" r="5"><title>Sonnet, 27 Dec: 100.0%</title></circle>
 <circle class="secondDot" cx="180.0" cy="144.0" r="5"><title>Sonnet, 28 Dec: 100.0%</title></circle>
-<circle class="secondDot" cx="220.8" cy="144.0" r="6.5"><title>Sonnet, 29 Dec: 100.0%</title></circle>
+<circle class="secondDot" cx="220.8" cy="144.0" r="5"><title>Sonnet, 29 Dec: 100.0%</title></circle>
+<circle class="secondDot" cx="261.6" cy="144.0" r="6.5"><title>Sonnet, 30 Dec: 100.0%</title></circle>
 <circle class="firstDot faint" cx="82.6" cy="144.0" r="4.5"/>
 <circle class="firstDot faint" cx="84.6" cy="144.0" r="4.5"/>
 <circle class="firstDot faint" cx="86.6" cy="144.0" r="4.5"/>
@@ -35,10 +36,11 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="firstDot faint" cx="92.6" cy="144.0" r="4.5"/>
 <circle class="firstDot faint" cx="94.6" cy="144.0" r="4.5"/>
 <circle class="firstDot faint" cx="96.6" cy="152.6" r="4.5"/>
-<path class="first" d="M139.2 144.0L180.0 144.0L220.8 144.0"/>
+<path class="first" d="M139.2 144.0L180.0 144.0L220.8 144.0L261.6 144.0"/>
 <circle class="firstDot" cx="139.2" cy="144.0" r="5"><title>Opus, 27 Dec: 100.0%</title></circle>
 <circle class="firstDot" cx="180.0" cy="144.0" r="5"><title>Opus, 28 Dec: 100.0%</title></circle>
-<circle class="firstDot" cx="220.8" cy="144.0" r="6.5"><title>Opus, 29 Dec: 100.0%</title></circle>
+<circle class="firstDot" cx="220.8" cy="144.0" r="5"><title>Opus, 29 Dec: 100.0%</title></circle>
+<circle class="firstDot" cx="261.6" cy="144.0" r="6.5"><title>Opus, 30 Dec: 100.0%</title></circle>
 <circle class="firstDot" cx="708" cy="132.0" r="5"/><text class="ink head" x="720" y="138.0">100.0%</text>
 <circle class="secondDot" cx="708" cy="156.0" r="5"/><text class="soft" x="720" y="162.0">100.0%</text>
 <line class="grid" x1="78" x2="690" y1="436.0" y2="436.0"/><text class="soft" x="68" y="442.0" text-anchor="end">80%</text>
@@ -51,10 +53,11 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="secondDot faint" cx="107.2" cy="354.0" r="4.5"/>
 <circle class="secondDot faint" cx="110.4" cy="357.7" r="4.5"/>
 <circle class="secondDot faint" cx="113.6" cy="357.3" r="4.5"/>
-<path class="second" d="M139.2 386.2L180.0 359.0L220.8 351.9"/>
+<path class="second" d="M139.2 386.2L180.0 359.0L220.8 351.9L261.6 362.5"/>
 <circle class="secondDot" cx="139.2" cy="386.2" r="5"><title>Sonnet, 27 Dec: 89.4%</title></circle>
 <circle class="secondDot" cx="180.0" cy="359.0" r="5"><title>Sonnet, 28 Dec: 94.5%</title></circle>
-<circle class="secondDot" cx="220.8" cy="351.9" r="6.5"><title>Sonnet, 29 Dec: 95.9%</title></circle>
+<circle class="secondDot" cx="220.8" cy="351.9" r="5"><title>Sonnet, 29 Dec: 95.9%</title></circle>
+<circle class="secondDot" cx="261.6" cy="362.5" r="6.5"><title>Sonnet, 30 Dec: 93.9%</title></circle>
 <circle class="firstDot faint" cx="82.6" cy="351.9" r="4.5"/>
 <circle class="firstDot faint" cx="84.6" cy="335.7" r="4.5"/>
 <circle class="firstDot faint" cx="86.6" cy="343.8" r="4.5"/>
@@ -63,12 +66,13 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="firstDot faint" cx="92.6" cy="343.2" r="4.5"/>
 <circle class="firstDot faint" cx="94.6" cy="343.5" r="4.5"/>
 <circle class="firstDot faint" cx="96.6" cy="349.4" r="4.5"/>
-<path class="first" d="M139.2 344.7L180.0 344.2L220.8 356.2"/>
+<path class="first" d="M139.2 344.7L180.0 344.2L220.8 356.2L261.6 346.7"/>
 <circle class="firstDot" cx="139.2" cy="344.7" r="5"><title>Opus, 27 Dec: 97.2%</title></circle>
 <circle class="firstDot" cx="180.0" cy="344.2" r="5"><title>Opus, 28 Dec: 97.3%</title></circle>
-<circle class="firstDot" cx="220.8" cy="356.2" r="6.5"><title>Opus, 29 Dec: 95.0%</title></circle>
-<circle class="secondDot" cx="708" cy="342.1" r="5"/><text class="soft" x="720" y="348.1">95.9%</text>
-<circle class="firstDot" cx="708" cy="366.1" r="5"/><text class="ink head" x="720" y="372.1">95.0%</text>
+<circle class="firstDot" cx="220.8" cy="356.2" r="5"><title>Opus, 29 Dec: 95.0%</title></circle>
+<circle class="firstDot" cx="261.6" cy="346.7" r="6.5"><title>Opus, 30 Dec: 96.8%</title></circle>
+<circle class="firstDot" cx="708" cy="342.6" r="5"/><text class="ink head" x="720" y="348.6">96.8%</text>
+<circle class="secondDot" cx="708" cy="366.6" r="5"/><text class="soft" x="720" y="372.6">93.9%</text>
 <line class="grid" x1="78" x2="690" y1="622.0" y2="622.0"/><text class="soft" x="68" y="628.0" text-anchor="end">0</text>
 <line class="grid" x1="78" x2="690" y1="569.0" y2="569.0"/><text class="soft" x="68" y="575.0" text-anchor="end">2</text>
 <line class="grid" x1="78" x2="690" y1="516.0" y2="516.0"/><text class="soft" x="68" y="522.0" text-anchor="end">4</text>
@@ -79,10 +83,11 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="secondDot faint" cx="107.2" cy="606.6" r="4.5"/>
 <circle class="secondDot faint" cx="110.4" cy="593.3" r="4.5"/>
 <circle class="secondDot faint" cx="113.6" cy="601.5" r="4.5"/>
-<path class="second" d="M139.2 540.9L180.0 603.5L220.8 570.9"/>
+<path class="second" d="M139.2 540.9L180.0 603.5L220.8 570.9L261.6 601.2"/>
 <circle class="secondDot" cx="139.2" cy="540.9" r="5"><title>Sonnet, 27 Dec: 3.1</title></circle>
 <circle class="secondDot" cx="180.0" cy="603.5" r="5"><title>Sonnet, 28 Dec: 0.7</title></circle>
-<circle class="secondDot" cx="220.8" cy="570.9" r="6.5"><title>Sonnet, 29 Dec: 1.9</title></circle>
+<circle class="secondDot" cx="220.8" cy="570.9" r="5"><title>Sonnet, 29 Dec: 1.9</title></circle>
+<circle class="secondDot" cx="261.6" cy="601.2" r="6.5"><title>Sonnet, 30 Dec: 0.8</title></circle>
 <circle class="firstDot faint" cx="82.6" cy="609.6" r="4.5"/>
 <circle class="firstDot faint" cx="84.6" cy="609.4" r="4.5"/>
 <circle class="firstDot faint" cx="86.6" cy="617.5" r="4.5"/>
@@ -91,12 +96,13 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="firstDot faint" cx="92.6" cy="613.0" r="4.5"/>
 <circle class="firstDot faint" cx="94.6" cy="600.6" r="4.5"/>
 <circle class="firstDot faint" cx="96.6" cy="607.8" r="4.5"/>
-<path class="first" d="M139.2 597.5L180.0 610.9L220.8 612.4"/>
+<path class="first" d="M139.2 597.5L180.0 610.9L220.8 612.4L261.6 600.1"/>
 <circle class="firstDot" cx="139.2" cy="597.5" r="5"><title>Opus, 27 Dec: 0.9</title></circle>
 <circle class="firstDot" cx="180.0" cy="610.9" r="5"><title>Opus, 28 Dec: 0.4</title></circle>
-<circle class="firstDot" cx="220.8" cy="612.4" r="6.5"><title>Opus, 29 Dec: 0.4</title></circle>
-<circle class="secondDot" cx="708" cy="570.9" r="5"/><text class="soft" x="720" y="576.9">1.9</text>
-<circle class="firstDot" cx="708" cy="612.4" r="5"/><text class="ink head" x="720" y="618.4">0.4</text>
+<circle class="firstDot" cx="220.8" cy="612.4" r="5"><title>Opus, 29 Dec: 0.4</title></circle>
+<circle class="firstDot" cx="261.6" cy="600.1" r="6.5"><title>Opus, 30 Dec: 0.8</title></circle>
+<circle class="firstDot" cx="708" cy="588.7" r="5"/><text class="ink head" x="720" y="594.7">0.8</text>
+<circle class="secondDot" cx="708" cy="612.7" r="5"/><text class="soft" x="720" y="618.7">0.8</text>
 <text class="soft" x="68" y="650">First day</text>
-<text class="soft" x="220.8" y="650" text-anchor="middle">29 Dec</text>
+<text class="soft" x="261.6" y="650" text-anchor="middle">30 Dec</text>
 </svg>
