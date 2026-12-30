@@ -23,10 +23,10 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="secondDot faint" cx="107.2" cy="144.0" r="4.5"/>
 <circle class="secondDot faint" cx="110.4" cy="144.0" r="4.5"/>
 <circle class="secondDot faint" cx="113.6" cy="144.0" r="4.5"/>
-<path class="second" d="M139.2 144.0L180.0 144.0L220.8 152.6"/>
+<path class="second" d="M139.2 144.0L180.0 144.0L220.8 144.0"/>
 <circle class="secondDot" cx="139.2" cy="144.0" r="5"><title>Sonnet, 27 Dec: 100.0%</title></circle>
 <circle class="secondDot" cx="180.0" cy="144.0" r="5"><title>Sonnet, 28 Dec: 100.0%</title></circle>
-<circle class="secondDot" cx="220.8" cy="152.6" r="6.5"><title>Sonnet, 29 Dec: 99.5%</title></circle>
+<circle class="secondDot" cx="220.8" cy="144.0" r="6.5"><title>Sonnet, 29 Dec: 100.0%</title></circle>
 <circle class="firstDot faint" cx="82.6" cy="144.0" r="4.5"/>
 <circle class="firstDot faint" cx="84.6" cy="144.0" r="4.5"/>
 <circle class="firstDot faint" cx="86.6" cy="144.0" r="4.5"/>
@@ -35,12 +35,12 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="firstDot faint" cx="92.6" cy="144.0" r="4.5"/>
 <circle class="firstDot faint" cx="94.6" cy="144.0" r="4.5"/>
 <circle class="firstDot faint" cx="96.6" cy="152.6" r="4.5"/>
-<path class="first" d="M139.2 144.0L180.0 144.0L220.8 178.5"/>
+<path class="first" d="M139.2 144.0L180.0 144.0L220.8 144.0"/>
 <circle class="firstDot" cx="139.2" cy="144.0" r="5"><title>Opus, 27 Dec: 100.0%</title></circle>
 <circle class="firstDot" cx="180.0" cy="144.0" r="5"><title>Opus, 28 Dec: 100.0%</title></circle>
-<circle class="firstDot" cx="220.8" cy="178.5" r="6.5"><title>Opus, 29 Dec: 98.0%</title></circle>
-<circle class="secondDot" cx="708" cy="152.6" r="5"/><text class="soft" x="720" y="158.6">99.5%</text>
-<circle class="firstDot" cx="708" cy="178.5" r="5"/><text class="ink head" x="720" y="184.5">98.0%</text>
+<circle class="firstDot" cx="220.8" cy="144.0" r="6.5"><title>Opus, 29 Dec: 100.0%</title></circle>
+<circle class="firstDot" cx="708" cy="132.0" r="5"/><text class="ink head" x="720" y="138.0">100.0%</text>
+<circle class="secondDot" cx="708" cy="156.0" r="5"/><text class="soft" x="720" y="162.0">100.0%</text>
 <line class="grid" x1="78" x2="690" y1="436.0" y2="436.0"/><text class="soft" x="68" y="442.0" text-anchor="end">80%</text>
 <line class="grid" x1="78" x2="690" y1="383.0" y2="383.0"/><text class="soft" x="68" y="389.0" text-anchor="end">90%</text>
 <line class="grid" x1="78" x2="690" y1="330.0" y2="330.0"/><text class="soft" x="68" y="336.0" text-anchor="end">100%</text>

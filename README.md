@@ -35,10 +35,10 @@ The overall score is the mean of the five. Fixed rules also count [quality findi
 <!-- details -->
 | | Opus, first day | Opus, last 3 days | Sonnet, first day | Sonnet, last 3 days |
 |---|---|---|---|---|
-| **Overall** | 99.3% | 98.8% | 98.9% | 98.5% |
+| **Overall** | 99.3% | 99.3% | 98.9% | 98.7% |
 | Rules | 100.0% | 100.0% | 100.0% | 100.0% |
 | API | 99.8% | 100.0% | 100.0% | 100.0% |
-| Board | 99.8% | 97.7% | 100.0% | 99.4% |
+| Board | 99.8% | 100.0% | 100.0% | 100.0% |
 | Infrastructure | 100.0% | 100.0% | 100.0% | 100.0% |
 | Day plan | 97.0% | 96.5% | 94.7% | 93.3% |
 | Findings per 100 lines | 0.4 | 0.6 | 0.8 | 1.9 |
