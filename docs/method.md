@@ -68,7 +68,7 @@ The rule is code: `runner/verdict.py`, with tests on simulated data in `runner/t
 ## Limits
 
 - A pinned tool version cannot show a drop that a newer Claude Code causes, for example through a changed system prompt or default effort. The result is about the model and the service behind one fixed tool.
-- GitHub can start a run hours late, so the time of day is not controlled. The real start is in the name of every run.
+- GitHub starts scheduled runs hours late. The schedule therefore asks every two hours, and the first time after 03:00 UTC each model runs, once a day (`runner/due.py`). The time of day is still not controlled. The real start is in the name of every run.
 - It runs on a subscription. The API or a cloud provider may behave differently.
 - The task is public, so a vendor could recognise it or train on it. The hidden tests are private, only the names of failed ones are published. Every grade carries the SHA-256 of all of them, so a silent change would show.
 - GitHub picks the machine. Its processor is recorded with every grade, because a planner has 10 seconds of processor time.

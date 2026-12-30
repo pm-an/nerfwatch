@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: daily
-  cancel-in-progress: false
+  queue: max
 
 permissions: {}
 

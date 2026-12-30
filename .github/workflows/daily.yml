@@ -2,19 +2,20 @@ name: Daily run
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    # Asked every two hours, because GitHub starts scheduled runs hours late. The first job lets one through a day.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
     inputs:
       series:
         description: Series name
         default: app-1
       runs:
-        description: One entry a run, any number of opus-N and sonnet-N
-        default: '["opus-1", "sonnet-1"]'
+        description: Empty for what is still due today, or one entry a run, any number of opus-N and sonnet-N
+        default: ""
 
 concurrency:
   group: daily
-  cancel-in-progress: false
+  queue: max
 
 permissions: {}
 
@@ -25,13 +26,36 @@ env:
   BENCH_PG: Host=127.0.0.1;Port=55432;Username=postgres;Password=local-only
 
 jobs:
+  due:
+    name: What is still due today
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      runs: ${{ steps.due.outputs.runs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - id: due
+        env:
+          RUNS: ${{ inputs.runs }}
+          SCHEDULED: ${{ github.event_name == 'schedule' && '--scheduled' || '' }}
+        run: |
+          runs="${RUNS:-$(python3 runner/due.py --series "$SERIES" $SCHEDULED)}"
+          echo "runs=$runs" | tee -a "$GITHUB_OUTPUT"
+
   generate:
     name: The model builds the application
+    needs: due
+    if: needs.due.outputs.runs != '[]'
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix: &runs
-        run: ${{ fromJSON(inputs.runs || '["opus-1", "sonnet-1"]') }}
+        run: ${{ fromJSON(needs.due.outputs.runs) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     permissions:
@@ -107,11 +131,11 @@ jobs:
 
   grade:
     name: Hidden tests and quality rules
-    needs: generate
+    needs: [due, generate]
     strategy:
       fail-fast: false
       matrix: *runs
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.generate.result != 'skipped' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -160,7 +184,7 @@ jobs:
   publish:
     name: Publish the code and the chart
     needs: grade
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.grade.result != 'skipped' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
