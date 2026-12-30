@@ -1,0 +1,35 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-inline: 0.25rem;
+  font-size: var(--text-note);
+}
+
+.legend-sign {
+  width: 1.5rem;
+  height: 0.875rem;
+  flex: none;
+}
+
+.legend-stay {
+  background: linear-gradient(var(--color-ship) 0 0) center / 60% 100% no-repeat, linear-gradient(var(--color-ship) 0 0) center / 100% 25% no-repeat;
+}
+
+.legend-proposed {
+  border: 2px dashed var(--color-ship-preview);
+}
+
+.legend-water {
+  background: linear-gradient(to right, var(--color-paper-raised), var(--color-water));
+  border: 1px solid var(--color-water-deep);
+}
+
+.legend-window {
+  background: var(--color-water-deep);
+}
+
+.legend-closed {
+  border-inline: 1px solid var(--color-problem);
+  background: var(--color-problem-soft);
+}

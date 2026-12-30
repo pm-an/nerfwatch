@@ -1,0 +1,11 @@
+/* Ships settle into place when they appear. The reduced-motion rule of the tokens shortens this. */
+.ship {
+  animation: ship-settle 180ms ease-out;
+}
+
+@keyframes ship-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
