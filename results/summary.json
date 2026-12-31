@@ -1,7 +1,7 @@
 {
   "series": "app-1",
-  "verdict": "Too early to tell",
-  "why": "4 of 5 days measured. The first answer needs 1 more.",
+  "verdict": "Yes, no drop so far",
+  "why": "The last 5 days are not clearly worse than the first day.",
   "days": {
     "2026-12-27": {
       "tests": 0.12195121951219523,
@@ -22,6 +22,11 @@
       "tests": 0.12195121951219523,
       "plan": -0.12375000000000025,
       "findings": -0.7686189901930293
+    },
+    "2026-12-31": {
+      "tests": 0.12195121951219523,
+      "plan": 0.09624999999999773,
+      "findings": 0.09930973837324897
     }
   },
   "void": []
