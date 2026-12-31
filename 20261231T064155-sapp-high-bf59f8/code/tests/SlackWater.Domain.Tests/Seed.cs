@@ -1,0 +1,31 @@
+using SlackWater.Domain;
+
+namespace SlackWater.Domain.Tests;
+
+internal static class Seed
+{
+    public static DateTimeOffset At(string time) =>
+        DateTimeOffset.Parse(time + "Z", System.Globalization.CultureInfo.InvariantCulture);
+
+    public static HarbourRules Rules(string validFrom = "2027-01-01 00:00", int turnaround = 30, int transit = 60) =>
+        new(At(validFrom), 5.0m, 1.0m, 0.3m, TimeSpan.FromMinutes(turnaround), TimeSpan.FromMinutes(transit));
+
+    public static HarbourState State() => new(
+        [new("A", 120, 6.5m, true), new("B", 90, 5.0m, false), new("C", 180, 9.0m, true)],
+        [
+            new(At("2027-03-01 00:20"), 0.6m), new(At("2027-03-01 06:30"), 4.4m),
+            new(At("2027-03-01 12:45"), 0.8m), new(At("2027-03-01 18:55"), 4.2m),
+            new(At("2027-03-02 01:05"), 0.7m), new(At("2027-03-02 07:15"), 4.3m),
+            new(At("2027-03-02 13:30"), 0.9m), new(At("2027-03-02 19:40"), 4.1m),
+            new(At("2027-03-03 01:50"), 0.8m), new(At("2027-03-03 08:00"), 4.2m),
+            new(At("2027-03-03 14:15"), 1.0m), new(At("2027-03-03 20:25"), 4.0m),
+            new(At("2027-03-04 02:35"), 0.9m),
+        ],
+        [Rules()],
+        [],
+        []);
+
+    public static Visit Visit(
+        string requested, double stayHours, decimal length = 80, decimal draught = 6.4m, bool power = false, int id = 1) =>
+        new(new Guid(id, 0, 0, new byte[8]), length, draught, power, At(requested), TimeSpan.FromHours(stayHours));
+}
