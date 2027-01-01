@@ -25,14 +25,15 @@ text{font:17px system-ui,-apple-system,'Segoe UI',sans-serif}.answer{font-size:4
 <circle class="firstDot faint" cx="103.7" cy="240.2" r="4.5"/>
 <circle class="firstDot faint" cx="107.2" cy="240.4" r="4.5"/>
 <circle class="firstDot faint" cx="110.7" cy="256.5" r="4.5"/>
-<path class="first" d="M139.2 241.7L180.0 241.2L220.8 254.1L261.6 243.9L302.4 242.7"/>
+<path class="first" d="M139.2 241.7L180.0 241.2L220.8 254.1L261.6 243.9L302.4 242.7L343.2 296.4"/>
 <circle class="firstDot" cx="139.2" cy="241.7" r="5"><title>Opus, 27 Dec: 99.4%</title></circle>
 <circle class="firstDot" cx="180.0" cy="241.2" r="5"><title>Opus, 28 Dec: 99.5%</title></circle>
 <circle class="firstDot" cx="220.8" cy="254.1" r="5"><title>Opus, 29 Dec: 99.0%</title></circle>
 <circle class="firstDot" cx="261.6" cy="243.9" r="5"><title>Opus, 30 Dec: 99.4%</title></circle>
-<circle class="firstDot" cx="302.4" cy="242.7" r="6.5"><title>Opus, 31 Dec: 99.4%</title></circle>
-<text class="ink now" x="317.4" y="250.7">99.4%</text>
+<circle class="firstDot" cx="302.4" cy="242.7" r="5"><title>Opus, 31 Dec: 99.4%</title></circle>
+<circle class="firstDot" cx="343.2" cy="296.4" r="6.5"><title>Opus, 1 Jan: 97.5%</title></circle>
+<text class="ink now" x="358.2" y="304.4">97.5%</text>
 <text class="soft" x="68" y="424">First day</text>
-<text class="soft" x="302.4" y="424" text-anchor="middle">31 Dec</text>
+<text class="soft" x="343.2" y="424" text-anchor="middle">1 Jan</text>
 <text class="soft" x="768" y="458" text-anchor="end">nerfwatch by Angry Nerds</text>
 </svg>
