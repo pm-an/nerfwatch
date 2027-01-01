@@ -1,0 +1,24 @@
+/* A ship seen from above: the transits taper to the bow and the stern of the stay between them. */
+.chart-bow {
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.chart-stern {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.chart-closure {
+  background-color: var(--color-problem-soft);
+  background-image: repeating-linear-gradient(135deg, transparent 0 0.5rem, var(--color-paper-edge) 0.5rem 0.5625rem);
+  border-inline: 1px solid var(--color-problem);
+}
+
+.chart-proposed {
+  animation: chart-surface 180ms ease-out;
+}
+
+@keyframes chart-surface {
+  from {
+    transform: translateY(0.375rem);
+  }
+}

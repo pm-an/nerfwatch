@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-paper: #f6f0e0;
+  --color-paper-raised: #fdf9ee;
+  --color-paper-edge: #d9ceb2;
+  --color-ink: #16283a;
+  --color-ink-soft: #47596a;
+  --color-water-shallow: #d3e7ea;
+  --color-water: #8fc0cb;
+  --color-water-deep: #2f6d82;
+  --color-ship: #16283a;
+  --color-ship-preview: #5b4a8a;
+  --color-problem: #a3281b;
+  --color-problem-soft: #f6dcd3;
+  --color-focus: #b3440a;
+  --font-chart: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --text-*: initial;
+  --text-note: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-lead: 1.125rem;
+  --text-title: 1.75rem;
+  --radius-*: initial;
+  --radius-chart: 0.125rem;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-body text-body text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
