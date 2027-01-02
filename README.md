@@ -7,9 +7,9 @@ Does Claude quietly get worse at building software after launch? Every day the s
 <!-- results -->
 **Yes, no drop so far.** The last 5 days are not clearly worse than the first day.
 
-The board Opus built on 2027-01-01:
+The board Opus built on 2027-01-02:
 
-![Board built on 2027-01-01](results/board.png)
+![Board built on 2027-01-02](results/board.png)
 <!-- /results -->
 
 ## How it works
@@ -35,14 +35,14 @@ The overall score is the mean of the five. Fixed rules also count [quality findi
 <!-- details -->
 | | Opus, first day | Opus, last 5 days | Sonnet, first day | Sonnet, last 5 days |
 |---|---|---|---|---|
-| **Overall** | 99.3% | 99.0% | 98.9% | 98.9% |
+| **Overall** | 99.3% | 98.9% | 98.9% | 98.7% |
 | Rules | 100.0% | 100.0% | 100.0% | 100.0% |
 | API | 99.8% | 100.0% | 100.0% | 100.0% |
 | Board | 99.8% | 97.9% | 100.0% | 100.0% |
 | Infrastructure | 100.0% | 100.0% | 100.0% | 100.0% |
-| Day plan | 97.0% | 96.8% | 94.7% | 94.4% |
+| Day plan | 97.0% | 96.8% | 94.7% | 93.6% |
 | Findings per 100 lines | 0.4 | 0.6 | 0.8 | 1.8 |
-| Minutes | 62 | 62 | 68 | 71 |
+| Minutes | 62 | 62 | 68 | 67 |
 <!-- /details -->
 
 The score of the day is the mean of the five layers. The answer does not rest on it but on the three measures above, by the [rule](docs/method.md#comparing).
