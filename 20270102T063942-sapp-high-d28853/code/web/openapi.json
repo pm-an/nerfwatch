@@ -1,0 +1,951 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Slack Water",
+    "version": "1"
+  },
+  "paths": {
+    "/api/calls": {
+      "post": {
+        "tags": [
+          "Calls"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCallCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCallCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCallCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/calls/{id}/suggestion": {
+      "get": {
+        "tags": [
+          "Calls"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/calls/{id}/plan": {
+      "put": {
+        "tags": [
+          "Calls"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanCallRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanCallRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanCallRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/calls/{id}/cancel": {
+      "post": {
+        "tags": [
+          "Calls"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelCallRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelCallRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelCallRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/calls/{id}/history": {
+      "get": {
+        "tags": [
+          "Calls"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EventResponse"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EventResponse"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EventResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/board": {
+      "get": {
+        "tags": [
+          "Board"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/closures": {
+      "post": {
+        "tags": [
+          "Closures"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddClosureCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddClosureCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddClosureCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddClosureResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddClosureResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddClosureResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/day-plan": {
+      "get": {
+        "tags": [
+          "DayPlan"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DayPlanResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DayPlanResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DayPlanResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "DayPlan"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveDayPlanCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveDayPlanCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveDayPlanCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveDayPlanResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveDayPlanResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveDayPlanResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddClosureCommand": {
+        "required": [
+          "from",
+          "to",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "AddClosureResponse": {
+        "required": [
+          "closure",
+          "affectedCalls"
+        ],
+        "type": "object",
+        "properties": {
+          "closure": {
+            "$ref": "#/components/schemas/ClosureResponse"
+          },
+          "affectedCalls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallResponse"
+            }
+          }
+        }
+      },
+      "Berth": {
+        "required": [
+          "code",
+          "length",
+          "depth",
+          "hasShorePower"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "length": {
+            "type": "number",
+            "format": "double"
+          },
+          "depth": {
+            "type": "number",
+            "format": "double"
+          },
+          "hasShorePower": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BoardResponse": {
+        "required": [
+          "berths",
+          "calls",
+          "closures",
+          "tides",
+          "rules"
+        ],
+        "type": "object",
+        "properties": {
+          "berths": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Berth"
+            }
+          },
+          "calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallResponse"
+            }
+          },
+          "closures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClosureResponse"
+            }
+          },
+          "tides": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TidePoint"
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RulesResponse"
+            }
+          }
+        }
+      },
+      "CallEventKind": {
+        "enum": [
+          "Created",
+          "Planned",
+          "Replanned",
+          "ClosureAffected",
+          "Cancelled"
+        ]
+      },
+      "CallResponse": {
+        "required": [
+          "id",
+          "vesselName",
+          "length",
+          "draught",
+          "needsShorePower",
+          "requestedArrival",
+          "stayMinutes",
+          "priority",
+          "status",
+          "plannedBerth",
+          "plannedArrival",
+          "revision"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vesselName": {
+            "type": "string"
+          },
+          "length": {
+            "type": "number",
+            "format": "double"
+          },
+          "draught": {
+            "type": "number",
+            "format": "double"
+          },
+          "needsShorePower": {
+            "type": "boolean"
+          },
+          "requestedArrival": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stayMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CallStatus"
+          },
+          "plannedBerth": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "plannedArrival": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CallStatus": {
+        "enum": [
+          "Waiting",
+          "Planned",
+          "NeedsReplan",
+          "Cancelled"
+        ]
+      },
+      "CancelCallRequest": {
+        "required": [
+          "expectedRevision"
+        ],
+        "type": "object",
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ClosureResponse": {
+        "required": [
+          "id",
+          "from",
+          "to",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateCallCommand": {
+        "required": [
+          "vesselName",
+          "length",
+          "draught",
+          "needsShorePower",
+          "requestedArrival",
+          "stayMinutes"
+        ],
+        "type": "object",
+        "properties": {
+          "vesselName": {
+            "type": "string"
+          },
+          "length": {
+            "type": "number",
+            "format": "double"
+          },
+          "draught": {
+            "type": "number",
+            "format": "double"
+          },
+          "needsShorePower": {
+            "type": "boolean"
+          },
+          "requestedArrival": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stayMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "DayPlanResponse": {
+        "required": [
+          "stays",
+          "leftOut",
+          "cost"
+        ],
+        "type": "object",
+        "properties": {
+          "stays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DayPlanStay"
+            }
+          },
+          "leftOut": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "cost": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "DayPlanStay": {
+        "required": [
+          "callId",
+          "berth",
+          "arrival",
+          "expectedRevision"
+        ],
+        "type": "object",
+        "properties": {
+          "callId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "berth": {
+            "type": "string"
+          },
+          "arrival": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "EventResponse": {
+        "required": [
+          "at",
+          "kind",
+          "details"
+        ],
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CallEventKind"
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      },
+      "PlanCallRequest": {
+        "required": [
+          "berth",
+          "arrival",
+          "expectedRevision"
+        ],
+        "type": "object",
+        "properties": {
+          "berth": {
+            "type": "string"
+          },
+          "arrival": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "RulesResponse": {
+        "required": [
+          "validFrom",
+          "channelDepth",
+          "underKeelClearance",
+          "berthClearance",
+          "turnaroundMinutes",
+          "transitMinutes"
+        ],
+        "type": "object",
+        "properties": {
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "channelDepth": {
+            "type": "number",
+            "format": "double"
+          },
+          "underKeelClearance": {
+            "type": "number",
+            "format": "double"
+          },
+          "berthClearance": {
+            "type": "number",
+            "format": "double"
+          },
+          "turnaroundMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "transitMinutes": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "SaveDayPlanCommand": {
+        "required": [
+          "stays"
+        ],
+        "type": "object",
+        "properties": {
+          "stays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DayPlanStay"
+            }
+          }
+        }
+      },
+      "SaveDayPlanResponse": {
+        "required": [
+          "calls"
+        ],
+        "type": "object",
+        "properties": {
+          "calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallResponse"
+            }
+          }
+        }
+      },
+      "SlotResponse": {
+        "required": [
+          "berth",
+          "arrival"
+        ],
+        "type": "object",
+        "properties": {
+          "berth": {
+            "type": "string"
+          },
+          "arrival": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "SuggestionResponse": {
+        "required": [
+          "slot"
+        ],
+        "type": "object",
+        "properties": {
+          "slot": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SlotResponse"
+              }
+            ]
+          }
+        }
+      },
+      "TidePoint": {
+        "required": [
+          "at",
+          "height"
+        ],
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "height": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Calls"
+    },
+    {
+      "name": "Board"
+    },
+    {
+      "name": "Closures"
+    },
+    {
+      "name": "DayPlan"
+    },
+    {
+      "name": "Health"
+    }
+  ]
+}

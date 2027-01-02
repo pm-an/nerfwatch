@@ -1,0 +1,23 @@
+.transit {
+  background-image: repeating-linear-gradient(135deg, var(--color-ship) 0 2px, transparent 2px 6px);
+}
+
+.transit-preview {
+  background-image: repeating-linear-gradient(135deg, var(--color-ship-preview) 0 2px, transparent 2px 6px);
+}
+
+.closed-water {
+  background-color: color-mix(in srgb, var(--color-problem-soft) 70%, transparent);
+  background-image: repeating-linear-gradient(45deg, transparent 0 8px, color-mix(in srgb, var(--color-problem) 25%, transparent) 8px 10px);
+}
+
+.bar {
+  animation: surface 180ms ease-out;
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
